@@ -1,19 +1,21 @@
 # AI Cost Calculator
 
-Compare the real cost and capacity of AI coding agents: **OpenCode Go**, **Claude Code**, and **Codex (ChatGPT)**.
+Compare the real cost and capacity of AI coding agents: **Claude Code**, **Codex (ChatGPT)**, **Gemini / Antigravity (Google)**, **Grok Build (xAI)** and **OpenCode Go**.
 
 **Live → [tools.andersonrueda.com](https://tools.andersonrueda.com)**
 
-## What it does
+## What it does (v2.0)
 
-- Estimates how many prompts/day you can realistically make on each subscription plan
-- Models token window limits (not just price) for Claude Code and Codex
-- Models OpenCode Go's per-model dollar caps (5h window = 20%, week = 50% of the monthly cap) for both Go ($10) and Go Plus ($40)
-- Accounts for per-model quota multipliers (Opus costs more quota than Haiku, etc.)
-- Applies long-context pricing tiers (e.g. >272K input on GPT-6, >100K on Haiku 5.5)
-- Shows API input/output prices per million tokens directly in every model selector
-- Covers Claude Opus 5.5, Sonnet 5.5, Haiku 5.5 and Fable 5.1, and OpenAI's GPT-6 family (Astra, Sol, Luna) plus GPT-6.1 Sol, with coding benchmarks
-- Documents the unified ChatGPT desktop app with Chat, Work, and Codex on macOS and Windows
+- Side-by-side comparison of the five providers for your workload: cheapest plan that covers it, coverage %, monthly API cost and the model's AA Intelligence Index
+- Suggested plan is derived from computed capacity (cheapest plan that covers the load), with a coverage bar per plan
+- Models token window limits for Claude Code (Pro, Max, Ultra) and Codex (Plus, Pro $100/$200/$500)
+- Models OpenCode Go's per-model dollar caps (5h window = 20%, week = 50% of the monthly cap) for Go ($10) and Go Plus ($40), from the OpenCode console table
+- Google AI Pro/Ultra and xAI's X Subscription are listed with their published multipliers; their absolute quotas are not published, so capacity is marked as unknown instead of guessed
+- Accounts for per-model quota multipliers and Fable 5.2's 50% weekly cap inside Claude plans
+- Applies long-context pricing tiers (>272K on GPT-6.x, >200K on Grok, >100K on Haiku 5.5)
+- Covers Claude Fable 5.2, Opus/Sonnet/Haiku 5.5, GPT-6.2 Astra/Sol, GPT-6.1 Terra, Gemini 4 Neon/Carbon/Hydrogen/Argon, Grok 4.7 and the OpenCode Go catalog (Kimi K3.1 Pro, Qwen4 Max, Step 5, Hy4…)
+- Current benchmarks: AA Intelligence Index, Terminal-Bench 4, FrontierCode 2.0, OSWorld 2.x, WebDev Arena, plus SWE-bench Pro/GPQA for older models
+- An opinion card for every plan, based on prices, limits and developer feedback
 - Shows costs in USD, COP, EUR, and MXN
 - Exchange rates updated daily via GitHub Actions (zero external API calls for visitors)
 

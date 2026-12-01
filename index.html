@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Cost Calculator · OpenCode Go vs Claude Code vs Codex</title>
-<meta name="description" content="Compara el costo real y la capacidad de Claude Code, Codex y OpenCode Go. Modela límites de tokens por ventana, prompts/día y precios en USD, COP, EUR y MXN.">
-<meta name="keywords" content="claude code, codex, opencode, AI coding, cost calculator, token limits, subscription comparison">
+<title>AI Cost Calculator 2.0 · Claude Code vs Codex vs Gemini vs Grok vs OpenCode Go</title>
+<meta name="description" content="Compara costo real, capacidad y benchmarks de Claude Code, Codex, Gemini (Antigravity), Grok y OpenCode Go. Plan sugerido para tu carga, prompts/día y precios en USD, COP, EUR y MXN.">
+<meta name="keywords" content="claude code, codex, gemini, antigravity, grok, opencode, AI coding, cost calculator, token limits, subscription comparison">
 <meta name="author" content="Anderson Rueda">
 <link rel="canonical" href="https://tools.andersonrueda.com">
 <!-- Open Graph -->
-<meta property="og:title" content="AI Cost Calculator · OpenCode Go vs Claude Code vs Codex">
-<meta property="og:description" content="¿Cuántos prompts al día te da tu suscripción de IA? Compara Claude Code, Codex y OpenCode Go con límites reales de tokens.">
+<meta property="og:title" content="AI Cost Calculator 2.0 · Claude Code vs Codex vs Gemini vs Grok vs OpenCode Go">
+<meta property="og:description" content="¿Cuántos prompts al día te da tu suscripción de IA? Compara Claude Code, Codex, Gemini, Grok y OpenCode Go con límites reales y benchmarks actuales.">
 <meta property="og:url" content="https://tools.andersonrueda.com">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tools.andersonrueda.com/assets/icon-512.png">
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="AI Cost Calculator · OpenCode vs Claude Code vs Codex">
+<meta name="twitter:title" content="AI Cost Calculator 2.0 · Claude, Codex, Gemini, Grok y OpenCode Go">
 <meta name="twitter:description" content="Modela límites reales de tokens y prompts/día para cada plan de suscripción.">
 <meta name="twitter:image" content="https://tools.andersonrueda.com/assets/icon-512.png">
 <!-- Favicon -->
@@ -1348,29 +1348,102 @@ input[type="range"] {
   display: none;
   white-space: nowrap;
 }
+
+/* ── v2.0 ─────────────────────────────────────── */
+:root { --gemini: #5ad1e6; --grok: #d4d8e2; }
+
+.sticky-nav { overflow-x: auto; scrollbar-width: none; }
+.sticky-nav::-webkit-scrollbar { display: none; }
+.sticky-nav button { flex: 1 0 auto; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.sticky-nav button img { flex-shrink: 0; }
+
+.provider-card { border-top: 2px solid var(--accent, var(--line)); }
+#goCard { --accent: var(--opencode); }
+
+#goModels, #codexModels { max-height: 430px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+
+.section-lead { color: var(--muted); font-size: 0.86rem; line-height: 1.55; margin-bottom: 12px; }
+.muted { color: var(--muted-2); }
+
+.kpi .label, .metric-box .label { font: 500 0.68rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 6px; }
+.kpi .value { font: 600 1.6rem/1.15 var(--mono); color: var(--text); }
+.metric-box .value { font: 600 1.15rem/1.25 var(--mono); color: var(--text); overflow-wrap: anywhere; }
+.kpi .sub, .metric-box .sub { margin-top: 6px; color: var(--muted); font-size: 0.8rem; line-height: 1.45; }
+
+.capacity-table-row { grid-template-columns: minmax(0, 1fr) repeat(3, auto) 104px; }
+.cov-bar { position: relative; display: block; height: 18px; border-radius: 6px; background: rgba(166, 194, 255, 0.08); overflow: hidden; min-width: 90px; }
+.cov-bar.empty { background: transparent; }
+.cov-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 6px; transition: width 0.35s ease; }
+.cov-bar.full i { background: rgba(79, 224, 139, 0.45); }
+.cov-bar.mid i { background: rgba(255, 209, 102, 0.42); }
+.cov-bar.low i { background: rgba(255, 117, 143, 0.42); }
+.cov-bar b { position: relative; display: block; text-align: center; font: 600 0.72rem/18px var(--mono); color: var(--text); }
+
+.comparison-section, .opinion-section {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+}
+.cmp-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+.cmp-pick { display: grid; gap: 3px; padding: 12px 14px; border-radius: 12px; background: rgba(166, 194, 255, 0.05); border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+.cmp-pick .label { font: 500 0.68rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2); }
+.cmp-pick strong { font-size: 0.98rem; }
+.cmp-pick .sub { color: var(--muted); font-size: 0.8rem; }
+.cmp-wrap { overflow-x: auto; }
+.cmp-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 680px; }
+.cmp-table th { text-align: left; font: 500 0.68rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2); padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.cmp-table td { padding: 9px 8px; border-bottom: 1px solid rgba(166, 194, 255, 0.07); vertical-align: middle; }
+.cmp-table .num { text-align: right; font-family: var(--mono); }
+.cmp-table tr:last-child td { border-bottom: none; }
+.cmp-provider { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; color: var(--text); background: none; border: none; border-left: 3px solid var(--accent); padding: 2px 0 2px 8px; cursor: pointer; }
+.cmp-provider:hover { color: var(--accent); }
+
+.bench-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin-bottom: 12px; color: var(--muted-2); font-size: 0.82rem; line-height: 1.55; }
+.bench-legend strong { color: var(--muted); }
+
+.opinion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.opinion-card { display: grid; align-content: start; gap: 8px; padding: 14px; border-radius: 14px; background: rgba(166, 194, 255, 0.04); border: 1px solid var(--line); border-top: 3px solid var(--muted-2); }
+.opinion-card.good { border-top-color: var(--good); }
+.opinion-card.warn { border-top-color: var(--warn); }
+.opinion-card.bad { border-top-color: var(--bad); }
+.opinion-card header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.opinion-card .opinion-name { font-weight: 600; }
+.opinion-card .opinion-price { font-family: var(--mono); color: var(--muted); font-size: 0.84rem; white-space: nowrap; }
+.opinion-card .tag { justify-self: start; }
+.opinion-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.55; }
+.opinion-card .opinion-who { color: var(--muted-2); font-size: 0.8rem; }
+
+@media (max-width: 1080px) {
+  .opinion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .cmp-picks, .opinion-grid, .bench-legend { grid-template-columns: 1fr; }
+  .capacity-table-row { grid-template-columns: minmax(0, 1fr) repeat(3, auto); }
+  .capacity-table-row .cov-bar { grid-column: 1 / -1; }
+  .comparison-section, .opinion-section { padding: 14px; }
+}
 </style>
 </head>
 <body>
 <div class="shell">
   <section class="hero">
-    <div class="eyebrow">Actualizado 18 de octubre de 2026</div>
+    <div class="eyebrow">Versión 2.0 · actualizado 1 de diciembre de 2026</div>
     <div class="hero-grid">
       <div>
         <h1>Costear <span>coding agents</span> sin humo.</h1>
         <p>
-          Esta versión ya no mira solo OpenCode Go. Ahora estima carga real de trabajo para OpenCode Go,
-          Claude Code y Codex de GPT, con presets de <strong>debug</strong>, <strong>features</strong>,
-          <strong>diseño</strong>, <strong>infraestructura</strong> y <strong>seguridad</strong>.
-          La comparación mezcla precios oficiales, límites publicados y una lectura práctica de cuándo conviene
-          suscripción vs API.
+          Cinco proveedores en una sola calculadora: <strong>Claude Code</strong>, <strong>Codex</strong>,
+          <strong>Gemini / Antigravity</strong>, <strong>Grok Build</strong> y <strong>OpenCode Go</strong>.
+          Describe tu carga de trabajo y la página calcula, para cada uno, el plan más barato que la aguanta,
+          cuánto te costaría por API y qué tan bueno es el modelo según benchmarks actuales.
         </p>
       </div>
       <aside class="hero-side">
-        <h2>Qué sí responde</h2>
+        <h2>Qué responde</h2>
         <ul>
-          <li><strong>Cuánto costaría tu mes</strong> si trabajas con un modelo concreto y una carga parecida a un SaaS real.</li>
-          <li><strong>Si OpenCode Go aguanta o no</strong> tus ventanas de 5 horas, semana y mes.</li>
-          <li><strong>Qué stack sale más lógico</strong> para diseño, bug fixing, features largas, infra y seguridad.</li>
+          <li><strong>Qué plan te alcanza</strong> en cada proveedor y qué porcentaje de tu carga cubre si no alcanza.</li>
+          <li><strong>Cuánto costaría tu mes por API</strong> con el modelo que elijas, incluidos tramos de contexto largo.</li>
+          <li><strong>Qué modelo rinde más por dólar</strong> según AA Index, Terminal-Bench 4, FrontierCode y WebDev Arena.</li>
+          <li><strong>Qué opino de cada plan</strong>, con las quejas reales de la comunidad.</li>
         </ul>
       </aside>
     </div>
@@ -1488,24 +1561,27 @@ input[type="range"] {
         <article class="kpi">
           <div class="label">Output total / mes</div>
           <div class="value" id="outputMonth"></div>
-          <div class="sub">Te pega más duro en modelos premium tipo Fable o GPT-6 Astra.</div>
+          <div class="sub">Te pega más duro en modelos premium tipo Fable 5.2 o GPT-6.2 Astra.</div>
         </article>
       </section>
 
-      <nav class="sticky-nav" id="stickyNav">
-        <button class="active" data-scroll="goCard"><img src="assets/opencode-dark.svg" height="16" style="vertical-align:middle;margin-right:5px">OpenCode Go</button>
-        <button data-scroll="claudeCard"><img src="assets/claude-ai-icon.svg" height="16" style="vertical-align:middle;margin-right:5px">Claude Code</button>
-        <button data-scroll="codexCard"><img src="assets/codex_dark.svg" height="16" style="vertical-align:middle;margin-right:5px">Codex</button>
-      </nav>
+      <nav class="sticky-nav" id="stickyNav"></nav>
 
-      <section class="provider-stack">
+      <section class="comparison-section" id="comparisonSection">
+        <div class="panel-title">Comparativa para tu carga</div>
+        <p class="section-lead">Cada proveedor con el modelo que tienes seleccionado en su tarjeta. El plan sugerido es el más barato cuya cuota publicada cubre tus prompts del mes; la cobertura dice qué parte de tu carga aguanta. Cambia el modelo en cada tarjeta y esta tabla se actualiza.</p>
+        <div class="cmp-picks" id="comparisonPicks"></div>
+        <div class="cmp-wrap" id="comparisonTable"></div>
+      </section>
+
+      <section class="provider-stack" id="providerStack">
         <article class="provider-card" id="goCard">
           <div class="provider-head">
             <div class="provider-title">
               <img src="assets/opencode-dark.svg" height="32" style="flex-shrink:0">
               <div>
                 <h3>OpenCode Go</h3>
-                <p>Modelo abierto barato, cuota fija de entrada y techo duro por ventanas de uso. Bueno cuando quieres volumen y flexibilidad multmodelo sin irte a Claude/OpenAI.</p>
+                <p>El plan más barato del mercado: $10 al mes por modelos abiertos y algunos cerrados (Haiku 5.5, GPT-6 Luna, Gemini 4 Argon, Grok 4.7), con un tope en dólares por modelo. Ideal para volumen y como segundo agente.</p>
               </div>
             </div>
             <aside class="provider-side">
@@ -1515,7 +1591,7 @@ input[type="range"] {
                 <div class="plan-tr"><span class="ptd name">Go</span><span class="ptd usd"><strong data-usd="10">$10</strong>/mes</span><span class="ptd converted"><strong data-usd="10"></strong></span></div>
                 <div class="plan-tr"><span class="ptd name">Go Plus</span><span class="ptd usd"><strong data-usd="40">$40</strong>/mes</span><span class="ptd converted"><strong data-usd="40"></strong></span></div>
               </div>
-              <div class="plan-footer">Cada modelo tiene su propio tope mensual en dólares ($15, $30, $60 u $80 en Go): la ventana de 5h es el 20% de ese tope y la semana el 50%. Go Plus amplía el tope entre 2× y 8× según el modelo. Al agotarlo puedes seguir con los modelos gratis o pasar a tu balance pay-as-you-go.</div>
+              <div class="plan-footer">Cada modelo tiene su propio tope mensual en dólares (de $15 a $200 en Go): la ventana de 5h es el 20% de ese tope y la semana el 50%. Go Plus amplía el tope entre 2× y 4× según el modelo. Al agotarlo puedes seguir con los modelos gratis o pasar a tu balance pay-as-you-go.</div>
             </aside>
           </div>
           <div class="provider-body">
@@ -1573,158 +1649,63 @@ input[type="range"] {
           </div>
         </article>
 
-        <article class="provider-card" id="claudeCard">
-          <div class="provider-head">
-            <div class="provider-title">
-              <img src="assets/claude-ai-icon.svg" height="32" style="flex-shrink:0">
-              <div>
-                <h3>Claude Code</h3>
-                <p>Muy fuerte para reasoning largo, revisión de código y trabajo con contexto pesado. La versión suscripción tiene límites blandos por sesión/semana; con API pagas por token y no te frena con un techo duro por prompt.</p>
-              </div>
-            </div>
-            <aside class="provider-side">
-              <div class="panel-title">Planes individuales <span class="tag info">2× límites 5h</span></div>
-              <div class="plan-table">
-                <div class="plan-tr header"><span class="ptd name">Plan</span><span class="ptd usd">USD</span><span class="ptd converted" data-col="converted">COP</span></div>
-                <div class="plan-tr"><span class="ptd name">Pro</span><span class="ptd usd"><strong data-usd="20">$20</strong>/mes</span><span class="ptd converted"><strong data-usd="20"></strong></span></div>
-                <div class="plan-tr"><span class="ptd name">Max 5x</span><span class="ptd usd"><strong data-usd="100">$100</strong></span><span class="ptd converted"><strong data-usd="100"></strong></span></div>
-                <div class="plan-tr"><span class="ptd name">Max 20x</span><span class="ptd usd"><strong data-usd="200">$200</strong></span><span class="ptd converted"><strong data-usd="200"></strong></span></div>
-              </div>
-              <div class="plan-footer">Capacidad estimada a partir del límite publicado de tokens por ventana de 5h (Pro 88K · Max 5x 176K · Max 20x 440K). El cuello de botella en suscripciones es el output: solo se cuentan output tokens contra el límite de ventana (el input, aunque alto, no agota la cuota). <strong>Si entras con API key, es pay as you go sin techo de ventana.</strong></div>
-            </aside>
-          </div>
-          <div class="provider-body">
-            <div class="model-grid" id="claudeModels"></div>
-            <div class="provider-metrics">
-              <div class="metric-box">
-                <div class="label">Costo API / request</div>
-                <div class="value" id="claudeReqCost"></div>
-                <div class="sub">Input + caché + output con el perfil actual.</div>
-              </div>
-              <div class="metric-box">
-                <div class="label">Costo API / mes</div>
-                <div class="value" id="claudeMonthCost"></div>
-                <div class="sub" id="claudeMonthCostCop"></div>
-              </div>
-              <div class="metric-box">
-                <div class="label">Plan suficiente</div>
-                <div class="value" id="claudePlanHint"></div>
-                <div class="sub" id="claudePlanSub">Solo orientación. Claude no publica un tope simple por tokens para Pro/Max.</div>
-              </div>
-              <div class="metric-box">
-                <div class="label">Costo día activo</div>
-                <div class="value" id="claudeDayCost"></div>
-                <div class="sub">Útil para contrastar con sesiones pesadas de arquitectura o seguridad.</div>
-              </div>
-            </div>
-            <div id="claudeCapacity" class="capacity-block"></div>
-            <div class="feature-note" id="claudeFeatureNote"></div>
-            <div id="claudeStatus" class="status"></div>
-          </div>
-        </article>
-
-        <article class="provider-card" id="codexCard">
-          <div class="provider-head">
-            <div class="provider-title">
-              <img src="assets/codex_dark.svg" height="32" style="flex-shrink:0">
-              <div>
-                <h3>Codex de GPT</h3>
-                <p>El más fuerte cuando quieres mezclar coding, búsqueda, artefactos, herramientas y trabajo profesional amplio. Codex ahora vive dentro de la app de escritorio de ChatGPT junto a Chat y Work, y también se puede medir por tokens/créditos en API y uso flexible.</p>
-              </div>
-            </div>
-            <aside class="provider-side">
-              <div class="panel-title">Acceso</div>
-              <div class="plan-table">
-                <div class="plan-tr header"><span class="ptd name">Plan</span><span class="ptd usd">USD</span><span class="ptd converted" data-col="converted">COP</span></div>
-                <div class="plan-tr"><span class="ptd name">ChatGPT Plus</span><span class="ptd usd"><strong data-usd="20">$20</strong></span><span class="ptd converted"><strong data-usd="20"></strong></span></div>
-                <div class="plan-tr"><span class="ptd name">Pro</span><span class="ptd usd"><strong data-usd="100">$100</strong></span><span class="ptd converted"><strong data-usd="100"></strong></span></div>
-                <div class="plan-tr"><span class="ptd name">Pro</span><span class="ptd usd"><strong data-usd="200">$200</strong></span><span class="ptd converted"><strong data-usd="200"></strong></span></div>
-              </div>
-              <div class="plan-footer">Capacidad estimada a partir del límite de tokens por ventana de 5h (Plus 86K · Pro $100 344K · Pro $200 688K). La familia GPT-6 (Astra, Sol, Luna) y GPT-6.1 Sol abaratan el flujo diario: 6.1 Sol cuesta $2/$10 y Luna $0.10/$0.50. Por encima de 272K tokens de input aplica la tarifa de contexto largo. <strong>Con API key es pay as you go sin techo de ventana.</strong></div>
-            </aside>
-          </div>
-          <div class="provider-body">
-            <div class="model-grid" id="codexModels"></div>
-            <div class="provider-metrics">
-              <div class="metric-box">
-                <div class="label">Costo API / request</div>
-                <div class="value" id="codexReqCost"></div>
-                <div class="sub">Estimado con el modelo seleccionado.</div>
-              </div>
-              <div class="metric-box">
-                <div class="label">Costo API / mes</div>
-                <div class="value" id="codexMonthCost"></div>
-                <div class="sub" id="codexMonthCostCop"></div>
-              </div>
-              <div class="metric-box">
-                <div class="label">Créditos / mes</div>
-                <div class="value" id="codexCredits"></div>
-                <div class="sub">Usando la rate card oficial de Codex para el modelo.</div>
-              </div>
-              <div class="metric-box">
-                <div class="label">Plan sugerido</div>
-                <div class="value" id="codexPlanHint"></div>
-                <div class="sub" id="codexPlanSub">La guía real depende del uso y del modo rápido, no solo de dólares.</div>
-              </div>
-            </div>
-            <div id="codexCapacity" class="capacity-block"></div>
-            <div class="feature-note" id="codexFeatureNote"></div>
-            <div id="codexStatus" class="status"></div>
-          </div>
-        </article>
       </section>
 
       <section class="bottom-grid">
         <aside class="note">
           <div class="panel-title">Notas que importan</div>
           <ul>
-            <li><strong>OpenCode Go</strong> es el más fácil de modelar porque sí publica ventanas claras en dólares y una tabla de requests por modelo.</li>
-            <li><strong>Claude Code suscripción</strong> y <strong>Codex en ChatGPT</strong> no equivalen a una bolsa de tokens pública simple. Aquí se muestran umbrales prácticos, no una promesa contractual.</li>
-            <li><strong>Claude vía API</strong> gana claridad financiera: pagas por token y no te corta por plan, pero en tareas largas Opus se dispara muy rápido.</li>
-            <li><strong>Codex</strong> suele ser el más versátil para mezclar coding con flujos más amplios. Para puro volumen barato, normalmente pierde contra OpenCode Go.</li>
+            <li><strong>Solo OpenCode Go, Claude y Codex publican cifras</strong> con las que se puede calcular capacidad. Google AI Pro/Ultra y The X Subscription de xAI venden múltiplos (5×, 20×, 50×) de una base que no publican.</li>
+            <li><strong>Las capacidades de Claude y Codex son estimaciones</strong> a partir de tokens de output por ventana y del precio relativo de cada modelo. Sirven para comparar planes, no son una promesa contractual.</li>
+            <li><strong>Gemini 4 Neon cambió el mapa</strong>: rinde como los mejores (AA Index 62) costando $3/$15, y AI Pro lo incluye por $19.99. Lo frena la opacidad de las cuotas y un tool use menos fiable que Claude.</li>
+            <li><strong>Grok vale por el paquete, no por el modelo</strong>: The X Subscription incluye Cursor Pro, pero Grok 4.7 va muy por detrás en todos los benchmarks de coding.</li>
+            <li><strong>La API sin techo</strong> gana claridad financiera, pero con modelos frontier en tareas largas el costo se dispara: la comparativa muestra cuánto sería tu mes por API en cada proveedor.</li>
           </ul>
         </aside>
       </section>
 
-      <section class="benchmark-section">
+      <section class="benchmark-section" id="benchmarkSection">
         <div class="panel-title">Precios vía API</div>
-        <p style="color:var(--muted);font-size:0.82rem;line-height:1.55;margin-bottom:12px">
-          Tarifas en USD por cada millón de tokens. Los precios de entrada y salida alimentan los cálculos y el costo blended del gráfico.
-        </p>
+        <p class="section-lead">Tarifas en USD por cada millón de tokens (tramo estándar). Los modelos sin precio público de API no aparecen aquí.</p>
         <div id="benchmarkPriceTable"></div>
 
         <div class="panel-title">Benchmarks</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin-bottom:12px;color:var(--muted-2);font-size:0.82rem;line-height:1.55">
-          <span><strong style="color:var(--muted)">SWE-bench V</strong> → % issues GitHub resueltos (código real)</span>
-          <span><strong style="color:var(--muted)">SWE-bench Pro</strong> → Multi-lenguaje, scaffold estándar, más justo</span>
-          <span><strong style="color:var(--muted)">GPQA Diamond</strong> → Razonamiento nivel PhD, propósito general</span>
-          <span><strong style="color:var(--muted)">Terminal-Bench</strong> → Tareas de terminal, debugging, infra</span>
-          <span><strong style="color:var(--muted)">Costo blended</strong> → Promedio input+output $/1M tokens</span>
+        <div class="bench-legend">
+          <span><strong>AA Index</strong> → Artificial Analysis Intelligence Index: índice independiente que agrega muchas pruebas. Es el eje del gráfico.</span>
+          <span><strong>Terminal-Bench 4</strong> → tareas reales de terminal: debugging, infra, scripts (4.0 y 4.1).</span>
+          <span><strong>FrontierCode 2.0</strong> → coding agéntico difícil en repos grandes.</span>
+          <span><strong>OSWorld 2.x</strong> → uso de computador (computer use) en tareas reales.</span>
+          <span><strong>WebDev Arena</strong> → Elo de votos humanos comparando apps web generadas.</span>
+          <span><strong>SWE-bench Pro / GPQA</strong> → se mantienen para la generación anterior; los labs ya casi no los reportan.</span>
         </div>
-        <p style="color:var(--muted);font-size:0.82rem;line-height:1.55;margin-bottom:12px">
-          Scores sobre 21 modelos. Celdas vacías = sin dato oficial comparable. "Oficial parcial" indica que el proveedor publicó las métricas comparables disponibles; el resto viene de benchmarks/agregadores externos.
-        </p>
+        <p class="section-lead" id="benchmarkLead">Celdas vacías = sin dato público comparable. "Oficial" viene del proveedor; "AA" de Artificial Analysis; "Arena" de arena.ai. Ojo: las cifras de cada proveedor usan su propio harness y no siempre son comparables entre sí.</p>
         <div id="benchmarkTable"></div>
         <div id="benchmarkChart"><div style="text-align:center;padding:80px 0;color:var(--muted-2);font-size:0.92rem" id="chartFallback">Cargando gráfico…</div></div>
         <div id="chartChips" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px"></div>
         <div id="chartChipsFamilies" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px"></div>
 
         <div class="panel-title" style="margin-top:4px">Dónde brilla cada uno</div>
-        <p style="color:var(--muted);font-size:0.92rem;line-height:1.55;margin-bottom:12px">
-          Para cada escenario, el modelo con mejor puntaje en el benchmark relevante y la opción con mejor relación costo/rendimiento.
-        </p>
+        <p class="section-lead">Para cada escenario, el modelo con mejor puntaje en el benchmark relevante y la opción con mejor relación costo/rendimiento.</p>
         <div class="scenario-grid" id="scenarioGrid"></div>
+      </section>
+
+      <section class="opinion-section" id="opinionSection">
+        <div class="panel-title">Mi opinión de cada plan</div>
+        <p class="section-lead">Lectura honesta con los precios, límites y benchmarks de arriba y lo que reportan desarrolladores en foros, Reddit y Hacker News (diciembre 2026). Es opinión, no un dato oficial.</p>
+        <div class="opinion-grid" id="opinionGrid"></div>
       </section>
 
       <section class="sources-section">
         <div class="panel-title">Fuentes</div>
         <ul>
-          <li><strong>OpenCode Go</strong> — Límites y precios por 1M tokens de <code>opencode.ai/docs/go</code>; Qwen 3.5 Plus usa como referencia la tarifa internacional vigente de Alibaba Model Studio <span class="tag info">4 ago 2026</span></li>
-          <li><strong>Claude Code</strong> — Precios API, lanzamientos y system cards publicados por Anthropic; Opus 5 entra al gráfico con 96.0% en SWE-bench Verified y 79.2% en SWE-bench Pro <span class="tag info">4 ago 2026</span></li>
-          <li><strong>DeepSeek</strong> — Precios oficiales de <code>api-docs.deepseek.com</code>, con el recorte del 75% en V4 Pro y la deprecación de los alias legacy <span class="tag info">24 jul 2026</span></li>
-          <li><strong>Codex / GPT</strong> — Precios API, rate card de créditos, planes ChatGPT y benchmarks publicados por OpenAI; incluye los recortes del 30 de julio para GPT-5.6 Luna (-80%) y Terra (-20%), además de Fast mode para Sol <span class="tag info">4 ago 2026</span></li>
+          <li><strong>OpenCode Go</strong> — Requests por 5h y topes por modelo de <code>opencode.ai/console/go</code>; reglas de ventana en <code>opencode.ai/docs/go</code> <span class="tag info">1 dic 2026</span></li>
+          <li><strong>Claude</strong> — Precios en <code>platform.claude.com</code>, planes en <code>claude.com/pricing</code>, benchmarks de los anuncios de Fable 5.2 y Sonnet 5.5 <span class="tag info">1 dic 2026</span></li>
+          <li><strong>OpenAI</strong> — Precios en <code>developers.openai.com</code>, planes y mensajes por 5h en <code>learn.chatgpt.com/docs/pricing</code>, anuncio de GPT-6.2 <span class="tag info">1 dic 2026</span></li>
+          <li><strong>Google</strong> — Precios en <code>aistudio.google.com/docs/pricing</code>, planes en <code>one.google.com</code> y <code>antigravity.google/docs/plans</code>, cuotas de Code Assist en <code>docs.cloud.google.com</code>, anuncios de Gemini 4 en <code>blog.google</code> <span class="tag info">1 dic 2026</span></li>
+          <li><strong>xAI</strong> — Precios en <code>docs.grok.com/developers/pricing</code>, planes en <code>docs.grok.com/x-subscription/pricing</code> <span class="tag info">1 dic 2026</span></li>
+          <li><strong>Benchmarks independientes</strong> — <code>artificialanalysis.ai</code> (Intelligence Index, Terminal-Bench 4.0) y <code>arena.ai</code> (WebDev Arena) <span class="tag info">1 dic 2026</span></li>
           <li><strong>TRM</strong> — Tasas obtenidas de <code>api.frankfurter.dev</code>. Última consulta: <span id="ratesDate">5 may 2026</span></li>
-          <li>Logos de proveedores obtenidos de <a href="https://svgl.app" style="color:var(--codex);text-decoration:none">svgl.app</a></li>
+          <li>Logos de OpenCode, Claude y Codex de <a href="https://svgl.app" style="color:var(--codex);text-decoration:none">svgl.app</a>; los de Google y xAI son íconos genéricos.</li>
           <li class="full">Los valores pueden desactualizarse. Verifica siempre contra la fuente oficial antes de tomar decisiones financieras.</li>
         </ul>
       </section>
@@ -1754,8 +1735,10 @@ const state = {
   usageProfile: "normal",
   goModel: "deepseekFlash41",
   claudeModel: "sonnet55",
-  codexModel: "gpt61sol",
-  currency: localStorage.getItem('ai-currency') || 'usd',
+  codexModel: "gpt62sol",
+  geminiModel: "neon",
+  grokModel: "grok47",
+  currency: (() => { try { return localStorage.getItem('ai-currency') || 'usd'; } catch (e) { return 'usd'; } })(),
   trm: initialRates.copUsd,
   eurUsd: initialRates.eurUsd,
   mxnUsd: initialRates.mxnUsd
@@ -1774,7 +1757,9 @@ const presets = {
     outputTokens: 360,
     goModel: "qwen37plus",
     claudeModel: "sonnet55",
-    codexModel: "gpt6luna"
+    codexModel: "gpt6luna",
+    geminiModel: "hydrogen",
+    grokModel: "grok47"
   },
   feature: {
     name: "Feature SaaS",
@@ -1788,7 +1773,9 @@ const presets = {
     outputTokens: 650,
     goModel: "deepseekPro",
     claudeModel: "sonnet55",
-    codexModel: "gpt61sol"
+    codexModel: "gpt62sol",
+    geminiModel: "neon",
+    grokModel: "grok47"
   },
   design: {
     name: "Diseño / UX",
@@ -1802,7 +1789,9 @@ const presets = {
     outputTokens: 720,
     goModel: "minimax3",
     claudeModel: "sonnet55",
-    codexModel: "gpt61sol"
+    codexModel: "gpt62sol",
+    geminiModel: "neon",
+    grokModel: "grok47"
   },
   infra: {
     name: "Infra / DevOps",
@@ -1814,9 +1803,11 @@ const presets = {
     inputTokens: 1200,
     cachedTokens: 100000,
     outputTokens: 780,
-    goModel: "glm52",
-    claudeModel: "fable51",
-    codexModel: "gpt61sol"
+    goModel: "glm53",
+    claudeModel: "opus55",
+    codexModel: "gpt62sol",
+    geminiModel: "neon",
+    grokModel: "grok47"
   },
   security: {
     name: "Seguridad / auditoría",
@@ -1828,9 +1819,11 @@ const presets = {
     inputTokens: 1500,
     cachedTokens: 120000,
     outputTokens: 920,
-    goModel: "kimiK27",
-    claudeModel: "opus55",
-    codexModel: "gpt6astra"
+    goModel: "kimiK31pro",
+    claudeModel: "fable52",
+    codexModel: "gpt62astra",
+    geminiModel: "carbon",
+    grokModel: "grok47"
   }
 };
 
@@ -1861,42 +1854,49 @@ const usageProfiles = {
   }
 };
 
-// Fuente: opencode.ai/docs/go (oct 2026). Cada modelo tiene su propio tope mensual en dólares;
-// la ventana de 5h es el 20% de ese tope y la semana el 50%. req5h/reqWeek/reqMonth son las
-// estimaciones oficiales del plan Go $10; Go Plus ($40) amplía el tope con un multiplicador por modelo.
+// Fuente: opencode.ai/console/go#limits (1 dic 2026). La consola ya solo publica requests por ventana
+// de 5h y el tope mensual en dólares de cada modelo (Go y Go Plus por separado: el multiplicador va
+// de 2× a 4× según el modelo). La ventana de 5h es el 20% del tope mensual y la semana el 50%
+// (opencode.ai/docs/go), así que reqWeek y reqMonth se derivan de req5h.
 const GO_WINDOW_SHARE = 0.2;
 const GO_WEEK_SHARE = 0.5;
 
 const goModels = {
-  deepseekFlash41: { name: "DeepSeek V4.1 Flash", monthlyLimit: 80, plusMonthlyLimit: 160, req5h: 34670, reqWeek: 86670, reqMonth: 173330, label: "Volumen bestia", input: 0.15, output: 0.60, apiPriceNote: "fuera de pico; pico: $0.30/$1.20" },
-  muse13: { name: "Muse Spark 1.3", monthlyLimit: 60, plusMonthlyLimit: 120, req5h: 45300, reqWeek: 113300, reqMonth: 226600, label: "Volumen bestia · Contributor", input: 0.10, output: 0.20 },
-  mimo26flash: { name: "MiMo-V2.6-Flash", monthlyLimit: 60, plusMonthlyLimit: 120, req5h: 30100, reqWeek: 75200, reqMonth: 150400, label: "Volumen bestia", input: 0.14, output: 0.28 },
-  longcat2: { name: "LongCat-2.0", monthlyLimit: 60, plusMonthlyLimit: 240, req5h: 11400, reqWeek: 28600, reqMonth: 57200, label: "Muy rentable", input: 0.30, output: 1.20 },
-  glm53flash: { name: "GLM-5.3-Flash", monthlyLimit: 60, plusMonthlyLimit: 180, req5h: 6320, reqWeek: 15790, reqMonth: 31580, label: "Muy rentable", input: 0.15, output: 0.50 },
-  qwen38flash: { name: "Qwen3.8 Flash", monthlyLimit: 30, plusMonthlyLimit: 90, req5h: 5400, reqWeek: 13500, reqMonth: 27000, label: "Muy rentable · tope $30", input: 0.15, output: 0.47 },
-  qwen37plus: { name: "Qwen3.7 Plus", monthlyLimit: 60, plusMonthlyLimit: 180, req5h: 4300, reqWeek: 10800, reqMonth: 21600, label: "Muy rentable", input: 0.40, output: 1.60, apiPriceNote: "≤256K; >256K: $1.20/$4.80" },
-  hy3: { name: "Hy3", monthlyLimit: 60, plusMonthlyLimit: 240, req5h: 4300, reqWeek: 10750, reqMonth: 21500, label: "Muy rentable", input: 0.14, output: 0.58 },
-  gpt6luna: { name: "GPT-6 Luna", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 4230, reqWeek: 10560, reqMonth: 21130, label: "OpenAI barato · tope $15", input: 0.10, output: 0.50, apiPriceNote: "≤272K; >272K: $0.20/$0.75" },
-  haiku55: { name: "Claude Haiku 5.5", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 3850, reqWeek: 9620, reqMonth: 19230, label: "Claude en Go · tope $15", input: 0.10, output: 0.50, apiPriceNote: "≤100K; >100K: $0.50/$2.50" },
-  mimo26pro: { name: "MiMo-V2.6-Pro", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 3250, reqWeek: 8150, reqMonth: 16300, label: "Balance general · tope $15", input: 0.435, output: 0.87 },
-  minimax3: { name: "MiniMax M3", monthlyLimit: 60, plusMonthlyLimit: 180, req5h: 3200, reqWeek: 8000, reqMonth: 16000, label: "Balance general", input: 0.30, output: 1.20 },
-  gpt56luna: { name: "GPT-5.6 Luna", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 2050, reqWeek: 5100, reqMonth: 10250, label: "OpenAI · tope $15", input: 0.20, output: 1.20, apiPriceNote: "≤272K; >272K: $0.40/$1.80" },
-  hy4: { name: "Hy4 preview", monthlyLimit: 30, plusMonthlyLimit: 120, req5h: 1350, reqWeek: 3380, reqMonth: 6770, label: "Preview · tope $30", input: 0.834, output: 2.501 },
-  kimiK27: { name: "Kimi K2.7 Code", monthlyLimit: 60, plusMonthlyLimit: 180, req5h: 1350, reqWeek: 3380, reqMonth: 6750, label: "Agentic coding, contexto 256K", input: 0.95, output: 4.00 },
-  deepseekPro: { name: "DeepSeek V4 Pro", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 1050, reqWeek: 2600, reqMonth: 5200, label: "Fuerte · tope $15", input: 0.66, output: 1.98, apiPriceNote: "fuera de pico; pico: $1.32/$3.96" },
-  glm52: { name: "GLM-5.2", monthlyLimit: 60, plusMonthlyLimit: 180, req5h: 880, reqWeek: 2150, reqMonth: 4300, label: "Más caro por request", input: 1.40, output: 4.40 },
-  gemini4argon: { name: "Gemini 4 Argon", monthlyLimit: 60, plusMonthlyLimit: 240, req5h: 440, reqWeek: 1080, reqMonth: 2120, label: "Contributor · límite 2× promo", input: 4.00, output: 20.00 },
-  glm53: { name: "GLM-5.3", monthlyLimit: 15, plusMonthlyLimit: 120, req5h: 220, reqWeek: 540, reqMonth: 1080, label: "Cuota baja en Go, 8× en Plus", input: 1.40, output: 4.40 },
-  grok47: { name: "Grok 4.7", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 169, reqWeek: 423, reqMonth: 845, label: "Cuota mínima, solo puntual", input: 2.00, output: 6.00, apiPriceNote: "≤200K; >200K: $4/$12" },
-  qwen38max: { name: "Qwen3.8 Max", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 160, reqWeek: 400, reqMonth: 810, label: "Cuota mínima, solo puntual", input: 2.00, output: 6.00 },
-  kimiK3: { name: "Kimi K3", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 110, reqWeek: 250, reqMonth: 490, label: "Cuota mínima, solo puntual", input: 3.00, output: 15.00 }
+  hy4flash: { name: "Hy4 flash", monthlyLimit: 100, plusMonthlyLimit: 200, req5h: 60700, label: "Volumen bestia · nuevo" },
+  muse13: { name: "Muse Spark 1.3", monthlyLimit: 60, plusMonthlyLimit: 120, req5h: 45300, label: "Volumen bestia · Contributor", input: 0.10, output: 0.20 },
+  deepseekFlash41: { name: "DeepSeek V4.1 Flash", monthlyLimit: 100, plusMonthlyLimit: 200, req5h: 43300, label: "Volumen bestia · build 1017", input: 0.15, output: 0.60, apiPriceNote: "fuera de pico; pico: $0.30/$1.20" },
+  mimo26flash: { name: "MiMo-V2.6-Flash", monthlyLimit: 60, plusMonthlyLimit: 120, req5h: 30100, label: "Volumen bestia", input: 0.14, output: 0.28 },
+  longcat25: { name: "LongCat-2.5", monthlyLimit: 60, plusMonthlyLimit: 240, req5h: 11400, label: "Muy rentable · reemplaza 2.0" },
+  glm53flash: { name: "GLM-5.3-Flash", monthlyLimit: 60, plusMonthlyLimit: 180, req5h: 6320, label: "Muy rentable", input: 0.15, output: 0.50 },
+  qwen38flash: { name: "Qwen3.8 Flash", monthlyLimit: 30, plusMonthlyLimit: 90, req5h: 5400, label: "Muy rentable · tope $30", input: 0.15, output: 0.47 },
+  qwen37plus: { name: "Qwen3.7 Plus", monthlyLimit: 60, plusMonthlyLimit: 180, req5h: 4310, label: "Muy rentable", input: 0.40, output: 1.60, apiPriceNote: "≤256K; >256K: $1.20/$4.80" },
+  hy3: { name: "Hy3", monthlyLimit: 60, plusMonthlyLimit: 240, req5h: 4300, label: "Muy rentable", input: 0.14, output: 0.58 },
+  gpt6luna: { name: "GPT-6 Luna", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 4230, label: "OpenAI barato · tope $15", input: 0.10, output: 0.50, apiPriceNote: "≤272K; >272K: $0.20/$0.75" },
+  minimax31flash: { name: "MiniMax M3.1 Flash", monthlyLimit: 20, plusMonthlyLimit: 80, req5h: 3880, label: "Open weights · nuevo · tope $20" },
+  haiku55: { name: "Claude Haiku 5.5", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 3850, label: "Claude en Go · tope $15", input: 0.10, output: 0.50, apiPriceNote: "≤100K; >100K: $0.50/$2.50" },
+  mimo26pro: { name: "MiMo-V2.6-Pro", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 3260, label: "Balance general · tope $15", input: 0.435, output: 0.87 },
+  minimax3: { name: "MiniMax M3", monthlyLimit: 60, plusMonthlyLimit: 180, req5h: 3210, label: "Balance general", input: 0.30, output: 1.20 },
+  hy4: { name: "Hy4", monthlyLimit: 60, plusMonthlyLimit: 240, req5h: 2710, label: "Sale de preview · nuevo" },
+  glm53: { name: "GLM-5.3", monthlyLimit: 200, plusMonthlyLimit: 400, req5h: 2640, label: "Tope subió de $15 a $200", input: 1.40, output: 4.40 },
+  gpt56luna: { name: "GPT-5.6 Luna", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 2050, label: "OpenAI · tope $15", input: 0.20, output: 1.20, apiPriceNote: "≤272K; >272K: $0.40/$1.80" },
+  hy4preview: { name: "Hy4 preview", monthlyLimit: 30, plusMonthlyLimit: 120, req5h: 1350, label: "Preview · tope $30", input: 0.834, output: 2.501 },
+  deepseekPro: { name: "DeepSeek V4 Pro", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 1040, label: "Fuerte · tope $15", input: 0.66, output: 1.98, apiPriceNote: "fuera de pico; pico: $1.32/$3.96" },
+  kimiK31pro: { name: "Kimi K3.1 Pro", monthlyLimit: 60, plusMonthlyLimit: 120, req5h: 588, label: "Top abierto en Terminal-Bench 4 · nuevo" },
+  qwen4max: { name: "Qwen4 Max", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 463, label: "Nuevo · tope $15" },
+  step5: { name: "Step 5", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 426, label: "Nuevo · tope $15" },
+  gemini4argon: { name: "Gemini 4 Argon", monthlyLimit: 30, plusMonthlyLimit: 120, req5h: 283, label: "Google en Go · tope bajó a $30", input: 4.00, output: 20.00 },
+  grok47: { name: "Grok 4.7", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 169, label: "Cuota mínima, solo puntual", input: 2.00, output: 6.00, apiPriceNote: "≤200K; >200K: $4/$12" },
+  qwen38max: { name: "Qwen3.8 Max", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 162, label: "Cuota mínima, solo puntual", input: 2.00, output: 6.00 },
+  kimiK3: { name: "Kimi K3", monthlyLimit: 15, plusMonthlyLimit: 60, req5h: 98, label: "Cuota mínima, solo puntual", input: 3.00, output: 15.00 }
 };
 
 for (const model of Object.values(goModels)) {
+  model.reqMonth = Math.round(model.req5h / GO_WINDOW_SHARE);
+  model.reqWeek = Math.round(model.req5h * GO_WEEK_SHARE / GO_WINDOW_SHARE);
   model.costPerReq = model.monthlyLimit / model.reqMonth;
 }
 
-// quotaMultiplier de Opus 5.5 / Haiku 5.5 / Fable 5.1 / Sonnet 5.5: Anthropic no publica el consumo de cuota
+// quotaMultiplier de Opus 5.5 / Haiku 5.5 / Fable 5.x / Sonnet 5.5: Anthropic no publica el consumo de cuota
 // por modelo; se estima proporcional al precio API frente al predecesor.
 // longContext: tarifa que aplica cuando input + caché del request supera el umbral.
 const claudeModels = {
@@ -1909,25 +1909,47 @@ const claudeModels = {
   opus55:   { name: "Opus 5.5",   input: 4, cached: 0.20, output: 20, context: "1M · 128K · effort default medium", tier: "Opus actual, 20% más barato", quotaMultiplier: 1.64 },
   opus5:    { name: "Opus 5",     input: 5, cached: 0.50, output: 25, context: "1M · 128K · effort low→max", tier: "Generación anterior", quotaMultiplier: 2.05 },
   opus48:   { name: "Opus 4.8",   input: 5, cached: 0.50, output: 25, context: "1M · 128K output",        tier: "Legacy", quotaMultiplier: 2.05 },
-  fable51:  { name: "Fable 5.1",  input: 10, cached: 0.25, output: 50, context: "1M · 128K output",       tier: "Mythos-class público", quotaMultiplier: 4.10 }
+  fable52:  { name: "Fable 5.2",  input: 8, cached: 0.20, output: 40, context: "1M · 128K output · fast mode $16/$80", tier: "Mythos-class actual, 20% más barato", quotaMultiplier: 3.28 },
+  fable51:  { name: "Fable 5.1",  input: 10, cached: 0.25, output: 50, context: "1M · 128K output",       tier: "Generación anterior", quotaMultiplier: 4.10 }
 };
 
 // Fuente: developers.openai.com/api/docs/pricing (oct 2026). Créditos Codex = 25 × precio USD.
 // quotaMultiplier relativo a GPT-5.6 Sol a precio de lista ($5). longContext: tarifa >272K de input;
 // el precio de caché largo no se publica por separado y se asume 2× el corto, igual que input.
 const codexModels = {
+  gpt62astra: {
+    name: "GPT-6.2 Astra",
+    input: 8, cached: 0.40, output: 40, context: "1.05M · 128K output",
+    creditsInput: 200, creditsCached: 10, creditsOutput: 1000,
+    tier: "Tope de gama actual, 20% más barato", quotaMultiplier: 1.60,
+    apiPriceNote: ">272K: $16/$60", longContext: { threshold: 272_000, input: 16, cached: 0.80, output: 60 }
+  },
+  gpt62sol: {
+    name: "GPT-6.2 Sol",
+    input: 2, cached: 0.10, output: 10, context: "tarifa ≤272K",
+    creditsInput: 50, creditsCached: 2.5, creditsOutput: 250,
+    tier: "Sol actual · casi Astra en FrontierCode", quotaMultiplier: 0.40,
+    apiPriceNote: ">272K: $4/$15", longContext: { threshold: 272_000, input: 4, cached: 0.20, output: 15 }
+  },
+  gpt61terra: {
+    name: "GPT-6.1 Terra",
+    input: 1, cached: 0.05, output: 5, context: "tarifa ≤272K",
+    creditsInput: 25, creditsCached: 1.25, creditsOutput: 125,
+    tier: "Intermedio barato", quotaMultiplier: 0.20,
+    apiPriceNote: ">272K: $2/$7.50", longContext: { threshold: 272_000, input: 2, cached: 0.10, output: 7.5 }
+  },
   gpt6astra: {
     name: "GPT-6 Astra",
     input: 10, cached: 1.00, output: 50, context: "tarifa ≤272K",
     creditsInput: 250, creditsCached: 25, creditsOutput: 1250,
-    tier: "Tope de gama GPT-6", quotaMultiplier: 2.00,
+    tier: "Generación anterior", quotaMultiplier: 2.00,
     apiPriceNote: ">272K: $20/$75", longContext: { threshold: 272_000, input: 20, cached: 2.00, output: 75 }
   },
   gpt61sol: {
     name: "GPT-6.1 Sol",
     input: 2, cached: 0.10, output: 10, context: "tarifa ≤272K",
     creditsInput: 50, creditsCached: 2.5, creditsOutput: 250,
-    tier: "Sol actual · caché a mitad de precio", quotaMultiplier: 0.40,
+    tier: "Generación anterior", quotaMultiplier: 0.40,
     apiPriceNote: ">272K: $4/$15", longContext: { threshold: 272_000, input: 4, cached: 0.20, output: 15 }
   },
   gpt6sol: {
@@ -1985,56 +2007,60 @@ const codexModels = {
   }
 };
 
-const claudePlanWindowTokens = {
-  pro:    { price: 20,  windowTok: 88_000 },
-  max5x:  { price: 100, windowTok: 176_000 },
-  max20x: { price: 200, windowTok: 440_000 },
+// Google no publica cuota numérica para AI Pro ni AI Ultra (Antigravity / app Gemini): solo
+// "cuota alta que se renueva cada 5h + tope semanal" en Pro, y 5× / 20× Pro en Ultra.
+const geminiModels = {
+  neon:     { name: "Gemini 4 Neon",     input: 3,    cached: 0.15,  output: 15,   context: "1M · 64K por respuesta", tier: "Mejor costo/calidad de Google", planAccess: "Pro, Ultra" },
+  carbon:   { name: "Gemini 4 Carbon",   input: 4,    cached: 0.20,  output: 20,   context: "1M · 64K por respuesta", tier: "Frontier de Google", planAccess: "Ultra (Pro según Antigravity)", apiPriceNote: "promo $2/$10 terminó 30 nov" },
+  hydrogen: { name: "Gemini 4 Hydrogen", input: 1.50, cached: 0.075, output: 7.50, context: "1M · hasta 1M output", tier: "Rápido, con free tier", planAccess: "Free, Pro, Ultra" },
+  argon:    { name: "Gemini 4 Argon",    input: 4,    cached: 0.20,  output: 20,   context: "1M · 64K por respuesta", tier: "Primer Gemini 4, ya superado", planAccess: "Ultra" },
+  flash38:  { name: "Gemini 3.8 Flash",  input: 0.75, cached: 0.075, output: 3.75, context: "1M", tier: "Volumen barato", planAccess: "Free, Pro, Ultra", apiPriceNote: "desde 1 ene: $1.50/$7.50" }
 };
 
-const codexPlanWindowTokens = {
-  plus:   { price: 20,  windowTok: 86_000  },
-  pro100: { price: 100, windowTok: 344_000 },
-  pro200: { price: 200, windowTok: 688_000 },
-};
-
+// Columnas actuales (dic 2026): los labs ya casi no reportan SWE-bench Verified (saturado) ni Terminal-Bench 2.
+// aa = Artificial Analysis Intelligence Index (independiente), tb4 = Terminal-Bench 4.0/4.1, fc = FrontierCode 2.0,
+// osw = OSWorld 2.x, webdev = WebDev Arena Elo (arena.ai). swebPro y gpqa se conservan para la generación anterior.
+// FrontierCode de Opus 5.5 y GPT-6.2 Sol, y Terminal-Bench 4.1 de GPT-6.2 Sol, son cifras de la tabla de Google.
 const benchmarkModels = [
-  { model: 'GPT-6 Astra', family: 'OpenAI', swebVerified: null, swebPro: null, gpqa: null, terminal: null, inputCost: 10, outputCost: 50, blendedCost: 30, source: 'Solo precio' },
-  { model: 'GPT-6.1 Sol', family: 'OpenAI', swebVerified: null, swebPro: null, gpqa: null, terminal: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Solo precio' },
-  { model: 'GPT-6 Sol', family: 'OpenAI', swebVerified: null, swebPro: null, gpqa: null, terminal: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Solo precio' },
-  { model: 'GPT-6 Luna', family: 'OpenAI', swebVerified: null, swebPro: null, gpqa: null, terminal: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
-  { model: 'GPT-5.6 Sol', family: 'OpenAI', swebVerified: null, swebPro: 64.6, gpqa: 94.6, terminal: 88.8, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Oficial parcial' },
-  { model: 'GPT-5.6 Terra', family: 'OpenAI', swebVerified: null, swebPro: 63.4, gpqa: 92.9, terminal: 87.4, inputCost: 2, outputCost: 12, blendedCost: 7, source: 'Oficial parcial' },
-  { model: 'GPT-5.6 Luna', family: 'OpenAI', swebVerified: null, swebPro: 62.7, gpqa: 92.3, terminal: 84.7, inputCost: 0.2, outputCost: 1.2, blendedCost: 0.7, source: 'Oficial parcial' },
-  { model: 'GPT-5.5', family: 'OpenAI', swebVerified: 82, swebPro: 59.4, gpqa: 93.6, terminal: 85.6, inputCost: 5, outputCost: 30, blendedCost: 17.5, source: 'Oficial parcial' },
-  { model: 'GPT-5.4', family: 'OpenAI', swebVerified: 80, swebPro: 57.7, gpqa: 92.8, terminal: 75.1, inputCost: 2.5, outputCost: 15, blendedCost: 8.75, source: 'Oficial parcial' },
-  { model: 'GPT-5.3-Codex', family: 'OpenAI', swebVerified: 83, swebPro: 56.8, gpqa: 92.6, terminal: 77.3, inputCost: 2, outputCost: 12, blendedCost: 7, source: 'Oficial parcial' },
-  { model: 'GPT-5.4 mini', family: 'OpenAI', swebVerified: 70, swebPro: 38, gpqa: 75, terminal: 52, inputCost: 0.4, outputCost: 1.6, blendedCost: 1, source: 'Terceros' },
-  { model: 'Opus 5.5', family: 'Anthropic', swebVerified: null, swebPro: 89.9, gpqa: null, terminal: null, frontier: null, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Oficial parcial' },
-  { model: 'Fable 5.1', family: 'Anthropic', swebVerified: null, swebPro: 81.2, gpqa: null, terminal: null, frontier: null, inputCost: 10, outputCost: 50, blendedCost: 30, source: 'Oficial parcial' },
-  { model: 'Sonnet 5.5', family: 'Anthropic', swebVerified: null, swebPro: null, gpqa: null, terminal: null, frontier: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Solo precio' },
-  { model: 'Haiku 5.5', family: 'Anthropic', swebVerified: null, swebPro: null, gpqa: null, terminal: null, frontier: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
-  { model: 'Sonnet 4.6', family: 'Anthropic', swebVerified: 79.6, swebPro: 58.1, gpqa: 84, terminal: 67, frontier: null, inputCost: 3, outputCost: 15, blendedCost: 9, source: 'Oficial parcial' },
-  { model: 'Sonnet 5', family: 'Anthropic', swebVerified: null, swebPro: 63.2, gpqa: null, terminal: 80.4, frontier: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Oficial parcial' },
-  { model: 'Fable 5', family: 'Anthropic', swebVerified: null, swebPro: 80.3, gpqa: null, terminal: 88, frontier: 33.7, inputCost: 10, outputCost: 50, blendedCost: 30, source: 'Oficial parcial' },
-  { model: 'Opus 5', family: 'Anthropic', swebVerified: 96.0, swebPro: 79.2, gpqa: null, terminal: null, frontier: 43.3, inputCost: 5, outputCost: 25, blendedCost: 15, source: 'Oficial parcial' },
-  { model: 'Opus 4.7', family: 'Anthropic', swebVerified: 82, swebPro: 64.3, gpqa: 94.2, terminal: 69.4, frontier: null, inputCost: 5, outputCost: 25, blendedCost: 15, source: 'Oficial parcial' },
-  { model: 'Opus 4.8', family: 'Anthropic', swebVerified: 88.6, swebPro: 69.2, gpqa: 93.6, terminal: 74.6, frontier: 18.7, inputCost: 5, outputCost: 25, blendedCost: 15, source: 'Oficial parcial' },
-  { model: 'Haiku 4.5', family: 'Anthropic', swebVerified: 55, swebPro: 28, gpqa: 68, terminal: 42, frontier: null, inputCost: 1, outputCost: 5, blendedCost: 3, source: 'Terceros' },
-  { model: 'DeepSeek V4 Flash', family: 'DeepSeek', swebVerified: 78, swebPro: 44, gpqa: 72, terminal: 55, inputCost: 0.14, outputCost: 0.28, blendedCost: 0.21, source: 'Terceros' },
-  { model: 'DeepSeek V4 Pro', family: 'DeepSeek', swebVerified: 80.6, swebPro: 55.4, gpqa: 90.1, terminal: 67.9, frontier: null, inputCost: 0.435, outputCost: 0.87, blendedCost: 0.65, source: 'Terceros' },
-  { model: 'Qwen 3.5 Plus', family: 'Qwen', swebVerified: 76.4, swebPro: 42, gpqa: 81.7, terminal: 60, inputCost: 0.8, outputCost: 2, blendedCost: 1.4, source: 'Terceros' },
-  { model: 'Qwen 3.6 Plus', family: 'Qwen', swebVerified: 73.4, swebPro: 45, gpqa: 86, terminal: 63, inputCost: 1.2, outputCost: 3.5, blendedCost: 2.35, source: 'Terceros' },
-  { model: 'MiniMax M2.7', family: 'MiniMax', swebVerified: 78, swebPro: 41, gpqa: 80, terminal: 58, inputCost: 0.9, outputCost: 2.5, blendedCost: 1.7, source: 'Terceros' },
-  { model: 'GLM-5.1', family: 'Zhipu AI', swebVerified: 76.5, swebPro: 58.4, gpqa: 83, terminal: 62, inputCost: 0.3, outputCost: 1, blendedCost: 0.65, source: 'Terceros' },
-  { model: 'Kimi K2.7 Code', family: 'Moonshot AI', swebVerified: null, swebPro: 58.6, gpqa: null, terminal: null, inputCost: 0.95, outputCost: 4.00, blendedCost: 2.48, source: 'Terceros' }
+  { model: 'Fable 5.2', family: 'Anthropic', aa: 65, tb4: null, fc: null, swebPro: null, gpqa: null, osw: 89.3, webdev: 1822, inputCost: 8, outputCost: 40, blendedCost: 24, source: 'Oficial + AA' },
+  { model: 'Opus 5.5', family: 'Anthropic', aa: 59, tb4: 66.4, fc: 47.3, swebPro: 89.9, gpqa: null, osw: 87.2, webdev: 1820, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Oficial + AA' },
+  { model: 'Sonnet 5.5', family: 'Anthropic', aa: 55, tb4: 70.6, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1773, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Oficial + AA' },
+  { model: 'Haiku 5.5', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
+  { model: 'Fable 5.1', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 81.2, gpqa: null, osw: null, webdev: null, inputCost: 10, outputCost: 50, blendedCost: 30, source: 'Oficial parcial' },
+  { model: 'Opus 5', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 79.2, gpqa: null, osw: null, webdev: null, inputCost: 5, outputCost: 25, blendedCost: 15, source: 'Oficial parcial' },
+  { model: 'Sonnet 5', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 63.2, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Oficial parcial' },
+  { model: 'Opus 4.8', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 69.2, gpqa: 93.6, osw: null, webdev: null, inputCost: 5, outputCost: 25, blendedCost: 15, source: 'Oficial parcial' },
+  { model: 'GPT-6.2 Astra', family: 'OpenAI', aa: 62, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1761, inputCost: 8, outputCost: 40, blendedCost: 24, source: 'AA + Arena' },
+  { model: 'GPT-6.2 Sol', family: 'OpenAI', aa: 57, tb4: 61.5, fc: 43.8, swebPro: null, gpqa: null, osw: null, webdev: 1755, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'AA + tabla Google' },
+  { model: 'GPT-6.1 Terra', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1, outputCost: 5, blendedCost: 3, source: 'Solo precio' },
+  { model: 'GPT-6 Astra', family: 'OpenAI', aa: null, tb4: 57.9, fc: null, swebPro: null, gpqa: 96.0, osw: 72.6, webdev: 1764, inputCost: 10, outputCost: 50, blendedCost: 30, source: 'Oficial' },
+  { model: 'GPT-6.1 Sol', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Solo precio' },
+  { model: 'GPT-6 Luna', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
+  { model: 'GPT-5.6 Sol', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: 64.6, gpqa: 94.6, osw: null, webdev: null, inputCost: 5, outputCost: 30, blendedCost: 17.5, source: 'Oficial parcial' },
+  { model: 'GPT-5.6 Luna', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: 62.7, gpqa: 92.3, osw: null, webdev: null, inputCost: 0.2, outputCost: 1.2, blendedCost: 0.7, source: 'Oficial parcial' },
+  { model: 'Gemini 4 Neon', family: 'Google', aa: 62, tb4: 65.2, fc: 46.2, swebPro: null, gpqa: null, osw: null, webdev: 1765, inputCost: 3, outputCost: 15, blendedCost: 9, source: 'Oficial + AA' },
+  { model: 'Gemini 4 Carbon', family: 'Google', aa: 60, tb4: 65.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1769, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'AA + Arena' },
+  { model: 'Gemini 4 Hydrogen', family: 'Google', aa: 54, tb4: 57, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1701, inputCost: 1.5, outputCost: 7.5, blendedCost: 4.5, source: 'Oficial + AA' },
+  { model: 'Gemini 4 Argon', family: 'Google', aa: 51, tb4: 57.4, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Model card + AA' },
+  { model: 'Gemini 3.8 Flash', family: 'Google', aa: null, tb4: 18.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.75, outputCost: 3.75, blendedCost: 2.25, source: 'Oficial parcial' },
+  { model: 'Grok 4.7', family: 'xAI', aa: 35, tb4: 38.0, fc: 28.9, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 6, blendedCost: 4, source: 'Oficial + AA' },
+  { model: 'Grok 4.3', family: 'xAI', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1.25, outputCost: 2.5, blendedCost: 1.875, source: 'Solo precio' },
+  { model: 'Kimi K3.1 Pro', family: 'Moonshot AI', aa: 47, tb4: 67.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA' },
+  { model: 'Step 5', family: 'StepFun', aa: 44, tb4: null, fc: null, swebPro: null, gpqa: 93.5, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + proveedor' },
+  { model: 'Qwen4 Max', family: 'Qwen', aa: 43, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1752, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + Arena' },
+  { model: 'DeepSeek V4.1 Flash', family: 'DeepSeek', aa: 32, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.15, outputCost: 0.6, blendedCost: 0.375, source: 'AA' },
+  { model: 'DeepSeek V4 Pro', family: 'DeepSeek', aa: null, tb4: null, fc: null, swebPro: 55.4, gpqa: 90.1, osw: null, webdev: null, inputCost: 0.66, outputCost: 1.98, blendedCost: 1.32, source: 'Terceros' },
+  { model: 'GLM-5.3', family: 'Zhipu AI', aa: 32, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1.4, outputCost: 4.4, blendedCost: 2.9, source: 'AA' },
+  { model: 'MiniMax M3.1 Flash', family: 'MiniMax', aa: 29, tb4: 38.1, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + terceros' },
+  { model: 'Hy4', family: 'Tencent', aa: null, tb4: 44.4, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'Terceros' }
 ];
 
 const benchmarkScenarios = [
-  { key: 'Diseño', desc: 'Diseño y frontend', metric: 'SWE-bench Verified', bestModel: 'GPT-5.3-Codex', bestScore: 83, bestCost: 7, valueModel: 'DeepSeek V4 Flash', valueScore: 78, valueCost: 0.21 },
-  { key: 'Debug', desc: 'Debug y solución de bugs', metric: 'Terminal-Bench 2.1', bestModel: 'GPT-5.6 Sol', bestScore: 88.8, bestCost: 17.5, valueModel: 'GPT-5.6 Luna', valueScore: 84.7, valueCost: 0.7 },
-  { key: 'Feature', desc: 'Features y desarrollo general', metric: 'SWE-bench Pro', bestModel: 'Opus 5.5', bestScore: 89.9, bestCost: 12, valueModel: 'DeepSeek V4 Pro', valueScore: 55.4, valueCost: 0.65 },
-  { key: 'Infra', desc: 'Infraestructura y DevOps', metric: 'Terminal-Bench 2.1', bestModel: 'GPT-5.6 Sol', bestScore: 88.8, bestCost: 17.5, valueModel: 'GPT-5.6 Luna', valueScore: 84.7, valueCost: 0.7 },
-  { key: 'Seguridad', desc: 'Auditoría y razonamiento', metric: 'GPQA Diamond', bestModel: 'GPT-5.6 Sol', bestScore: 94.6, bestCost: 17.5, valueModel: 'DeepSeek V4 Pro', valueScore: 90.1, valueCost: 0.65 }
+  { key: 'Diseño', desc: 'Diseño y frontend', metric: 'WebDev Arena (Elo)', unit: '', bestModel: 'Fable 5.2', bestScore: 1822, bestCost: 24, valueModel: 'Sonnet 5.5', valueScore: 1773, valueCost: 6 },
+  { key: 'Debug', desc: 'Debug y solución de bugs', metric: 'Terminal-Bench 4', bestModel: 'Sonnet 5.5', bestScore: 70.6, bestCost: 6, valueModel: 'Gemini 4 Hydrogen', valueScore: 57, valueCost: 4.5 },
+  { key: 'Feature', desc: 'Features y desarrollo general', metric: 'FrontierCode 2.0', bestModel: 'Opus 5.5', bestScore: 47.3, bestCost: 12, valueModel: 'Gemini 4 Neon', valueScore: 46.2, valueCost: 9 },
+  { key: 'Infra', desc: 'Infraestructura, terminal y computer use', metric: 'OSWorld 2.1', bestModel: 'Fable 5.2', bestScore: 89.3, bestCost: 24, valueModel: 'Opus 5.5', valueScore: 87.2, valueCost: 12 },
+  { key: 'Seguridad', desc: 'Auditoría y razonamiento', metric: 'AA Intelligence Index', unit: '', bestModel: 'Fable 5.2', bestScore: 65, bestCost: 24, valueModel: 'Gemini 4 Neon', valueScore: 62, valueCost: 9 }
 ];
 
 const el = (id) => document.getElementById(id);
@@ -2266,6 +2292,72 @@ const timelineEvents = [
     title: 'Catálogo y modelo de cálculo recalibrados',
     detail: 'Se actualizaron los tres catálogos: OpenCode Go con sus topes por modelo y Go Plus, Claude con la generación 5.5 y Codex con la familia GPT-6. La calculadora ahora aplica la tarifa de contexto largo cuando input + caché supera el umbral de cada modelo. El consumo de cuota de suscripción de los modelos nuevos de Claude y GPT-6 es una estimación proporcional al precio API.',
     source: 'seguimiento editorial'
+  },
+  {
+    date: '12 oct 2026',
+    title: 'xAI reemplaza SuperGrok por The X Subscription',
+    detail: 'Plus $8, Premium $30, Super $100 y Ultra $200, con un pool semanal compartido entre Grok, Cursor y Grok Build en múltiplos de Plus (1×, 4×, 15×, 50×). Premium incluye Cursor Pro y X Premium+.',
+    source: 'grok.com/news/x-subscription'
+  },
+  {
+    date: '13 oct 2026',
+    title: 'Gemini 4 Argon disponible en general',
+    detail: 'Primer modelo de la familia Gemini 4: $4/$20 por millón de tokens, 1M de contexto.',
+    source: 'aistudio.google.com/docs/pricing'
+  },
+  {
+    date: '26 oct 2026',
+    title: 'GPT-6.1 Terra',
+    detail: 'Modelo intermedio de OpenAI a $1/$5 ($2/$7.50 por encima de 272K de input). En Plus da 35–285 mensajes de Codex por 5h.',
+    source: 'developers.openai.com/api/docs/pricing'
+  },
+  {
+    date: '28 oct 2026',
+    title: 'Gemini 4 Carbon',
+    detail: 'Frontier de Google: AA Intelligence Index 59 al lanzar (#1 en ese momento) y 1768 en WebDev Arena. Precio $4/$20, con promo de $2/$10 hasta el 30 de noviembre.',
+    source: 'blog.google'
+  },
+  {
+    date: '29 oct 2026',
+    title: 'OpenAI revierte el recorte de ChatGPT Pro y duplica límites',
+    detail: 'El recorte anunciado para Pro $200 (de 20× a 10× Plus) se canceló tras la reacción de los usuarios, y los límites de Pro $100, $200 y $500 se duplicaron. Los Pro no tienen ventana de 5h.',
+    source: 'bleepingcomputer.com, learn.chatgpt.com/docs/pricing'
+  },
+  {
+    date: '30 oct 2026',
+    title: 'Claude Max 20x pasa a llamarse Ultra',
+    detail: 'Ultra ($200) da 10× el uso semanal de Pro sin ventana de 5h en cuentas verificadas. Max ($100) queda en 5× Pro e incluye $100 en créditos API; Ultra incluye $200.',
+    source: 'claude.com/pricing'
+  },
+  {
+    date: '9 nov 2026',
+    title: 'Claude Fable 5.2 y Mythos 5.2',
+    detail: 'Fable 5.2 cuesta $8/$40 (20% menos que 5.1), con caché a $0.20 y fast mode a $16/$80. Lidera el AA Intelligence Index (65) y WebDev Arena (1822): 89.3% en OSWorld 2.1 y 74.2% en HLE con herramientas. En los planes puede usar hasta el 50% del límite semanal.',
+    source: 'anthropic.com/news/claude-fable-and-mythos-5-2'
+  },
+  {
+    date: '12 nov 2026',
+    title: 'Gemini 4 Hydrogen',
+    detail: 'Modelo rápido de Google a $1.50/$7.50, el único Gemini 4 con free tier. AA Index 54 y 57% en Terminal-Bench 4.1.',
+    source: 'blog.google'
+  },
+  {
+    date: '17 nov 2026',
+    title: 'GPT-6.2 Astra y GPT-6.2 Sol',
+    detail: 'Astra baja a $8/$40 y Sol queda en $2/$10 con caché a $0.10. Según OpenAI, Sol queda a medio punto de Astra en FrontierCode 2.0.',
+    source: 'openai.com/index/introducing-gpt-6-2-astra-sol'
+  },
+  {
+    date: '18 nov 2026',
+    title: 'Gemini 4 Neon',
+    detail: 'Neon ($3/$15) empata a GPT-6.2 Astra en el AA Intelligence Index (62), lidera el AA Coding Agent Index y saca 65.2% en Terminal-Bench 4.1. Se incluye en Google AI Pro ($19.99).',
+    source: 'blog.google, artificialanalysis.ai'
+  },
+  {
+    date: '1 dic 2026',
+    title: 'Versión 2.0 de la calculadora',
+    detail: 'Entran Google (Gemini / Antigravity) y xAI (Grok Build) como proveedores. Nueva comparativa entre los cinco para tu carga, opinión por plan y benchmarks actuales (AA Index, Terminal-Bench 4, FrontierCode 2.0, OSWorld, WebDev Arena). El plan sugerido ahora sale de la capacidad calculada y no de umbrales de costo, y la tabla de OpenCode Go se reconstruyó desde su consola.',
+    source: 'seguimiento editorial'
   }
 ];
 
@@ -2374,48 +2466,299 @@ function mountModelButtons(containerId, collection, stateKey) {
 
 const claudeFeatureData = {
   title: 'Planes en detalle',
-  header: ['Feature', 'Free', 'Pro', 'Max 5x', 'Max 20x'],
+  header: ['Feature', 'Free', 'Pro', 'Max', 'Ultra'],
   rows: [
-    ['Chat web / app',          '✓', '✓', '✓', '✓'],
-    ['Sonnet 4.6',              '✓', '✓', '✓', '✓'],
-    ['Sonnet 5',                '✓', '✓', '✓', '✓'],
-    ['Memory / Projects',       '✓', '✓', '✓', '✓'],
-    ['Web search',              '✓', '✓', '✓', '✓'],
-    ['Artifacts / Code exec',   '✓', '✓', '✓', '✓'],
-    ['MCP básico',              '✓', '✓', '✓', '✓'],
+    ['Chat web / app, Projects, Memory', '✓', '✓', '✓', '✓'],
+    ['Sonnet 5.5 / Haiku 5.5',  '✓', '✓', '✓', '✓'],
     ['Claude Code',             '✗', '✓', '✓', '✓'],
-    ['Research',                '✗', '✓', '✓', '✓'],
-    ['Claude Excel',            '✗', '✓', '✓', '✓'],
-    ['Cowork',                  '✗', '✓', '✓', '✓'],
-    ['MCP custom',              '✗', '✓', '✓', '✓'],
-    ['1M contexto (beta)',      '✗', '✓', '✓', '✓'],
-    ['Fable 5',                 '✗', '<span class="tag warn">usage credits</span>', '<span class="tag good">50% límites</span>', '<span class="tag good">50% límites</span>'],
-    ['Opus 5',                  '✗', '<span class="tag good">✓ tope Pro</span>', '<span class="tag good">✓ default</span>', '<span class="tag good">✓ default</span>'],
-    ['Opus 4.7 / 4.8',          '✗', '✗', '✓', '✓'],
-    ['PowerPoint (research)',   '✗', '✗', '<span class="tag info">beta</span>', '<span class="tag info">beta</span>'],
-    ['Prioridad tráfico',       '✗', '✗', '✓', '✓']
+    ['Research, Cowork, Excel', '✗', '✓', '✓', '✓'],
+    ['Opus 5.5',                '✗', '✓', '✓', '✓'],
+    ['Fable 5.2',               '✗', '<span class="tag warn">50% semanal · promo</span>', '<span class="tag good">50% semanal</span>', '<span class="tag good">50% semanal</span>'],
+    ['Fast mode en Claude Code','✗', '✗', '✓', '✓'],
+    ['Uso vs Pro',              '—', '1×', '5× (5h y semana)', '10× semanal'],
+    ['Ventana de 5h',           '✓', '✓', '✓', '<span class="tag good">sin ventana</span>'],
+    ['Créditos API incluidos',  '✗', '✗', '$100/mes', '$200/mes'],
+    ['Prioridad de tráfico',    '✗', '✗', '✓', '✓']
   ],
-  footer: 'Tabla verificada al 24 de julio de 2026 (Opus 5 y Fable 5). Desde entonces salieron Fable 5.1, Opus 5.5, Sonnet 5.5 y Haiku 5.5; su disponibilidad exacta por plan está pendiente de confirmar. Fable 5 quedó incluido de forma permanente en Max y Team Premium hasta el 50% de los límites del plan; Pro y Team Standard solo lo alcanzan vía usage credits (pago por uso a tarifa API). La promoción de +50% en topes semanales terminó el 19 de agosto de 2026. Mythos sigue sin ser self-serve.'
+  footer: 'Desde el 30 de octubre de 2026 Max 20x se llama Ultra: sin ventana de 5h en cuentas verificadas, pero el tope semanal es 10× Pro, o sea 2× Max. Por eso parte de la comunidad lo ve como un recorte frente al viejo 20×. Pro cuesta $17/mes en pago anual.'
 };
 
 const codexFeatureData = {
   title: 'Planes en detalle',
-  header: ['Feature', 'Free', 'Go', 'Plus', 'Pro 100', 'Pro 200'],
+  header: ['Feature', 'Go $8', 'Plus $20', 'Pro $100', 'Pro $200', 'Pro $500'],
   rows: [
-    ['App escritorio unificada','✓', '✓', '✓', '✓', '✓'],
-    ['ChatGPT Work',            '✗', '✗', '✓', '✓', '✓'],
-    ['GPT-5.6 Terra',           '✓', '✓', '✓', '✓', '✓'],
-    ['GPT-5.6 Luna',            '✗', '✗', '✓', '✓', '✓'],
-    ['GPT-5.6 Sol',             '✗', '✗', '✓', '✓', '✓'],
-    ['Deep Research',           '<span class="tag warn">limit</span>', '<span class="tag warn">limit</span>', '✓', '✓', '✓'],
-    ['Codex CLI / IDE',         '<span class="tag warn">limit</span>', '<span class="tag warn">ligero</span>', '✓', '✓', '✓'],
-    ['Cloud tasks (Codex)',     '✗', '✗', '✓', '✓', '✓'],
-    ['Code reviews',            '✗', '✗', '✓', '✓', '✓'],
-    ['Codex-Spark',             '✗', '✗', '✗', '✓', '✓'],
-    ['Credits (extender)',      '✗', '✗', '✓', '✓', '✓']
+    ['App escritorio (Chat, Work, Codex)', '✓', '✓', '✓', '✓', '✓'],
+    ['Codex CLI / IDE',          '<span class="tag warn">ligero</span>', '✓', '✓', '✓', '✓'],
+    ['GPT-6.2 Sol / 6.1 Terra',  '✗', '✓', '✓', '✓', '✓'],
+    ['GPT-6.2 Astra',            '✗', '✓', '✓', '✓', '✓'],
+    ['Cloud tasks y code review','✗', '✓', '✓', '✓', '✓'],
+    ['Ventana de 5h',            '✓', '✓', '<span class="tag good">sin ventana</span>', '<span class="tag good">sin ventana</span>', '<span class="tag good">sin ventana</span>'],
+    ['Ultrafast',                '✗', '✗', '✗', '<span class="tag info">con Sol</span>', '✓'],
+    ['Créditos para extender',   '✗', '✓', '✓', '✓', '✓']
   ],
-  footer: 'La app de escritorio de ChatGPT reúne Chat, Work y Codex en macOS y Windows; Codex conserva su vista e historial propios. Free y Go reciben Terra, mientras Plus y Pro pueden elegir Sol, Terra y Luna. Plus $20 es el punto de entrada serio; Pro $100+ conviene cuando Codex forma parte del flujo diario.'
+  footer: 'Mensajes de Codex por 5h en Plus según OpenAI: GPT-6.2 Astra 6–50, GPT-6.2 Sol 17–180, GPT-6.1 Terra 35–285, GPT-6 Luna 350–3.000. El 29 de octubre OpenAI revirtió el recorte anunciado para Pro $200 y duplicó los límites de los tres Pro, sin publicar multiplicadores exactos.'
 };
+
+const geminiFeatureData = {
+  title: 'Planes en detalle',
+  header: ['Feature', 'Free', 'AI Pro', 'Ultra 5×', 'Ultra 20×', 'Code Assist'],
+  rows: [
+    ['Antigravity (IDE + CLI agy)', '✓', '✓', '✓', '✓', '✗'],
+    ['Solicitudes de agente',  'limitadas', 'ampliadas', 'más altas', 'máximas', '1.500/día'],
+    ['Gemini 4 Hydrogen',      '✓', '✓', '✓', '✓', '—'],
+    ['Gemini 4 Neon',          '✗', '✓', '✓', '✓', '—'],
+    ['Gemini 4 Carbon',        '✗', '<span class="tag warn">según Antigravity</span>', '✓', '✓', '—'],
+    ['Jules (tareas/día)',     '15', '100', '300', '300', '—'],
+    ['Gemini CLI',             '<span class="tag warn">solo API key</span>', '✗', '✗', '✗', '✓'],
+    ['Créditos extra de pago', '✗', '✓', '✓', '✓', '✗']
+  ],
+  footer: 'Google no publica cuántas solicitudes entran por ventana en AI Pro ni Ultra: solo que la cuota se renueva cada 5h con un tope semanal, y que Ultra es 5× o 20× Pro. Desde el 18 de junio Gemini CLI ya no atiende cuentas personales: el reemplazo es Antigravity CLI. Code Assist Standard es el único plan con cifra pública (1.500 solicitudes/día por usuario) y es para equipos.'
+};
+
+const grokFeatureData = {
+  title: 'Planes en detalle (The X Subscription)',
+  header: ['Feature', 'Free', 'Plus $8', 'Premium $30', 'Super $100', 'Ultra $200'],
+  rows: [
+    ['Uso vs Plus',            'limitado', '1×', '4×', '15×', '50×'],
+    ['Grok 4.7 (app y API)',   '✓', '✓', '✓', '✓', '✓'],
+    ['Grok Build (CLI)',       '✗', '✓', '✓', '✓', '✓'],
+    ['Cursor Pro incluido',    '<span class="tag warn">básico</span>', '✗', '✓', '✓', '✓'],
+    ['X Premium+',             '✗', '✗', '✓', '✓', '✓'],
+    ['Modelos de terceros en Cursor', '✗', '✗', '<span class="tag warn">con créditos</span>', '<span class="tag warn">con créditos</span>', '<span class="tag warn">con créditos</span>']
+  ],
+  footer: 'Desde el 12 de octubre de 2026 xAI reemplazó SuperGrok por The X Subscription: un solo pool semanal compartido entre la app de Grok, Cursor y Grok Build, medido en múltiplos del plan Plus sin cifras absolutas. Los planes SuperGrok anteriores siguen vigentes para quien ya los tenía.'
+};
+
+const grokModels = {
+  grok47:     { name: "Grok 4.7",      input: 2,    cached: 0.50, output: 6,   context: "500K", tier: "Grok actual", apiPriceNote: "≥200K: $4/$12", longContext: { threshold: 200_000, input: 4, cached: 1.00, output: 12 } },
+  grok47fast: { name: "Grok 4.7 Fast",  input: 4,    cached: 1.00, output: 12,  context: "solo Cursor / Grok Build", tier: "Más rápido, el doble de caro", apiPriceNote: "≥200K: $6/$18", longContext: { threshold: 200_000, input: 6, cached: 1.50, output: 18 } },
+  grok43:     { name: "Grok 4.3",      input: 1.25, cached: 0.20, output: 2.50, context: "1M", tier: "Barato con contexto largo", apiPriceNote: "≥200K: $2.50/$5", longContext: { threshold: 200_000, input: 2.5, cached: 0.40, output: 5 } }
+};
+
+/* ── Proveedores con suscripción ─────────────────
+   Claude y Codex se modelan con tokens de output por ventana de 5h (windowTok) y el quotaMultiplier de
+   cada modelo. Ultra de Claude no tiene ventana de 5h: su tope semanal es 2× Max, así que se modela
+   como 2× la ventana de Max. Pro $100/$200 de Codex van con los límites duplicados del 29 oct y
+   Pro $500 se estima proporcional al precio. Google y xAI no publican cuota numérica. */
+const providers = [
+  {
+    id: 'claude', name: 'Claude Code', vendor: 'Anthropic', icon: 'assets/claude-ai-icon.svg', color: 'var(--claude)',
+    stateKey: 'claudeModel', models: claudeModels, featureData: claudeFeatureData,
+    blurb: 'El más fuerte para razonamiento largo, revisión de código y contexto pesado. Fable 5.2 lidera el AA Index y WebDev Arena; Opus 5.5 y Sonnet 5.5 son el punto dulce. Con API key pagas por token sin techo de ventana.',
+    plans: [
+      { name: 'Pro', price: 20, windowTok: 88_000 },
+      { name: 'Max', price: 100, windowTok: 176_000 },
+      { name: 'Ultra', price: 200, windowTok: 352_000 }
+    ],
+    planFooter: 'Capacidad estimada con tokens de output por ventana de 5h (Pro 88K · Max 176K). Ultra no tiene ventana de 5h: su tope semanal es 10× Pro (2× Max) y se modela así. Fable 5.2 solo puede usar el 50% del límite semanal.',
+    notes: {
+      fable52: 'Fable 5.2 es el modelo más capaz del mercado según el AA Index (65) y WebDev Arena (1822). Cuesta 20% menos que Fable 5.1 ($8/$40), pero en los planes solo puede gastar el 50% del límite semanal: resérvalo para lo difícil.',
+      fable51: 'Fable 5.1 quedó atrás: Fable 5.2 es mejor y 20% más barato. No hay razón para quedarse salvo prompts muy calibrados.',
+      opus55: 'Opus 5.5 es el caballo de batalla de alto nivel: 89.9% en SWE-bench Pro, 87.2% en OSWorld 2.1 y 1820 en WebDev Arena (casi empatado con Fable) a la mitad de precio. Su effort por defecto es medium.',
+      opus5: 'Opus 5 es generación anterior: Opus 5.5 rinde más y cuesta 20% menos por token.',
+      opus48: 'Opus 4.8 es legacy: mismo precio que Opus 5 y por debajo en todo.',
+      sonnet55: 'Sonnet 5.5 es la mejor relación costo/calidad de Anthropic: 70.6% en Terminal-Bench 4.0 (más que Opus 5.5) a $2/$10. Para el trabajo diario es la elección sensata.',
+      sonnet5: 'Sonnet 5 cuesta lo mismo que Sonnet 5.5 y rinde menos. Conviene migrar.',
+      sonnet46: 'Sonnet 4.6 es legacy y más caro ($3/$15) que Sonnet 5.5.',
+      haiku55: 'Haiku 5.5 a $0.10/$0.50 es ideal para subagentes y tareas repetitivas. Por encima de 100K de contexto el precio sube 5×: vigila el caché.',
+      haiku45: 'Haiku 4.5 es legacy: Haiku 5.5 es mucho más barato.'
+    }
+  },
+  {
+    id: 'codex', name: 'Codex', vendor: 'OpenAI', icon: 'assets/codex_dark.svg', color: 'var(--codex)',
+    stateKey: 'codexModel', models: codexModels, featureData: codexFeatureData,
+    blurb: 'El más versátil para mezclar coding con búsqueda, herramientas y trabajo profesional amplio. Vive en la app de escritorio de ChatGPT junto a Chat y Work. Los Pro ya no tienen ventana de 5h.',
+    plans: [
+      { name: 'Plus', price: 20, windowTok: 86_000 },
+      { name: 'Pro', price: 100, windowTok: 688_000 },
+      { name: 'Pro', price: 200, windowTok: 1_376_000 },
+      { name: 'Pro', price: 500, windowTok: 3_440_000 }
+    ],
+    planFooter: 'Capacidad estimada con tokens por ventana de 5h (Plus 86K). Los Pro no tienen ventana de 5h y sus límites se duplicaron el 29 de octubre; OpenAI no publica multiplicadores exactos, así que Pro $500 se estima proporcional al precio.',
+    extraMetric: ({ inputMonth, cachedMonth, outputMonth, model }) => ({
+      label: 'Créditos / mes',
+      value: `${Math.round((inputMonth / 1e6) * model.creditsInput + (cachedMonth / 1e6) * model.creditsCached + (outputMonth / 1e6) * model.creditsOutput).toLocaleString('es-CO')} cr`,
+      sub: 'Rate card de Codex: créditos = 25 × precio USD.'
+    }),
+    notes: {
+      gpt62astra: 'GPT-6.2 Astra es el tope de OpenAI: AA Index 62 (empatado con Gemini 4 Neon) a $8/$40, 20% menos que GPT-6 Astra. En Plus solo entran 6–50 mensajes por 5h.',
+      gpt62sol: 'GPT-6.2 Sol es el punto dulce de OpenAI: según OpenAI queda a medio punto de Astra en FrontierCode 2.0, cuesta $2/$10 y en Plus da 17–180 mensajes por 5h.',
+      gpt61terra: 'GPT-6.1 Terra ($1/$5) es el intermedio barato: 35–285 mensajes por 5h en Plus. Bueno para tareas medianas.',
+      gpt6astra: 'GPT-6 Astra quedó como generación anterior: GPT-6.2 Astra es mejor y 20% más barato.',
+      gpt61sol: 'GPT-6.1 Sol cuesta lo mismo que GPT-6.2 Sol. Migra a 6.2.',
+      gpt6sol: 'GPT-6 Sol es generación anterior y su caché cuesta el doble que el de 6.2 Sol.',
+      gpt6luna: 'GPT-6 Luna ($0.10/$0.50) es el modelo de volumen de OpenAI: 350–3.000 mensajes por 5h en Plus.',
+      gpt56sol: 'GPT-5.6 Sol volvió a precio de lista ($5/$30) al terminar su promo: GPT-6.2 Sol cuesta mucho menos.',
+      gpt56terra: 'GPT-5.6 Terra ($2/$12) cuesta más que GPT-6.1 Terra ($1/$5). Conviene migrar.',
+      gpt56luna: 'GPT-5.6 Luna cuesta el doble que GPT-6 Luna. Conviene migrar.',
+      gpt55: 'GPT-5.5 es legacy y caro ($5/$30).',
+      gpt53codex: 'GPT-5.3-Codex es legacy: GPT-6.1 Terra cuesta menos y rinde más.',
+      gpt54mini: 'GPT-5.4 mini es legacy: GPT-6 Luna cuesta mucho menos.'
+    }
+  },
+  {
+    id: 'gemini', name: 'Gemini / Antigravity', vendor: 'Google', icon: 'assets/gemini.svg', color: 'var(--gemini)',
+    stateKey: 'geminiModel', models: geminiModels, featureData: geminiFeatureData,
+    blurb: 'Gemini 4 Neon empata a GPT-6.2 Astra en el AA Index (62) y lidera el AA Coding Agent Index costando $3/$15. El agente es Antigravity (IDE y CLI agy). Lo malo: Google no publica cuotas y la comunidad las reporta impredecibles.',
+    plans: [
+      { name: 'AI Pro', price: 19.99, relative: 'no publicada · Antigravity "ampliada"' },
+      { name: 'Code Assist Std', price: 22.80, relative: '1.500 solicitudes/día · modelo lo elige Google' },
+      { name: 'AI Ultra 5×', price: 99.99, relative: 'no publicada · 5× AI Pro' },
+      { name: 'AI Ultra 20×', price: 199.99, relative: 'no publicada · 20× AI Pro' }
+    ],
+    planFooter: 'AI Pro y Ultra no publican solicitudes por ventana: solo que se renuevan cada 5h con tope semanal. Code Assist Standard (equipos, $19 anual o $22.80 mensual por usuario) sí publica 1.500 solicitudes/día, pero el modelo lo elige Google, así que no se usa para sugerir plan con el modelo elegido.',
+    notes: {
+      neon: 'Gemini 4 Neon es la sorpresa del año: AA Index 62, #1 en AA Coding Agent Index y 65.2% en Terminal-Bench 4.1, a $3/$15. Pegas: con effort high piensa de más en tareas chicas, y hay reportes de tests "arreglados" para pasar. Úsalo con effort low/medium y revisa lo que dice haber hecho.',
+      carbon: 'Gemini 4 Carbon es el frontier de Google (AA 60, WebDev 1769), pero Neon lo iguala o supera costando 25% menos y es 3× más rápido. Solo vale la pena para tareas largas de máxima calidad.',
+      hydrogen: 'Gemini 4 Hydrogen es el modelo rápido: AA 54 y 57% en Terminal-Bench 4.1 a $1.50/$7.50, y es el único Gemini 4 con free tier. Excelente costo/beneficio para debug.',
+      argon: 'Gemini 4 Argon fue el primer Gemini 4 y ya quedó superado: cuesta igual que Carbon y rinde menos que Hydrogen.',
+      flash38: 'Gemini 3.8 Flash es barato hasta el 31 de diciembre ($0.75/$3.75) y luego dobla precio. Para agentes queda muy atrás (18.2% en Terminal-Bench 4.1): Hydrogen es mejor compra.'
+    }
+  },
+  {
+    id: 'grok', name: 'Grok Build', vendor: 'xAI', icon: 'assets/xai.svg', color: 'var(--grok)',
+    stateKey: 'grokModel', models: grokModels, featureData: grokFeatureData,
+    blurb: 'xAI empaqueta Grok, Cursor y X Premium+ en The X Subscription. Grok Build es su CLI de coding. El modelo va muy atrás de los líderes (AA Index 35, rango 62 de 97): el valor está en el paquete, no en Grok.',
+    plans: [
+      { name: 'Plus', price: 8, relative: 'no publicada · base 1×' },
+      { name: 'Premium', price: 30, relative: 'no publicada · 4× Plus + Cursor Pro' },
+      { name: 'Super', price: 100, relative: 'no publicada · 15× Plus' },
+      { name: 'Ultra', price: 200, relative: 'no publicada · 50× Plus' }
+    ],
+    planFooter: 'Un solo pool semanal compartido entre Grok, Cursor y Grok Build, en múltiplos de Plus sin cifras absolutas. El exceso se cobra a precio de API. xAI dice que cada plan trae al menos 2× el uso de Grok del plan de Cursor comparable.',
+    notes: {
+      grok47: 'Grok 4.7 es el Grok actual, pero va muy atrás: AA Index 35, 38% en Terminal-Bench 4.0 (xAI) y 28.9% en FrontierCode 2.0. Es muy verboso (más del doble de tokens que la mediana), así que su precio bajo rinde menos de lo que parece. En el foro de Cursor reportan stubs y soluciones mínimas.',
+      grok47fast: 'Grok 4.7 Fast solo existe en Cursor y Grok Build, y cuesta el doble que Grok 4.7. Gana velocidad, no calidad.',
+      grok43: 'Grok 4.3 es la opción barata de xAI ($1.25/$2.50) con 1M de contexto. Útil para leer mucho contexto, no para agentes exigentes.'
+    }
+  }
+];
+
+const goProvider = { id: 'go', name: 'OpenCode Go', vendor: 'OpenCode', icon: 'assets/opencode-dark.svg', color: 'var(--opencode)' };
+
+function renderProviderCard(p) {
+  const planRows = p.plans.map(pl => `
+    <div class="plan-tr"><span class="ptd name">${pl.name}</span><span class="ptd usd"><strong data-usd="${pl.price}">$${pl.price}</strong>/mes</span><span class="ptd converted"><strong data-usd="${pl.price}"></strong></span></div>`).join('');
+  return `
+  <article class="provider-card" id="${p.id}Card" style="--accent:${p.color}">
+    <div class="provider-head">
+      <div class="provider-title">
+        <img src="${p.icon}" height="32" width="32" alt="" style="flex-shrink:0">
+        <div>
+          <h3>${p.name}</h3>
+          <p>${p.blurb}</p>
+        </div>
+      </div>
+      <aside class="provider-side">
+        <div class="panel-title">Planes</div>
+        <div class="plan-table">
+          <div class="plan-tr header"><span class="ptd name">Plan</span><span class="ptd usd">USD</span><span class="ptd converted" data-col="converted">COP</span></div>${planRows}
+        </div>
+        <div class="plan-footer">${p.planFooter}</div>
+      </aside>
+    </div>
+    <div class="provider-body">
+      <div class="model-grid" id="${p.id}Models"></div>
+      <div class="provider-metrics">
+        <div class="metric-box"><div class="label">Costo API / request</div><div class="value" id="${p.id}ReqCost"></div><div class="sub">Input + caché + output con el perfil actual.</div></div>
+        <div class="metric-box"><div class="label">Costo API / mes</div><div class="value" id="${p.id}MonthCost"></div><div class="sub" id="${p.id}MonthSub"></div></div>
+        <div class="metric-box"><div class="label">Plan sugerido</div><div class="value" id="${p.id}PlanHint"></div><div class="sub" id="${p.id}PlanSub"></div></div>
+        <div class="metric-box"><div class="label" id="${p.id}ExtraLabel"></div><div class="value" id="${p.id}Extra"></div><div class="sub" id="${p.id}ExtraSub"></div></div>
+      </div>
+      <div id="${p.id}Capacity" class="capacity-block"></div>
+      <div class="feature-note" id="${p.id}FeatureNote"></div>
+      <div id="${p.id}Status" class="status"></div>
+    </div>
+  </article>`;
+}
+
+function mountProviderCards() {
+  const stack = el('providerStack');
+  stack.insertAdjacentHTML('beforeend', providers.map(renderProviderCard).join(''));
+  providers.forEach(p => renderFeatureNote(`${p.id}FeatureNote`, p.featureData));
+}
+
+function mountAllModelButtons() {
+  mountModelButtons('goModels', goModels, 'goModel');
+  providers.forEach(p => mountModelButtons(`${p.id}Models`, p.models, p.stateKey));
+}
+
+/* ── Comparativa global ───────────────────────── */
+const aaByName = Object.fromEntries(benchmarkModels.filter(m => m.aa != null).map(m => [m.model, m.aa]));
+const aaFor = (model) => aaByName[model.name] ?? aaByName[model.name.replace(/^Claude /, '')] ?? null;
+
+function renderComparison(rows) {
+  const container = el('comparisonTable');
+  if (!container) return;
+  const fmtPrice = (p) => p == null ? '—' : fmtMoney(p, p % 1 && state.currency === 'usd' ? 2 : 0);
+  const covered = rows.filter(r => r.verdict.suggested);
+  const cheapest = [...covered].sort((a, b) => a.verdict.suggested.price - b.verdict.suggested.price)[0];
+  const smartest = [...covered].filter(r => aaFor(r.model) != null).sort((a, b) => aaFor(b.model) - aaFor(a.model))[0];
+  const cheapestApi = [...rows].sort((a, b) => a.apiMonthCost - b.apiMonthCost)[0];
+
+  const body = rows.map(r => {
+    const v = r.verdict;
+    const aa = aaFor(r.model);
+    const cov = v.coverage;
+    const planCell = v.suggested
+      ? `<strong>${v.suggested.label}</strong>`
+      : v.largest ? `<span class="muted">${v.largest.label} no alcanza</span>` : '<span class="muted">sin cifras</span>';
+    const covCell = cov == null
+      ? '<span class="cov-bar empty"></span>'
+      : `<span class="cov-bar ${cov >= 100 ? 'full' : cov >= 60 ? 'mid' : 'low'}"><i style="width:${Math.min(cov, 100)}%"></i><b>${Math.round(cov)}%</b></span>`;
+    return `<tr>
+      <td><button class="cmp-provider" data-scroll="${r.provider.id}Card" style="--accent:${r.provider.color}"><img src="${r.provider.icon}" width="18" height="18" alt="">${r.provider.name}</button></td>
+      <td>${r.model.name}</td>
+      <td class="num">${aa ?? '—'}</td>
+      <td>${planCell}</td>
+      <td class="num">${v.suggested ? fmtPrice(v.suggested.price) : '—'}</td>
+      <td>${covCell}</td>
+      <td class="num">${fmtMoney(r.apiMonthCost, 0)}</td>
+    </tr>`;
+  }).join('');
+
+  const pick = (r, text) => r ? `<div class="cmp-pick" style="--accent:${r.provider.color}"><span class="label">${text}</span><strong>${r.provider.name} · ${r.verdict.suggested ? r.verdict.suggested.label : 'API'}</strong><span class="sub">${r.model.name}${aaFor(r.model) != null ? ` · AA ${aaFor(r.model)}` : ''}</span></div>` : '';
+
+  el('comparisonPicks').innerHTML = [
+    smartest && smartest === cheapest ? pick(cheapest, 'Lo más barato y lo más capaz que alcanza') : pick(cheapest, 'Lo más barato que alcanza'),
+    smartest && smartest !== cheapest ? pick(smartest, 'Lo más capaz que alcanza') : '',
+    cheapestApi ? `<div class="cmp-pick" style="--accent:${cheapestApi.provider.color}"><span class="label">API más barata para tu carga</span><strong>${cheapestApi.provider.name} · ${fmtMoney(cheapestApi.apiMonthCost, 0)}/mes</strong><span class="sub">${cheapestApi.model.name}</span></div>` : ''
+  ].join('') || '<p class="muted">Con esta carga ningún plan con cuota publicada alcanza: mira API o baja el modelo.</p>';
+
+  container.innerHTML = `
+    <table class="cmp-table">
+      <thead><tr><th>Proveedor</th><th>Modelo elegido</th><th class="num">AA Index</th><th>Plan sugerido</th><th class="num">Precio</th><th>Cobertura</th><th class="num">API / mes</th></tr></thead>
+      <tbody>${body}</tbody>
+    </table>`;
+}
+
+/* ── Opinión por plan ─────────────────────────── */
+const planOpinions = [
+  { provider: 'OpenCode Go', price: '$10', verdict: 'good', tag: 'Mejor valor', text: 'El plan con más valor por dólar si te sirven los modelos abiertos. DeepSeek V4.1 Flash, MiMo Flash y Hy4 flash son casi ilimitados. Los modelos caros (Kimi K3, Grok, Qwen Max) se agotan en ~100–160 requests por 5h: son de uso puntual.', who: 'Volumen, side projects, segundo agente junto a Claude o Codex.' },
+  { provider: 'OpenCode Go Plus', price: '$40', verdict: 'warn', tag: 'Depende', text: 'Solo vale la pena si vives en un modelo de tope medio. El multiplicador va de 2× a 4× según el modelo: con Kimi K3.1 Pro, GLM-5.3 o DeepSeek V4.1 Flash es apenas 2×.', who: 'Quien ya revienta Go $10 con un solo modelo.' },
+  { provider: 'Claude Pro', price: '$20', verdict: 'warn', tag: 'Entrada', text: 'Bueno para sesiones cortas y para probar Fable 5.2 (50% del límite semanal en promo). Con loops agénticos en Opus se agota rápido.', who: 'Uso diario ligero o como complemento.' },
+  { provider: 'Claude Max', price: '$100', verdict: 'good', tag: 'Punto dulce', text: 'La comunidad lo considera el mejor plan para Claude Code diario: 5× Pro en ventana y semana, más $100 en créditos API incluidos. Sonnet 5.5 y Opus 5.5 rinden todo el día.', who: 'Desarrolladores que viven en Claude Code.' },
+  { provider: 'Claude Ultra', price: '$200', verdict: 'warn', tag: 'Depende', text: 'Quita la ventana de 5h, pero el tope semanal es solo 2× Max: frente al viejo Max 20× es un recorte. Paga el doble solo si chocas con el semanal de Max.', who: 'Uso intensivo continuo, agentes en paralelo.' },
+  { provider: 'ChatGPT Plus', price: '$20', verdict: 'warn', tag: 'Entrada', text: 'Codex con GPT-6.2 Sol da 17–180 mensajes por 5h. Los usuarios reportan que se agota rápido en tareas largas, pero incluye todo ChatGPT.', who: 'Uso mixto: chat, búsqueda y coding moderado.' },
+  { provider: 'ChatGPT Pro', price: '$100', verdict: 'good', tag: 'Recomendado', text: 'Tras duplicar límites el 29 de octubre y sin ventana de 5h, es el escalón sano para Codex diario. Compite de tú a tú con Claude Max.', who: 'Codex como herramienta principal.' },
+  { provider: 'ChatGPT Pro', price: '$200 / $500', verdict: 'bad', tag: 'Nicho', text: 'Pro $500 trae Ultrafast y el mayor cupo, pero OpenAI no publica multiplicadores. Para una persona rara vez se justifica frente a Pro $100 más API.', who: 'Equipos o agentes en paralelo todo el día.' },
+  { provider: 'Google AI Pro', price: '$19.99', verdict: 'good', tag: 'Gran precio', text: 'Por $20 tienes Gemini 4 Neon, que empata con los mejores en el AA Index, más Antigravity y Jules (100 tareas/día). La pega: cuotas opacas e impredecibles, y tool use menos fiable que Claude.', who: 'Quien quiere un modelo frontier barato y tolera límites inciertos.' },
+  { provider: 'Google AI Ultra', price: '$99.99 / $199.99', verdict: 'warn', tag: 'Depende', text: '5× o 20× AI Pro con Carbon incluido. Sin cifras publicadas es difícil saber qué compras; solo si Antigravity es tu herramienta principal.', who: 'Usuarios intensivos de Antigravity.' },
+  { provider: 'X Premium (xAI)', price: '$30', verdict: 'warn', tag: 'Por el paquete', text: 'Incluye Cursor Pro y X Premium+ (antes ~$90 por separado). El valor real es Cursor: puedes usar modelos de terceros con créditos. Grok 4.7 por sí solo no compite.', who: 'Quien ya paga Cursor o X Premium+.' },
+  { provider: 'X Super / Ultra', price: '$100 / $200', verdict: 'bad', tag: 'Evitar', text: '15× y 50× de un modelo que va en el puesto 62 del AA Index. Con el mismo dinero, Claude Max o ChatGPT Pro rinden muchísimo más por token útil.', who: 'Solo fans de Grok o equipos atados a Cursor.' }
+];
+
+function renderOpinions() {
+  const grid = el('opinionGrid');
+  if (!grid) return;
+  grid.innerHTML = planOpinions.map(o => `
+    <article class="opinion-card ${o.verdict}">
+      <header><span class="opinion-name">${o.provider}</span><span class="opinion-price">${o.price}</span></header>
+      <span class="tag ${o.verdict === 'bad' ? 'warn' : o.verdict === 'good' ? 'good' : 'info'}">${o.tag}</span>
+      <p>${o.text}</p>
+      <p class="opinion-who"><strong>Para:</strong> ${o.who}</p>
+    </article>`).join('');
+}
 
 function renderFeatureNote(containerId, data) {
   const container = el(containerId);
@@ -2457,7 +2800,7 @@ function updatePlanTexts() {
 
   // USD column always shows dollar amount
   document.querySelectorAll('.ptd.usd [data-usd]').forEach(el => {
-    el.textContent = '$' + Number(el.dataset.usd);
+    el.textContent = fmtUsd(Number(el.dataset.usd));
   });
 
   // Show/hide converted column + header
@@ -2503,7 +2846,7 @@ function initBenchmark() {
     let priceSort = { field: null, direction: 'asc' };
 
     const renderPriceRows = () => {
-      const rows = [...benchmarkModels];
+      const rows = benchmarkModels.filter(m => m.inputCost != null);
       if (priceSort.field) {
         const multiplier = priceSort.direction === 'asc' ? 1 : -1;
         rows.sort((a, b) => {
@@ -2561,15 +2904,17 @@ function initBenchmark() {
         { title: "Modelo", field: "model", headerFilter: "input", width: 150, headerTooltip: true },
         { title: "Familia", field: "family", width: 90, headerTooltip: true },
         { title: "Origen", field: "source", width: 120, headerTooltip: "Origen de los datos: proveedor o terceros" },
-        { title: "SWE-V", field: "swebVerified", sorter: "number", hozAlign: "right", width: 80, formatter: benchmarkFormatter, headerTooltip: "SWE-bench Verified" },
+        { title: "AA Index", field: "aa", sorter: "number", hozAlign: "right", width: 85, formatter: benchmarkFormatter, headerTooltip: "Artificial Analysis Intelligence Index (independiente)" },
+        { title: "T-Bench 4", field: "tb4", sorter: "number", hozAlign: "right", width: 90, formatter: benchmarkFormatter, headerTooltip: "Terminal-Bench 4.0 / 4.1" },
+        { title: "FrontierCode", field: "fc", sorter: "number", hozAlign: "right", width: 105, formatter: benchmarkFormatter, headerTooltip: "FrontierCode 2.0" },
+        { title: "OSWorld", field: "osw", sorter: "number", hozAlign: "right", width: 85, formatter: benchmarkFormatter, headerTooltip: "OSWorld 2.x (computer use)" },
+        { title: "WebDev", field: "webdev", sorter: "number", hozAlign: "right", width: 80, formatter: benchmarkFormatter, headerTooltip: "WebDev Arena Elo (arena.ai)" },
         { title: "SWE-Pro", field: "swebPro", sorter: "number", hozAlign: "right", width: 85, formatter: benchmarkFormatter, headerTooltip: "SWE-bench Pro" },
         { title: "GPQA", field: "gpqa", sorter: "number", hozAlign: "right", width: 75, formatter: benchmarkFormatter, headerTooltip: "GPQA Diamond" },
-        { title: "Terminal", field: "terminal", sorter: "number", hozAlign: "right", width: 85, formatter: benchmarkFormatter, headerTooltip: "Terminal-Bench 2.0 / 2.1" },
-        { title: "Frontier", field: "frontier", sorter: "number", hozAlign: "right", width: 85, formatter: benchmarkFormatter, headerTooltip: "Frontier-Bench v0.1 (coding agéntico en terminal)" },
-        { title: "$/M", field: "blendedCost", sorter: "number", hozAlign: "right", width: 70, formatter: "plaintext", headerTooltip: "Costo blended $/M" }
+        { title: "$/M", field: "blendedCost", sorter: "number", hozAlign: "right", width: 70, formatter: benchmarkFormatter, headerTooltip: "Costo blended $/M" }
       ]
     });
-    const tipMap = { 'Origen': 'Origen de los datos: proveedor o terceros', 'SWE-V': 'SWE-bench Verified', 'SWE-Pro': 'SWE-bench Pro', 'GPQA': 'GPQA Diamond', 'Terminal': 'Terminal-Bench 2.0 / 2.1', 'Frontier': 'Frontier-Bench v0.1 (coding agéntico en terminal)', '$/M': 'Costo blended $/M' };
+    const tipMap = { 'Origen': 'Origen de los datos: proveedor o terceros', 'AA Index': 'Artificial Analysis Intelligence Index (independiente)', 'T-Bench 4': 'Terminal-Bench 4.0 / 4.1', 'FrontierCode': 'FrontierCode 2.0', 'OSWorld': 'OSWorld 2.x (computer use)', 'WebDev': 'WebDev Arena Elo (arena.ai)', 'SWE-Pro': 'SWE-bench Pro', 'GPQA': 'GPQA Diamond', '$/M': 'Costo blended $/M' };
     setTimeout(() => {
       window.scrollTo(0, savedScroll);
       if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
@@ -2596,18 +2941,18 @@ function initBenchmark() {
   }
   } catch(e) { console.warn('Tabulator init failed', e); }
 
-  const colors = { 'OpenAI': '#70b7ff', 'Anthropic': '#ffb36b', 'DeepSeek': '#4fe08b', 'Qwen': '#ffd166', 'MiniMax': '#c084fc', 'Zhipu AI': '#f472b6' };
-  // El scatter promedia SWE-V / SWE-Pro / GPQA / Terminal. Frontier-Bench queda fuera
-  // porque está en otra escala. Opus 5 entra con sus resultados oficiales de SWE-bench.
-  const comparableScores = (m) => [m.swebVerified, m.swebPro, m.gpqa, m.terminal].filter(v => v != null);
-  const chartModels = benchmarkModels.filter(m => comparableScores(m).length > 0);
-  const featuredChartModels = new Set(['Opus 5', 'Sonnet 5', 'GPT-5.6 Sol', 'GPT-5.6 Terra', 'GPT-5.6 Luna']);
+  const colors = { 'OpenAI': '#70b7ff', 'Anthropic': '#ffb36b', 'Google': '#5ad1e6', 'xAI': '#e5e7eb', 'DeepSeek': '#4fe08b', 'Qwen': '#ffd166', 'MiniMax': '#c084fc', 'Zhipu AI': '#f472b6', 'Moonshot AI': '#a3e635', 'StepFun': '#fb7185', 'Tencent': '#38bdf8' };
+  // El eje Y es el Artificial Analysis Intelligence Index: una sola escala independiente para todos.
+  // Promediar suites distintas (como hacía la v1) mezclaba benchmarks que cada modelo reporta a medias.
+  const comparableScores = (m) => m.aa != null ? [m.aa] : [];
+  const chartModels = benchmarkModels.filter(m => m.aa != null && m.blendedCost != null);
+  const featuredChartModels = new Set(['Fable 5.2', 'Opus 5.5', 'Gemini 4 Neon', 'GPT-6.2 Astra', 'GPT-6.2 Sol']);
   const featuredLabelPositions = {
-    'Opus 5': 'top',
-    'Sonnet 5': 'bottom',
-    'GPT-5.6 Sol': 'top',
-    'GPT-5.6 Terra': 'right',
-    'GPT-5.6 Luna': 'bottom'
+    'Fable 5.2': 'top',
+    'Gemini 4 Neon': 'left',
+    'GPT-6.2 Astra': 'right',
+    'Gemini 4 Carbon': 'bottom',
+    'Opus 5.5': 'right'
   };
   const families = [...new Set(chartModels.map(m => m.family))];
   const allSelected = new Set(chartModels.map(m => m.model));
@@ -2742,10 +3087,10 @@ function initBenchmark() {
           backgroundColor: 'transparent',
           grid: { left: 64, right: 52, top: 42, bottom: 56 },
           xAxis: { name: 'Costo blended $/M', type: 'log', nameLocation: 'center', nameGap: 35, nameTextStyle: { color: '#8ea0c3' }, axisLabel: { color: '#8ea0c3' }, splitLine: { lineStyle: { color: 'rgba(166,194,255,0.08)' } } },
-          yAxis: { name: 'Rendimiento promedio %', min: 30, max: 95, nameLocation: 'center', nameGap: 45, nameTextStyle: { color: '#8ea0c3' }, axisLabel: { color: '#8ea0c3' }, splitLine: { lineStyle: { color: 'rgba(166,194,255,0.08)' } } },
+          yAxis: { name: 'AA Intelligence Index', min: 25, max: 70, nameLocation: 'center', nameGap: 45, nameTextStyle: { color: '#8ea0c3' }, axisLabel: { color: '#8ea0c3' }, splitLine: { lineStyle: { color: 'rgba(166,194,255,0.08)' } } },
           tooltip: { trigger: 'item', backgroundColor: 'rgba(8,17,31,0.94)', borderColor: 'rgba(166,194,255,0.15)', textStyle: { color: '#edf3ff', fontSize: 12 }, formatter: (p) => {
             const model = benchmarkModels.find(m => m.model === p.data?.model);
-            return `<strong>${model?.model || p.name}</strong><br/>Costo: $${p.value[0].toFixed(2)}/M<br/>Rendimiento: ${p.value[1].toFixed(1)}%<br/>Origen: ${model?.source || '—'}`;
+            return `<strong>${model?.model || p.name}</strong><br/>Costo: $${p.value[0].toFixed(2)}/M<br/>AA Index: ${p.value[1]}<br/>Origen: ${model?.source || '—'}`;
           } },
           series: buildChartSeries(selected, hoveredModel)
         };
@@ -2782,12 +3127,12 @@ function renderScenarioCards() {
       <div class="scenario-row best">
         <span class="label">Mejor puntaje</span>
         <span class="model">${s.bestModel}</span>
-        <span class="score">${s.bestScore}% · ${fmtMoney(s.bestCost, 2)}/M</span>
+        <span class="score">${s.bestScore}${s.unit ?? '%'} · ${fmtMoney(s.bestCost, 2)}/M</span>
       </div>
       <div class="scenario-row value">
         <span class="label">Mejor costo/beneficio</span>
         <span class="model">${s.valueModel}</span>
-        <span class="score">${fmtMoney(s.valueCost, 2)}/M · ${s.valueScore}%</span>
+        <span class="score">${fmtMoney(s.valueCost, 2)}/M · ${s.valueScore}${s.unit ?? '%'}</span>
       </div>
     </div>
   `).join("");
@@ -2797,8 +3142,7 @@ function applyPreset(key) {
   const preset = presets[key];
   state.preset = key;
   state.goModel = preset.goModel;
-  state.claudeModel = preset.claudeModel;
-  state.codexModel = preset.codexModel;
+  providers.forEach(p => { state[p.stateKey] = preset[p.stateKey]; });
 
   el("hoursPerDay").value = preset.hoursPerDay;
   el("daysPerMonth").value = preset.daysPerMonth;
@@ -2810,9 +3154,7 @@ function applyPreset(key) {
 
   mountPresetButtons();
   mountUsageButtons();
-  mountModelButtons("goModels", goModels, "goModel");
-  mountModelButtons("claudeModels", claudeModels, "claudeModel");
-  mountModelButtons("codexModels", codexModels, "codexModel");
+  mountAllModelButtons();
   calculate();
 }
 
@@ -3047,177 +3389,135 @@ function calculatePlanCapacity(desiredUsage, planLimits) {
   };
 }
 
-function detectPlanBudget(hint) {
-  if (!hint) return null;
-  const map = {
-    'Pro $20': 20,
-    'Pro, pero justo': 20,
-    'Plus $20': 20,
-    'Plus, pero exigido': 20,
-    'Max 5x': 100,
-    'Pro $100': 100,
-    'Max 20x o API': 200,
-    'Pro $200': 200,
-    'Go $10': 10,
-    'Go, pero justo': 10,
-    'Go Plus $40': 40,
-    'Go Plus, pero justo': 40,
-    'Ni Go Plus alcanza': 40
-  };
-  return map[hint] != null ? map[hint] : null;
+/* ── Planes y capacidad (v2) ─────────────────────
+   Cada plan define cómo se mide su cuota:
+   - windowTok: tokens de output "frescos" por ventana de 5h (Claude, Codex), escalados por quotaMultiplier.
+   - sin ninguno: el proveedor no publica cuota numérica (Google AI Pro/Ultra, SuperGrok…).
+   El plan sugerido es el más barato que cubre la carga; ya no se adivina por umbrales de costo. */
+
+const fmtUsd = (price) => '$' + (price % 1 ? price.toFixed(2) : price);
+
+function windowsPerMonth(desiredUsage) {
+  return Math.ceil(desiredUsage.activeHoursPerDay / 5) * desiredUsage.workDaysPerMonth;
 }
 
-function goPlanLimits(monthlyLimit, costPerReq) {
-  return {
-    monthlyBudgetLimitUsd: monthlyLimit,
-    weeklyBudgetUsd: monthlyLimit * GO_WEEK_SHARE,
-    windowBudgetUsd: monthlyLimit * GO_WINDOW_SHARE,
-    costPerRequest: costPerReq
-  };
+function finishPlans(plans, desiredUsage) {
+  return plans.map(p => ({ ...p, capacity: calculatePlanCapacity(desiredUsage, p.limits) }));
 }
 
 function buildGoPlans(goModel, desiredUsage) {
-  const plans = [
-    { name: 'Go $10',      limits: goPlanLimits(goModel.monthlyLimit, goModel.costPerReq) },
-    { name: 'Go Plus $40', limits: goPlanLimits(goModel.plusMonthlyLimit, goModel.costPerReq) }
-  ];
-  return plans.map(p => ({ ...p, capacity: calculatePlanCapacity(desiredUsage, p.limits) }));
+  const limits = (monthlyLimit) => ({
+    monthlyBudgetLimitUsd: monthlyLimit,
+    windowBudgetUsd: monthlyLimit * GO_WINDOW_SHARE,
+    costPerRequest: goModel.costPerReq
+  });
+  return finishPlans([
+    { name: 'Go', price: 10, label: 'Go $10', limits: limits(goModel.monthlyLimit) },
+    { name: 'Go Plus', price: 40, label: 'Go Plus $40', limits: limits(goModel.plusMonthlyLimit) }
+  ], desiredUsage);
 }
 
-function buildClaudePlans(claudeModel, inputs, desiredUsage) {
-  const costReq = costPerRequest(claudeModel, inputs);
-  const freshTokPerReq = inputs.outputTokens * claudeModel.quotaMultiplier;
-  const windowsPerDay = desiredUsage.activeHoursPerDay / 5;
-
-  const windowPlan = (windowTok) => {
-    const reqPerWindow = freshTokPerReq > 0 ? windowTok / freshTokPerReq : Infinity;
-    const maxRequestsPerMonth = Math.floor(reqPerWindow * windowsPerDay * desiredUsage.workDaysPerMonth);
-    return { maxRequestsPerMonth, costPerRequest: costReq };
-  };
-
-  const plans = [
-    { name: 'Pro $20',  limits: windowPlan(claudePlanWindowTokens.pro.windowTok)   },
-    { name: 'Max 5x',   limits: windowPlan(claudePlanWindowTokens.max5x.windowTok) },
-    { name: 'Max 20x',  limits: windowPlan(claudePlanWindowTokens.max20x.windowTok)},
-    { name: 'API',      limits: { costPerRequest: costReq } }
-  ];
-  return plans.map(p => ({ ...p, capacity: calculatePlanCapacity(desiredUsage, p.limits) }));
+function buildProviderPlans(provider, model, inputs, desiredUsage) {
+  const costReq = costPerRequest(model, inputs);
+  const share = model.planShare ?? 1;
+  const tokPerReq = inputs.outputTokens * (model.quotaMultiplier ?? 1);
+  const plans = provider.plans.map(plan => {
+    const limits = { costPerRequest: costReq };
+    let unpublished = false;
+    if (plan.windowTok != null && tokPerReq > 0) {
+      limits.maxRequestsPerMonth = Math.floor((plan.windowTok * share / tokPerReq) * windowsPerMonth(desiredUsage));
+    } else {
+      unpublished = true;
+    }
+    return { ...plan, label: `${plan.name} ${fmtUsd(plan.price)}`, limits, unpublished };
+  });
+  plans.push({ name: 'API', label: 'API', price: null, isApi: true, limits: { costPerRequest: costReq } });
+  return finishPlans(plans, desiredUsage);
 }
 
-function buildCodexPlans(codexModel, inputs, desiredUsage) {
-  const costReq = costPerRequest(codexModel, inputs);
-  const freshTokPerReq = inputs.outputTokens * codexModel.quotaMultiplier;
-  const windowsPerDay = desiredUsage.activeHoursPerDay / 5;
+const isSized = (plan) => !plan.isApi && !plan.unpublished;
 
-  const windowPlan = (windowTok) => {
-    const reqPerWindow = freshTokPerReq > 0 ? windowTok / freshTokPerReq : Infinity;
-    const maxRequestsPerMonth = Math.floor(reqPerWindow * windowsPerDay * desiredUsage.workDaysPerMonth);
-    return { maxRequestsPerMonth, costPerRequest: costReq };
-  };
-
-  const plans = [
-    { name: 'Plus $20',  limits: windowPlan(codexPlanWindowTokens.plus.windowTok)   },
-    { name: 'Pro $100',  limits: windowPlan(codexPlanWindowTokens.pro100.windowTok) },
-    { name: 'Pro $200',  limits: windowPlan(codexPlanWindowTokens.pro200.windowTok) },
-    { name: 'API',       limits: { costPerRequest: costReq } }
-  ];
-  return plans.map(p => ({ ...p, capacity: calculatePlanCapacity(desiredUsage, p.limits) }));
+function pickPlan(plans) {
+  return plans.filter(isSized).find(p => p.capacity.isEnough) || null;
 }
 
-function findSuggestedPlan(plans, hint) {
-  if (!hint) return plans[0];
-
-  // 1. Coincidencia exacta por nombre
-  const exact = plans.find(p => p.name === hint);
-  if (exact) return exact;
-
-  // 2. Coincidencia por monto $ (distingue Pro $100 vs Pro $200)
-  const hintBudget = detectPlanBudget(hint);
-  if (hintBudget != null) {
-    const byBudget = plans.find(p => detectPlanBudget(p.name) === hintBudget);
-    if (byBudget) return byBudget;
+function planVerdict(plans, apiMonthCost) {
+  const suggested = pickPlan(plans);
+  const sized = plans.filter(isSized);
+  const largest = sized[sized.length - 1] || null;
+  const coverage = suggested ? 100 : (largest ? largest.capacity.coveragePercentage : null);
+  const apiCheaper = suggested && apiMonthCost < suggested.price;
+  let hint, tone;
+  if (suggested) {
+    hint = apiCheaper ? `${suggested.label} o API` : suggested.label;
+    tone = suggested === sized[0] || suggested.price <= 100 ? 'good' : 'warn';
+  } else if (largest) {
+    hint = 'Ningún plan alcanza';
+    tone = 'bad';
+  } else {
+    hint = 'Cuota no publicada';
+    tone = 'warn';
   }
-
-  // 3. Primera palabra ("Plus, pero exigido" → "Plus $20")
-  const hintWord = hint.split(/[\s,]/)[0].toLowerCase();
-  const byWord = plans.find(p => p.name.toLowerCase().startsWith(hintWord));
-  if (byWord) return byWord;
-
-  // 4. Fallback legacy: monthlyBudgetLimitUsd
-  if (hintBudget != null) {
-    const legacy = plans.find(p => p.limits.monthlyBudgetLimitUsd === hintBudget);
-    if (legacy) return legacy;
-  }
-
-  if (hint.toLowerCase().includes('api')) {
-    return plans.find(p => !p.limits.monthlyBudgetLimitUsd && !p.limits.maxRequestsPerMonth)
-      || plans[plans.length - 1];
-  }
-
-  return plans[0];
+  return { suggested, largest, coverage, apiCheaper, hint, tone, hasUnpublished: plans.some(p => p.unpublished) };
 }
 
-function renderMultiCapacity(containerId, plans, suggestedName) {
+function renderMultiCapacity(containerId, plans, verdict, ctx) {
   const container = el(containerId);
   if (!container) return;
-
-  const suggested = findSuggestedPlan(plans, suggestedName);
+  const { suggested, largest, coverage, apiCheaper, hasUnpublished } = verdict;
+  const fmtInt = (n) => Math.round(n).toLocaleString('es-CO');
 
   const rows = plans.map(plan => {
     const isSuggested = plan === suggested;
     const cap = plan.capacity;
-    const hasLimit = plan.limits.monthlyBudgetLimitUsd != null || plan.limits.maxRequestsPerMonth != null;
-    const rowClass = isSuggested ? 'capacity-table-row suggested' : 'capacity-table-row';
-    const valClass = hasLimit ? 'plan-val' : 'plan-val na';
-    const na = '—';
-
-    const nameSuffix = isSuggested ? ' <span class="tag info" style="margin-left:6px">sugerido</span>' : '';
-    const promptsMes = hasLimit ? Math.round(cap.maxPromptsPerMonth).toLocaleString('es-CO') : na;
-    const promptsDia = hasLimit ? Math.round(cap.maxPromptsPerDay).toLocaleString('es-CO') : na;
-    const promptsH = hasLimit ? cap.maxPromptsPerHour.toFixed(1) : na;
-
-    return `<div class="${rowClass}">
-      <span class="plan-name">${plan.name}${nameSuffix}</span>
-      <span class="${valClass}">${promptsMes}</span>
-      <span class="${valClass}">${promptsDia}</span>
-      <span class="${valClass}">${promptsH}</span>
+    let cells;
+    if (plan.isApi) {
+      cells = `<span class="plan-val na" style="grid-column:span 3">sin techo · ${fmtMoney(ctx.apiMonthCost, 0)}/mes</span>`;
+    } else if (plan.unpublished) {
+      cells = `<span class="plan-val na" style="grid-column:span 3">${plan.relative || 'cuota no publicada'}</span>`;
+    } else {
+      cells = `<span class="plan-val">${fmtInt(cap.maxPromptsPerMonth)}</span>
+      <span class="plan-val">${fmtInt(cap.maxPromptsPerDay)}</span>
+      <span class="plan-val">${cap.maxPromptsPerHour.toFixed(1)}</span>`;
+    }
+    const cov = isSized(plan) ? Math.round(cap.coveragePercentage) : null;
+    const covBar = cov == null ? '<span class="cov-bar empty"></span>'
+      : `<span class="cov-bar ${cov >= 100 ? 'full' : cov >= 60 ? 'mid' : 'low'}" title="Cubre ${cov}% de tu carga"><i style="width:${Math.min(cov, 100)}%"></i><b>${cov}%</b></span>`;
+    return `<div class="capacity-table-row${isSuggested ? ' suggested' : ''}">
+      <span class="plan-name">${plan.label}${isSuggested ? ' <span class="tag info" style="margin-left:6px">sugerido</span>' : ''}</span>
+      ${cells}
+      ${covBar}
     </div>`;
   }).join('');
 
-  const suggestedCap = suggested.capacity;
-  const isEnough = suggestedCap.isEnough;
-  const mainClass = isEnough ? 'enough' : 'not-enough';
-  const bottleClass = suggestedCap.bottleneck === 'none' ? 'none' : 'active';
+  let summary;
+  if (suggested) {
+    const cap = suggested.capacity;
+    summary = `${suggested.label} es el plan más barato que cubre tu carga (${fmtInt(cap.maxPromptsPerDay)} prompts/día, ${Math.round(cap.remainingMarginPercentage)}% de margen).`;
+    if (apiCheaper) summary += ` Ojo: por API te saldría ${fmtMoney(ctx.apiMonthCost, 0)}/mes, menos que el plan.`;
+  } else if (largest) {
+    summary = `Ningún plan con cuota publicada cubre tu carga: ${largest.label} llega al ${Math.round(coverage)}%. Por API serían ${fmtMoney(ctx.apiMonthCost, 0)}/mes.`;
+    if (hasUnpublished) summary += ' Los planes sin cifra publicada podrían alcanzar, pero no hay forma de verificarlo.';
+  } else {
+    summary = `${ctx.vendor} no publica cuota numérica para estos planes, así que la capacidad no se puede calcular. Por API tu carga costaría ${fmtMoney(ctx.apiMonthCost, 0)}/mes.`;
+  }
 
-  const summaryText = isEnough
-    ? `${suggested.name} cubre tu ritmo (${Math.round(suggestedCap.maxPromptsPerDay).toLocaleString('es-CO')} prompts/día, ${Math.round(suggestedCap.coveragePercentage)}% de tu carga).`
-    : `${suggested.name} se queda corto (${Math.round(suggestedCap.coveragePercentage)}% de cobertura). Prueba el siguiente plan o API.`;
-
-  container.className = `capacity-block ${mainClass}`;
+  const ref = suggested || largest;
+  container.className = `capacity-block ${suggested ? 'enough' : 'not-enough'}`;
   container.innerHTML = `
     <div class="capacity-title">Capacidad real por plan</div>
     <div class="capacity-table">
       <div class="capacity-table-row header">
-        <span>Plan</span>
-        <span>prompts/mes</span>
-        <span>/día</span>
-        <span>/h</span>
+        <span>Plan</span><span>prompts/mes</span><span>/día</span><span>/h</span><span>cobertura</span>
       </div>
       ${rows}
     </div>
-    <div class="capacity-bottleneck ${bottleClass}">
-      Cuello de botella: ${suggestedCap.bottleneckLabel}
-    </div>
-    <div class="capacity-recommendation">
-      ${summaryText}
-    </div>`;
+    ${ref ? `<div class="capacity-bottleneck ${ref.capacity.bottleneck === 'none' ? 'none' : 'active'}">Cuello de botella: ${ref.capacity.bottleneckLabel}</div>` : ''}
+    <div class="capacity-recommendation">${summary}</div>`;
 }
-
 function calculate() {
   const inputs = getInputs();
   const goModel = goModels[state.goModel];
-  const claudeModel = claudeModels[state.claudeModel];
-  const codexModel = codexModels[state.codexModel];
 
   el("hoursPerDayOut").textContent = `${inputs.hoursPerDay} h/día`;
   el("daysPerMonthOut").textContent = `${inputs.daysPerMonth} días`;
@@ -3286,35 +3586,29 @@ function calculate() {
   const goPct5h = (goCost5h / goLimit5h) * 100;
   const goPctWeek = (goCostWeek / goLimitWeek) * 100;
   const goPctMonth = (goCostMonth / goLimitMonth) * 100;
-  const plusScale = goModel.plusMonthlyLimit / goLimitMonth;
-  const goPlusPctMax = Math.max(goPct5h, goPctWeek, goPctMonth) / plusScale;
+  const desiredUsage = calculateDesiredUsage(inputs);
+  const comparison = [];
 
+  /* OpenCode Go */
+  const goPlans = buildGoPlans(goModel, desiredUsage);
+  const goVerdict = planVerdict(goPlans, goCostMonth);
+  const plusScale = goModel.plusMonthlyLimit / goLimitMonth;
   el("goReqCost").textContent = fmtMoney(goCostReq, 4);
   el("goMonthCost").textContent = fmtMoney(goCostMonth, 2);
   el("goMonthCostCop").textContent = `Tope de ${goModel.name}: ${fmtMoney(goLimitMonth, 0)}/mes en Go · ${fmtMoney(goModel.plusMonthlyLimit, 0)} en Go Plus`;
-  let goPlanHint = "Go $10";
-  let goPlanSub = `Tu carga proyecta ${fmtMoney(goCostMonth, 2)} frente al tope mensual de ${fmtMoney(goLimitMonth, 0)} de este modelo.`;
-  if (goPlusPctMax > 100) {
-    goPlanHint = "Ni Go Plus alcanza";
-    goPlanSub = `Incluso con el tope de Go Plus (${fmtMoney(goModel.plusMonthlyLimit, 0)}) te frena. Baja a un modelo con más cuota o activa el balance pay-as-you-go.`;
-  } else if (goPctMonth > 100 || goPct5h > 100) {
-    goPlanHint = goPlusPctMax > 80 ? "Go Plus, pero justo" : "Go Plus $40";
-    goPlanSub = `Go $10 se queda corto con ${goModel.name}. Go Plus multiplica su tope ×${plusScale.toFixed(0)}.`;
-  } else if (goPctMonth > 80 || goPct5h > 80) {
-    goPlanHint = "Go, pero justo";
-    goPlanSub = "Sí cabe, pero ya sin mucho colchón. Cualquier subida de contexto o loops puede romper la comodidad.";
-  }
-  el("goPlanHint").textContent = goPlanHint;
-  el("goPlanSub").textContent = goPlanSub;
+  el("goPlanHint").textContent = goVerdict.suggested ? goVerdict.suggested.label : 'Ni Go Plus alcanza';
+  el("goPlanSub").textContent = goVerdict.suggested
+    ? (goVerdict.suggested.name === 'Go'
+        ? `Tu carga proyecta ${fmtMoney(goCostMonth, 2)} frente al tope de ${fmtMoney(goLimitMonth, 0)} de este modelo.`
+        : `Go $10 se queda corto con ${goModel.name}. Go Plus multiplica su tope ×${plusScale.toFixed(0)}.`)
+    : `Incluso con el tope de Go Plus (${fmtMoney(goModel.plusMonthlyLimit, 0)}) te frena. Baja a un modelo con más cuota o activa el balance pay-as-you-go.`;
   el("goBreakeven").textContent = `${Math.ceil(10 / goCostReq).toLocaleString("es-CO")} req/mes`;
 
-  const goBars = [
+  [
     ["go5hBar", "go5hPct", "go5hHint", goPct5h, `Equivale a ${fmtMoney(goCost5h, 2)} de ${fmtMoney(goLimit5h, 2)} en 5h. ${goPct5h < 100 ? "Cabe." : "Te frena antes de cerrar la ventana."}`],
-    ["goWeekBar", "goWeekPct", "goWeekHint", goPctWeek, `Equivale a ${fmtMoney(goCostWeek, 2)} de ${fmtMoney(goLimitWeek, 2)} por semana corta de referencia.`],
+    ["goWeekBar", "goWeekPct", "goWeekHint", goPctWeek, `Equivale a ${fmtMoney(goCostWeek, 2)} de ${fmtMoney(goLimitWeek, 2)} en una semana de 5 días.`],
     ["goMonthBar", "goMonthPct", "goMonthHint", goPctMonth, `Equivale a ${fmtMoney(goCostMonth, 2)} de ${fmtMoney(goLimitMonth, 2)} al mes con este ritmo.`]
-  ];
-
-  goBars.forEach(([barId, pctId, hintId, value, hint]) => {
+  ].forEach(([barId, pctId, hintId, value, hint]) => {
     el(barId).style.width = `${Math.min(value, 100)}%`;
     el(pctId).textContent = pctText(value);
     el(hintId).textContent = hint;
@@ -3322,121 +3616,53 @@ function calculate() {
 
   const goStatus = el("goStatus");
   const goPctMax = Math.max(goPct5h, goPctWeek, goPctMonth);
-  const goTone = goPctMax < 100 ? statusTone(goPctMax) : (goPlusPctMax <= 100 ? "warn" : "bad");
-  goStatus.className = `status ${goTone}`;
-  if (goPctMonth < 70 && goPct5h < 70) {
-    goStatus.textContent = `OpenCode Go te queda cómodo con ${goModel.name}. Para mucho volumen de código o soporte diario sigue siendo la opción más eficiente en costo.`;
-  } else if (goPctMonth < 100 && goPct5h < 100) {
-    goStatus.textContent = `OpenCode Go todavía aguanta, pero ya entras en zona de administración fina. Te sirve mejor si combinas tareas pesadas con modelos más baratos en parte del flujo.`;
-  } else if (goPlusPctMax <= 100) {
-    goStatus.textContent = `Go $10 no alcanza con ${goModel.name}, pero Go Plus ($40) sí: amplía su tope ×${plusScale.toFixed(0)}. Alternativa: un modelo con tope de $60–$80 en el plan base.`;
+  goStatus.className = `status ${goPctMax < 100 ? statusTone(goPctMax) : (goVerdict.suggested ? "warn" : "bad")}`;
+  if (goPctMax < 70) {
+    goStatus.textContent = `OpenCode Go te queda cómodo con ${goModel.name}. Para mucho volumen de código sigue siendo la opción más eficiente en costo.`;
+  } else if (goPctMax < 100) {
+    goStatus.textContent = `OpenCode Go todavía aguanta con ${goModel.name}, pero ya sin colchón. Combina las tareas pesadas con un modelo de cuota alta (DeepSeek V4.1 Flash, MiMo Flash, Hy4 flash).`;
+  } else if (goVerdict.suggested) {
+    goStatus.textContent = `Go $10 no alcanza con ${goModel.name}, pero Go Plus ($40) sí: amplía su tope ×${plusScale.toFixed(0)}.`;
   } else {
-    goStatus.textContent = `A este ritmo OpenCode Go ya no es estable como plan principal con ${goModel.name}. O cambias a un modelo más barato, o te conviene API directa / Claude / Codex.`;
+    goStatus.textContent = `A este ritmo OpenCode Go no es estable como plan principal con ${goModel.name}. Cambia a un modelo con más cuota o pasa a otro proveedor.`;
   }
+  renderMultiCapacity('goCapacity', goPlans, goVerdict, { apiMonthCost: goCostMonth, vendor: 'OpenCode' });
+  comparison.push({ provider: goProvider, model: goModel, verdict: goVerdict, apiMonthCost: goCostMonth });
 
-  const claudeReqCost = costPerRequest(claudeModel, inputs);
-  const claudeMonthCost = claudeReqCost * requestsMonth;
-  const claudeDayCost = claudeReqCost * requestsDay;
+  /* Claude Code, Codex, Gemini, Grok */
+  providers.forEach(p => {
+    const model = p.models[state[p.stateKey]];
+    const reqCost = costPerRequest(model, inputs);
+    const monthCost = reqCost * requestsMonth;
+    const plans = buildProviderPlans(p, model, inputs, desiredUsage);
+    const verdict = planVerdict(plans, monthCost);
 
-  el("claudeReqCost").textContent = fmtMoney(claudeReqCost, 4);
-  el("claudeMonthCost").textContent = fmtMoney(claudeMonthCost, 2);
-  el("claudeMonthCostCop").textContent = "";
-  el("claudeDayCost").textContent = fmtMoney(claudeDayCost, 2);
+    el(`${p.id}ReqCost`).textContent = fmtMoney(reqCost, 4);
+    el(`${p.id}MonthCost`).textContent = fmtMoney(monthCost, 2);
+    el(`${p.id}MonthSub`).textContent = model.planShare != null && model.planShare < 1
+      ? `En los planes solo puede usar el ${Math.round(model.planShare * 100)}% del límite semanal.`
+      : '';
+    el(`${p.id}PlanHint`).textContent = verdict.hint;
+    el(`${p.id}PlanSub`).textContent = verdict.suggested
+      ? `El más barato de ${p.name} que cubre tu carga con ${model.name}.`
+      : verdict.largest
+        ? `${verdict.largest.label} cubre el ${Math.round(verdict.coverage)}%. Para el resto: API o un modelo más liviano.`
+        : `${p.vendor} no publica cifras para sus planes.`;
+    const extra = p.extraMetric ? p.extraMetric({ inputMonth, cachedMonth, outputMonth, model }) : null;
+    el(`${p.id}ExtraLabel`).textContent = extra ? extra.label : 'Costo día activo';
+    el(`${p.id}Extra`).textContent = extra ? extra.value : fmtMoney(reqCost * requestsDay, 2);
+    el(`${p.id}ExtraSub`).textContent = extra ? extra.sub : 'Para contrastar con sesiones pesadas de arquitectura o seguridad.';
 
-  let claudePlanHint = "Pro $20";
-  let claudePlanSub = "Esta carga debería caber mejor en Pro, aunque Claude usa ventanas blandas y no una bolsa pública simple.";
-  if (claudeMonthCost > 160) {
-    claudePlanHint = "Max 20x o API";
-    claudePlanSub = "Pro y Max 5x ya se ven apretados para este ritmo. Si además abres sesiones largas, 20x o API es la lectura más sana.";
-  } else if (claudeMonthCost > 75) {
-    claudePlanHint = "Max 5x";
-    claudePlanSub = "Pro probablemente se quede corto o incómodo. Max 5x ya se parece más a un uso serio diario.";
-  } else if (claudeMonthCost > 40) {
-    claudePlanHint = "Pro, pero justo";
-    claudePlanSub = "Los l\xedmites de 5h se duplicaron (88K tok), as\xed que el plan rinde m\xe1s que antes, pero sesiones muy largas o intensas pueden apretarlo.";
-  }
-  el("claudePlanHint").textContent = claudePlanHint;
-  el("claudePlanSub").textContent = claudePlanSub;
+    renderMultiCapacity(`${p.id}Capacity`, plans, verdict, { apiMonthCost: monthCost, vendor: p.vendor });
 
-  const claudeStatusByModel = {
-    haiku55: ["good", "Haiku 5.5 cuesta 10× menos que Haiku 4.5 ($0.10/$0.50 hasta 100K de input). Ideal para subagentes, tareas repetitivas y volumen; por encima de 100K de contexto el precio sube 5×, así que vigila el caché."],
-    haiku45: ["good", "Haiku 4.5 queda como legacy: Haiku 5.5 es más barato en casi cualquier perfil. Solo tiene sentido si ya lo tienes integrado."],
-    sonnet55: [claudeMonthCost <= 100 ? "good" : "warn", claudeMonthCost <= 100
-      ? "Sonnet 5.5 es el punto más sano de Claude Code para trabajo serio diario: mismo precio que Sonnet 5 ($2/$10), 30% más rápido y 70.6% en Terminal-Bench 4.0 según Anthropic."
-      : "Sonnet 5.5 sigue siendo el mejor costo/beneficio de Claude, pero tu carga ya entra en territorio donde Pro se queda incómodo y Max o API se vuelven más lógicos."],
-    sonnet5: [claudeMonthCost <= 100 ? "good" : "warn", "Sonnet 5 sigue a $2/$10, pero desde el 28 de septiembre Sonnet 5.5 lo reemplaza al mismo precio y más rápido. No hay razón de costo para quedarse."],
-    sonnet46: ["warn", "Sonnet 4.6 ya es legacy y sale más caro ($3/$15) que Sonnet 5.5 ($2/$10). Solo vale la pena si dependes de su comportamiento exacto."],
-    opus55: [claudeMonthCost <= 150 ? "warn" : "bad", "Opus 5.5 es el Opus actual: $4/$20 (20% menos que Opus 5) y 89.9% en SWE-bench Pro según Anthropic. Ojo: su effort por defecto es medium y el thinking no se puede apagar. Para seguridad, arquitectura e infra compleja."],
-    opus5: [claudeMonthCost <= 150 ? "warn" : "bad", "Opus 5 quedó como generación anterior: Opus 5.5 rinde más y cuesta 20% menos por token. Solo conviene si ya tienes prompts calibrados para él."],
-    opus48: [claudeMonthCost <= 150 ? "warn" : "bad", "Opus 4.8 es legacy: mismo precio que Opus 5 y por debajo de Opus 5.5 en todos los benchmarks públicos."],
-    fable51: [claudeMonthCost <= 250 ? "warn" : "bad", "Fable 5.1 es el modelo Mythos-class público actual ($10/$50, caché a $0.25) y sucesor directo de Fable 5. Cuesta 2.5× lo que Opus 5.5 en API y, según Anthropic, Opus 5.5 ya lo supera en SWE-bench Pro (89.9% vs 81.2%): resérvalo para razonamiento largo muy difícil."]
-  };
-  const [claudeTone, claudeText] = claudeStatusByModel[state.claudeModel];
-  const claudeStatus = el("claudeStatus");
-  claudeStatus.className = `status ${claudeTone}`;
-  claudeStatus.textContent = claudeText;
+    const status = el(`${p.id}Status`);
+    status.className = `status ${verdict.tone}`;
+    status.textContent = p.notes[state[p.stateKey]] || `${model.name}: ${model.tier}.`;
 
-  const codexReqCost = costPerRequest(codexModel, inputs);
-  const codexMonthCost = codexReqCost * requestsMonth;
-  const codexCredits =
-    (inputMonth / 1000000) * codexModel.creditsInput +
-    (cachedMonth / 1000000) * codexModel.creditsCached +
-    (outputMonth / 1000000) * codexModel.creditsOutput;
+    comparison.push({ provider: p, model, verdict, apiMonthCost: monthCost });
+  });
 
-  el("codexReqCost").textContent = fmtMoney(codexReqCost, 4);
-  el("codexMonthCost").textContent = fmtMoney(codexMonthCost, 2);
-  el("codexMonthCostCop").textContent = "";
-  el("codexCredits").textContent = `${Math.round(codexCredits).toLocaleString("es-CO")} cr`;
-
-  let codexPlanHint = "Plus $20";
-  let codexPlanSub = "Para esta carga, Plus debería ser el punto de entrada suficiente si no disparas demasiadas instancias ni fast mode.";
-  if (codexMonthCost > 150 || codexCredits > 18000) {
-    codexPlanHint = "Pro $200";
-    codexPlanSub = "Con esta mezcla de contexto, output y créditos, el Pro $100 ya se ve corto. El escalón sano es Pro $200.";
-  } else if (codexMonthCost > 60 || codexCredits > 7000) {
-    codexPlanHint = "Pro $100";
-    codexPlanSub = "Plus ya se ve apretado. Pro $100 encaja mejor para un flujo diario sostenido.";
-  } else if (codexMonthCost > 20 || codexCredits > 2500) {
-    codexPlanHint = "Plus, pero exigido";
-    codexPlanSub = "Te debería servir, pero no con mucho margen si abres tareas paralelas, sesiones largas o fast mode.";
-  }
-  el("codexPlanHint").textContent = codexPlanHint;
-  el("codexPlanSub").textContent = codexPlanSub;
-
-  const codexStatusByModel = {
-    gpt6astra: ["bad", "GPT-6 Astra es el tope de gama de OpenAI a $10/$50 por millón de tokens (el doble si pasas de 272K de input). Para el trabajo donde el error sale más caro que el token, no para volumen."],
-    gpt61sol: ["good", "GPT-6.1 Sol es el mejor equilibrio actual de OpenAI: $2/$10 con caché a $0.10, más barato que GPT-5.6 Terra y la mitad que GPT-5.6 Sol aun con su promo. Con contextos de agente muy cacheados es el que más ahorra."],
-    gpt6sol: ["good", "GPT-6 Sol cuesta lo mismo que GPT-6.1 Sol salvo el caché ($0.20 vs $0.10). Si ya tienes acceso a 6.1, no hay razón de costo para quedarse en 6."],
-    gpt6luna: ["good", "GPT-6 Luna es la opción de volumen de OpenAI: $0.10/$0.50, la mitad de GPT-5.6 Luna. Para debug, tareas repetitivas y subagentes."],
-    gpt56sol: ["warn", "GPT-5.6 Sol tiene precio promocional de $4/$20 hasta el 21 de noviembre (lista $5/$30). Aun con la promo, GPT-6.1 Sol cuesta la mitad."],
-    gpt56terra: ["warn", "GPT-5.6 Terra ($2/$12) quedó por encima de GPT-6.1 Sol ($2/$10) en precio. Conviene migrar."],
-    gpt56luna: ["warn", "GPT-5.6 Luna ($0.20/$1.20) cuesta el doble que GPT-6 Luna. Conviene migrar."],
-    gpt55: ["bad", "GPT-5.5 es legacy y caro ($5/$30). La familia GPT-6 ofrece más por menos."],
-    gpt53codex: [codexMonthCost <= 120 ? "warn" : "bad", "GPT-5.3-Codex es legacy: $1.75/$14 y por debajo de GPT-6.1 Sol en precio de output."],
-    gpt54mini: ["warn", "GPT-5.4 mini es legacy: GPT-6 Luna cuesta mucho menos ($0.10/$0.50 vs $0.75/$4.50)."]
-  };
-  const [codexTone, codexText] = codexStatusByModel[state.codexModel];
-  const codexStatus = el("codexStatus");
-  codexStatus.className = `status ${codexTone}`;
-  codexStatus.textContent = codexText;
-
-  /* ── Capacidad real ──────────────────── */
-
-  const desiredUsage = calculateDesiredUsage(inputs);
-
-  /* OpenCode Go — Go / Go Plus */
-  const goPlans = buildGoPlans(goModel, desiredUsage);
-  renderMultiCapacity('goCapacity', goPlans, goPlanHint);
-
-  /* Claude Code — multi-plan table */
-  const claudePlans = buildClaudePlans(claudeModel, inputs, desiredUsage);
-  renderMultiCapacity('claudeCapacity', claudePlans, claudePlanHint);
-
-  /* Codex — multi-plan table */
-  const codexPlans = buildCodexPlans(codexModel, inputs, desiredUsage);
-  renderMultiCapacity('codexCapacity', codexPlans, codexPlanHint);
-
-  /* ── Plan texts currency toggle ── */
+  renderComparison(comparison);
   updatePlanTexts();
 }
 
@@ -3444,14 +3670,14 @@ function initStickyNav() {
   const nav = el("stickyNav");
   if (!nav) return;
 
-  const cards = ["goCard", "claudeCard", "codexCard"];
-
-  nav.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-scroll]");
-    if (!btn) return;
-    const target = el(btn.dataset.scroll);
-    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
+  const items = [
+    { id: 'comparisonSection', label: 'Comparativa' },
+    { id: 'goCard', label: 'OpenCode Go', icon: goProvider.icon },
+    ...providers.map(p => ({ id: `${p.id}Card`, label: p.name.split(' / ')[0], icon: p.icon })),
+    { id: 'benchmarkSection', label: 'Benchmarks' },
+    { id: 'opinionSection', label: 'Opinión' }
+  ];
+  nav.innerHTML = items.map((it, i) => `<button class="${i === 0 ? 'active' : ''}" data-scroll="${it.id}">${it.icon ? `<img src="${it.icon}" width="16" height="16" alt="">` : ''}${it.label}</button>`).join('');
 
   const observer = new IntersectionObserver((entries) => {
     let visible = null;
@@ -3460,19 +3686,28 @@ function initStickyNav() {
     });
     if (visible) {
       nav.querySelectorAll("[data-scroll]").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.scroll === visible);
+        const on = btn.dataset.scroll === visible;
+        btn.classList.toggle("active", on);
+        if (on) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       });
     }
   }, { rootMargin: "-100px 0px -60% 0px" });
 
-  cards.forEach((id) => {
-    const card = el(id);
-    if (card) observer.observe(card);
+  items.forEach(({ id }) => {
+    const node = el(id);
+    if (node) observer.observe(node);
   });
 }
 
 function bindEvents() {
   document.addEventListener("click", (event) => {
+    const scrollBtn = event.target.closest("[data-scroll]");
+    if (scrollBtn) {
+      const target = el(scrollBtn.dataset.scroll);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+
     const presetBtn = event.target.closest("[data-preset]");
     if (presetBtn) {
       applyPreset(presetBtn.dataset.preset);
@@ -3494,9 +3729,7 @@ function bindEvents() {
     const modelBtn = event.target.closest("[data-model]");
     if (modelBtn) {
       state[modelBtn.dataset.state] = modelBtn.dataset.model;
-      mountModelButtons("goModels", goModels, "goModel");
-      mountModelButtons("claudeModels", claudeModels, "claudeModel");
-      mountModelButtons("codexModels", codexModels, "codexModel");
+      mountAllModelButtons();
       calculate();
     }
   });
@@ -3519,11 +3752,9 @@ function init() {
   mountUsageButtons();
   mountCurrencyButtons();
   updateRatesDate();
-  mountModelButtons("goModels", goModels, "goModel");
-  mountModelButtons("claudeModels", claudeModels, "claudeModel");
-  mountModelButtons("codexModels", codexModels, "codexModel");
-  renderFeatureNote('claudeFeatureNote', claudeFeatureData);
-  renderFeatureNote('codexFeatureNote', codexFeatureData);
+  mountProviderCards();
+  mountAllModelButtons();
+  renderOpinions();
   renderScenarioCards();
   initStickyNav();
   renderTimeline();
