@@ -1141,20 +1141,27 @@ input[type="range"] {
   max-width: 100%;
 }
 
-#benchmarkChart {
-  width: 100%;
-  max-width: 100%;
-  height: 620px;
-  margin-bottom: 18px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-  transition: height 0.2s ease;
-}
+.chart-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 8px; margin-bottom: 16px; }
+.chart-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.chart-head h3 { font-size: 1.02rem; font-weight: 600; }
+.chart-head p { color: var(--muted-2); font-size: 0.8rem; margin-top: 2px; max-width: 520px; line-height: 1.45; }
+.chart-families { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.fam-chip { display: inline-flex; align-items: center; gap: 6px; font: 500 0.78rem var(--sans); color: var(--text); background: rgba(166, 194, 255, 0.06); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer; transition: opacity 0.16s ease, background 0.16s ease; }
+.fam-chip i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.fam-chip.off { opacity: 0.38; }
+.segmented { display: inline-flex; padding: 3px; border-radius: 10px; background: rgba(166, 194, 255, 0.06); border: 1px solid var(--line); }
+.segmented button { font: 500 0.78rem var(--sans); color: var(--muted); background: none; border: none; padding: 6px 10px; border-radius: 7px; cursor: pointer; transition: background 0.18s ease, color 0.18s ease; }
+.segmented button.active { background: rgba(112, 183, 255, 0.18); color: var(--text); }
+.chart-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--muted-2); font-size: 0.76rem; margin-bottom: 4px; }
+.chart-legend .quad { width: 14px; height: 10px; border-radius: 2px; background: rgba(79, 224, 139, 0.22); }
+.chart-legend .pareto { width: 18px; border-top: 2px dotted #cfd8ea; margin-left: 8px; }
+.chart-canvas { width: 100%; height: 540px; }
+.chart-canvas.ranking { height: 380px; }
+#benchmarkChart { width: 100%; max-width: 100%; }
 
 @media (max-width: 680px) {
-  #benchmarkChart { height: 540px; }
+  .chart-canvas { height: 460px; }
+  .chart-canvas.ranking { height: 340px; }
 }
 
 .scenario-grid {
@@ -1352,10 +1359,24 @@ input[type="range"] {
 /* ── v2.0 ─────────────────────────────────────── */
 :root { --gemini: #5ad1e6; --grok: #d4d8e2; }
 
-.sticky-nav { overflow-x: auto; scrollbar-width: none; }
-.sticky-nav::-webkit-scrollbar { display: none; }
-.sticky-nav button { flex: 1 0 auto; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
-.sticky-nav button img { flex-shrink: 0; }
+/* El menú pega arriba sin hueco (antes, con top: 12px, el contenido se veía pasar por encima).
+   Los botones se reparten el ancho; si no caben (móvil) hace scroll horizontal y el ::after
+   reserva el mismo padding a la derecha que a la izquierda. */
+.sticky-nav { top: 0; padding: 8px; overflow: hidden; }
+.nav-track { display: flex; gap: 4px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab; }
+.nav-track::-webkit-scrollbar { display: none; }
+.sticky-nav.dragging .nav-track { cursor: grabbing; user-select: none; }
+.sticky-nav.dragging .nav-track button { pointer-events: none; }
+.sticky-nav.can-left .nav-track { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 44px); mask-image: linear-gradient(90deg, transparent 0, #000 44px); }
+.sticky-nav.can-right .nav-track { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent 100%); }
+.sticky-nav.can-left.can-right .nav-track { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 44px, #000 calc(100% - 44px), transparent 100%); }
+.sticky-nav .nav-arrow { position: absolute; top: 50%; z-index: 2; width: 28px; height: 28px; margin-top: -14px; display: grid; place-items: center; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--panel-strong); color: var(--text); font: 600 1.1rem/1 var(--sans); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.16s ease; }
+.sticky-nav .nav-arrow.left { left: 6px; }
+.sticky-nav .nav-arrow.right { right: 6px; }
+.sticky-nav.can-left .nav-arrow.left, .sticky-nav.can-right .nav-arrow.right { opacity: 1; pointer-events: auto; }
+.sticky-nav .nav-arrow:hover { background: #1a2b4a; }
+.nav-track button { flex: 1 0 auto; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; font-size: 0.84rem; }
+.nav-track button img { flex-shrink: 0; pointer-events: none; }
 
 .provider-card { border-top: 2px solid var(--accent, var(--line)); }
 #goCard { --accent: var(--opencode); }
@@ -1364,6 +1385,16 @@ input[type="range"] {
 
 .section-lead { color: var(--muted); font-size: 0.86rem; line-height: 1.55; margin-bottom: 12px; }
 .muted { color: var(--muted-2); }
+
+#verbosityToggle { display: grid; gap: 4px; width: 100%; color: var(--text); font: inherit; }
+#verbosityToggle .title { font-weight: 600; font-size: 0.88rem; display: flex; justify-content: space-between; gap: 8px; }
+#verbosityToggle .title i { font-style: normal; font: 600 0.72rem var(--mono); padding: 2px 8px; border-radius: 999px; background: rgba(166, 194, 255, 0.1); color: var(--muted); }
+#verbosityToggle.active .title i { background: rgba(79, 224, 139, 0.18); color: var(--good); }
+#verbosityToggle .meta { color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+.verb-tag { margin-top: 6px; display: inline-block; font: 500 0.7rem var(--mono); padding: 2px 7px; border-radius: 999px; background: rgba(166, 194, 255, 0.08); color: var(--muted); }
+.verb-tag.up { background: rgba(255, 117, 143, 0.13); color: #ff9db0; }
+.verb-tag.down { background: rgba(79, 224, 139, 0.13); color: #7be6b1; }
+.verb-tag.off { opacity: 0.45; }
 
 .kpi .label, .metric-box .label { font: 500 0.68rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-2); margin-bottom: 6px; }
 .kpi .value { font: 600 1.6rem/1.15 var(--mono); color: var(--text); }
@@ -1394,8 +1425,12 @@ input[type="range"] {
 .cmp-table td { padding: 9px 8px; border-bottom: 1px solid rgba(166, 194, 255, 0.07); vertical-align: middle; }
 .cmp-table .num { text-align: right; font-family: var(--mono); }
 .cmp-table tr:last-child td { border-bottom: none; }
-.cmp-provider { display: inline-flex; align-items: center; gap: 8px; font: inherit; font-weight: 600; color: var(--text); background: none; border: none; border-left: 3px solid var(--accent); padding: 2px 0 2px 8px; cursor: pointer; }
+.cmp-provider { display: inline-flex; align-items: center; gap: 8px; text-align: left; line-height: 1.3; font: inherit; font-weight: 600; color: var(--text); background: none; border: none; border-left: 3px solid var(--accent); padding: 2px 0 2px 8px; cursor: pointer; }
 .cmp-provider:hover { color: var(--accent); }
+.cmp-provider img { flex-shrink: 0; }
+.cmp-note { display: block; color: var(--muted-2); font-size: 0.74rem; margin-top: 2px; }
+.cov-bar.unknown { background: repeating-linear-gradient(135deg, rgba(166, 194, 255, 0.10) 0 6px, rgba(166, 194, 255, 0.04) 6px 12px); cursor: help; }
+.cov-bar.unknown b { color: var(--muted); }
 
 .bench-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; margin-bottom: 12px; color: var(--muted-2); font-size: 0.82rem; line-height: 1.55; }
 .bench-legend strong { color: var(--muted); }
@@ -1532,10 +1567,17 @@ input[type="range"] {
 
         <div class="field">
           <div class="field-row">
-            <label for="outputTokens">Output tokens por request</label>
+            <label for="outputTokens">Output tokens por request (modelo típico)</label>
             <output id="outputTokensOut"></output>
           </div>
           <input id="outputTokens" type="range" min="80" max="3000" step="20">
+        </div>
+
+        <div class="field">
+          <button class="toggle-btn active" type="button" id="verbosityToggle" aria-pressed="true">
+            <span class="title" id="verbosityTitle"></span>
+            <span class="meta" id="verbosityMeta"></span>
+          </button>
         </div>
 
       </div>
@@ -1671,7 +1713,8 @@ input[type="range"] {
 
         <div class="panel-title">Benchmarks</div>
         <div class="bench-legend">
-          <span><strong>AA Index</strong> → Artificial Analysis Intelligence Index: índice independiente que agrega muchas pruebas. Es el eje del gráfico.</span>
+          <span><strong>AA Index</strong> → Artificial Analysis Intelligence Index: índice independiente que agrega muchas pruebas. Es el eje de los gráficos.</span>
+          <span><strong>Costo por tarea</strong> → lo que costó correr el AA Index con cada modelo. Castiga a los modelos verbosos: Grok 4.7 cobra $2/$6 por millón pero cuesta $7.77 por tarea.</span>
           <span><strong>Terminal-Bench 4</strong> → tareas reales de terminal: debugging, infra, scripts (4.0 y 4.1).</span>
           <span><strong>FrontierCode 2.0</strong> → coding agéntico difícil en repos grandes.</span>
           <span><strong>OSWorld 2.x</strong> → uso de computador (computer use) en tareas reales.</span>
@@ -1680,9 +1723,21 @@ input[type="range"] {
         </div>
         <p class="section-lead" id="benchmarkLead">Celdas vacías = sin dato público comparable. "Oficial" viene del proveedor; "AA" de Artificial Analysis; "Arena" de arena.ai. Ojo: las cifras de cada proveedor usan su propio harness y no siempre son comparables entre sí.</p>
         <div id="benchmarkTable"></div>
-        <div id="benchmarkChart"><div style="text-align:center;padding:80px 0;color:var(--muted-2);font-size:0.92rem" id="chartFallback">Cargando gráfico…</div></div>
-        <div id="chartChips" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px"></div>
-        <div id="chartChipsFamilies" style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:12px"></div>
+        <div class="chart-card">
+          <div class="chart-head">
+            <div><h3>Ranking de inteligencia</h3><p>Artificial Analysis Intelligence Index · más alto es mejor</p></div>
+          </div>
+          <div class="chart-families" id="chartChipsFamilies"></div>
+          <div id="benchmarkRanking" class="chart-canvas ranking"></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-head">
+            <div><h3>Inteligencia vs costo</h3><p id="scatterSub"></p></div>
+            <div class="segmented" id="chartXMode"></div>
+          </div>
+          <div class="chart-legend"><span class="quad"></span>Cuadrante más atractivo (más listo y más barato que la mediana) <span class="pareto"></span>Frontera de Pareto (nadie es más listo por menos)</div>
+          <div id="benchmarkChart" class="chart-canvas"><div style="text-align:center;padding:80px 0;color:var(--muted-2);font-size:0.92rem" id="chartFallback">Cargando gráfico…</div></div>
+        </div>
 
         <div class="panel-title" style="margin-top:4px">Dónde brilla cada uno</div>
         <p class="section-lead">Para cada escenario, el modelo con mejor puntaje en el benchmark relevante y la opción con mejor relación costo/rendimiento.</p>
@@ -1738,6 +1793,7 @@ const state = {
   codexModel: "gpt62sol",
   geminiModel: "neon",
   grokModel: "grok47",
+  verbosity: true,
   currency: (() => { try { return localStorage.getItem('ai-currency') || 'usd'; } catch (e) { return 'usd'; } })(),
   trm: initialRates.copUsd,
   eurUsd: initialRates.eurUsd,
@@ -2019,40 +2075,44 @@ const geminiModels = {
 
 // Columnas actuales (dic 2026): los labs ya casi no reportan SWE-bench Verified (saturado) ni Terminal-Bench 2.
 // aa = Artificial Analysis Intelligence Index (independiente), tb4 = Terminal-Bench 4.0/4.1, fc = FrontierCode 2.0,
-// osw = OSWorld 2.x, webdev = WebDev Arena Elo (arena.ai). swebPro y gpqa se conservan para la generación anterior.
+// osw = OSWorld 2.x, webdev = WebDev Arena Elo (arena.ai). aaCost = USD que costó correr el AA Index con
+// ese modelo (artificialanalysis.ai, 1 dic 2026): mide el gasto real, incluida la verbosidad de cada modelo.
+// outTok = millones de output tokens que generó para correr el AA Index v5.0.2 en su esfuerzo máximo
+// (max/xhigh; Carbon y Argon, high), de artificialanalysis.ai/models/<modelo> al 4 dic 2026. swebPro y gpqa se conservan para la generación anterior.
 // FrontierCode de Opus 5.5 y GPT-6.2 Sol, y Terminal-Bench 4.1 de GPT-6.2 Sol, son cifras de la tabla de Google.
 const benchmarkModels = [
-  { model: 'Fable 5.2', family: 'Anthropic', aa: 65, tb4: null, fc: null, swebPro: null, gpqa: null, osw: 89.3, webdev: 1822, inputCost: 8, outputCost: 40, blendedCost: 24, source: 'Oficial + AA' },
-  { model: 'Opus 5.5', family: 'Anthropic', aa: 59, tb4: 66.4, fc: 47.3, swebPro: 89.9, gpqa: null, osw: 87.2, webdev: 1820, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Oficial + AA' },
-  { model: 'Sonnet 5.5', family: 'Anthropic', aa: 55, tb4: 70.6, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1773, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Oficial + AA' },
-  { model: 'Haiku 5.5', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
+  { model: 'Fable 5.2', family: 'Anthropic', outTok: 275, aa: 65, aaCost: 26.54, tb4: null, fc: null, swebPro: null, gpqa: null, osw: 89.3, webdev: 1822, inputCost: 8, outputCost: 40, blendedCost: 24, source: 'Oficial + AA' },
+  { model: 'Opus 5.5', family: 'Anthropic', outTok: 218, aa: 59, aaCost: 10.04, tb4: 66.4, fc: 47.3, swebPro: 89.9, gpqa: null, osw: 87.2, webdev: 1820, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Oficial + AA' },
+  { model: 'Sonnet 5.5', family: 'Anthropic', outTok: 335, aa: 55, aaCost: 10.02, tb4: 70.6, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1773, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Oficial + AA' },
+  { model: 'Haiku 5.5', family: 'Anthropic', outTok: 298, aa: 37, aaCost: 0.41, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
   { model: 'Fable 5.1', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 81.2, gpqa: null, osw: null, webdev: null, inputCost: 10, outputCost: 50, blendedCost: 30, source: 'Oficial parcial' },
   { model: 'Opus 5', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 79.2, gpqa: null, osw: null, webdev: null, inputCost: 5, outputCost: 25, blendedCost: 15, source: 'Oficial parcial' },
   { model: 'Sonnet 5', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 63.2, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Oficial parcial' },
   { model: 'Opus 4.8', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 69.2, gpqa: 93.6, osw: null, webdev: null, inputCost: 5, outputCost: 25, blendedCost: 15, source: 'Oficial parcial' },
-  { model: 'GPT-6.2 Astra', family: 'OpenAI', aa: 62, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1761, inputCost: 8, outputCost: 40, blendedCost: 24, source: 'AA + Arena' },
-  { model: 'GPT-6.2 Sol', family: 'OpenAI', aa: 57, tb4: 61.5, fc: 43.8, swebPro: null, gpqa: null, osw: null, webdev: 1755, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'AA + tabla Google' },
-  { model: 'GPT-6.1 Terra', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1, outputCost: 5, blendedCost: 3, source: 'Solo precio' },
+  { model: 'GPT-6.2 Astra', family: 'OpenAI', outTok: 65.8, aa: 62, aaCost: 4.0, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1761, inputCost: 8, outputCost: 40, blendedCost: 24, source: 'AA + Arena' },
+  { model: 'GPT-6.2 Sol', family: 'OpenAI', outTok: 60.9, aa: 57, aaCost: 1.01, tb4: 61.5, fc: 43.8, swebPro: null, gpqa: null, osw: null, webdev: 1755, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'AA + tabla Google' },
+  { model: 'GPT-6.1 Terra', family: 'OpenAI', outTok: 99.4, aa: 51, aaCost: 0.96, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1, outputCost: 5, blendedCost: 3, source: 'Solo precio' },
   { model: 'GPT-6 Astra', family: 'OpenAI', aa: null, tb4: 57.9, fc: null, swebPro: null, gpqa: 96.0, osw: 72.6, webdev: 1764, inputCost: 10, outputCost: 50, blendedCost: 30, source: 'Oficial' },
   { model: 'GPT-6.1 Sol', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Solo precio' },
-  { model: 'GPT-6 Luna', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
+  { model: 'GPT-6 Luna', family: 'OpenAI', outTok: 110, aa: 28, aaCost: 0.15, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
   { model: 'GPT-5.6 Sol', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: 64.6, gpqa: 94.6, osw: null, webdev: null, inputCost: 5, outputCost: 30, blendedCost: 17.5, source: 'Oficial parcial' },
   { model: 'GPT-5.6 Luna', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: 62.7, gpqa: 92.3, osw: null, webdev: null, inputCost: 0.2, outputCost: 1.2, blendedCost: 0.7, source: 'Oficial parcial' },
-  { model: 'Gemini 4 Neon', family: 'Google', aa: 62, tb4: 65.2, fc: 46.2, swebPro: null, gpqa: null, osw: null, webdev: 1765, inputCost: 3, outputCost: 15, blendedCost: 9, source: 'Oficial + AA' },
-  { model: 'Gemini 4 Carbon', family: 'Google', aa: 60, tb4: 65.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1769, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'AA + Arena' },
-  { model: 'Gemini 4 Hydrogen', family: 'Google', aa: 54, tb4: 57, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1701, inputCost: 1.5, outputCost: 7.5, blendedCost: 4.5, source: 'Oficial + AA' },
-  { model: 'Gemini 4 Argon', family: 'Google', aa: 51, tb4: 57.4, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Model card + AA' },
+  { model: 'Gemini 4 Neon', family: 'Google', outTok: 283, aa: 62, aaCost: 6.44, tb4: 65.2, fc: 46.2, swebPro: null, gpqa: null, osw: null, webdev: 1765, inputCost: 3, outputCost: 15, blendedCost: 9, source: 'Oficial + AA' },
+  { model: 'Gemini 4 Carbon', family: 'Google', outTok: 205, aa: 60, aaCost: 7.76, tb4: 65.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1769, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'AA + Arena' },
+  { model: 'Gemini 4 Hydrogen', family: 'Google', outTok: 304, aa: 54, aaCost: 3.16, tb4: 57, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1701, inputCost: 1.5, outputCost: 7.5, blendedCost: 4.5, source: 'Oficial + AA' },
+  { model: 'Gemini 4 Argon', family: 'Google', outTok: 113, aa: 51, aaCost: 7.06, tb4: 57.4, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Model card + AA' },
   { model: 'Gemini 3.8 Flash', family: 'Google', aa: null, tb4: 18.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.75, outputCost: 3.75, blendedCost: 2.25, source: 'Oficial parcial' },
-  { model: 'Grok 4.7', family: 'xAI', aa: 35, tb4: 38.0, fc: 28.9, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 6, blendedCost: 4, source: 'Oficial + AA' },
+  { model: 'Grok 4.7', family: 'xAI', outTok: 148, aa: 35, aaCost: 7.77, tb4: 38.0, fc: 28.9, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 6, blendedCost: 4, source: 'Oficial + AA' },
   { model: 'Grok 4.3', family: 'xAI', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1.25, outputCost: 2.5, blendedCost: 1.875, source: 'Solo precio' },
-  { model: 'Kimi K3.1 Pro', family: 'Moonshot AI', aa: 47, tb4: 67.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA' },
-  { model: 'Step 5', family: 'StepFun', aa: 44, tb4: null, fc: null, swebPro: null, gpqa: 93.5, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + proveedor' },
-  { model: 'Qwen4 Max', family: 'Qwen', aa: 43, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1752, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + Arena' },
-  { model: 'DeepSeek V4.1 Flash', family: 'DeepSeek', aa: 32, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.15, outputCost: 0.6, blendedCost: 0.375, source: 'AA' },
+  { model: 'Kimi K3.1 Pro', family: 'Moonshot AI', outTok: 113, aa: 47, aaCost: 3.68, tb4: 67.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA' },
+  { model: 'Step 5', family: 'StepFun', outTok: 79.8, aa: 40, aaCost: 2.53, tb4: null, fc: null, swebPro: null, gpqa: 93.5, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + proveedor' },
+  { model: 'Qwen4 Max', family: 'Qwen', outTok: 127, aa: 43, aaCost: 3.27, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1752, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + Arena' },
+  { model: 'DeepSeek V4.1 Flash', family: 'DeepSeek', outTok: 174, aa: 32, aaCost: 0.6, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.15, outputCost: 0.6, blendedCost: 0.375, source: 'AA' },
   { model: 'DeepSeek V4 Pro', family: 'DeepSeek', aa: null, tb4: null, fc: null, swebPro: 55.4, gpqa: 90.1, osw: null, webdev: null, inputCost: 0.66, outputCost: 1.98, blendedCost: 1.32, source: 'Terceros' },
-  { model: 'GLM-5.3', family: 'Zhipu AI', aa: 32, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1.4, outputCost: 4.4, blendedCost: 2.9, source: 'AA' },
-  { model: 'MiniMax M3.1 Flash', family: 'MiniMax', aa: 29, tb4: 38.1, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + terceros' },
-  { model: 'Hy4', family: 'Tencent', aa: null, tb4: 44.4, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'Terceros' }
+  { model: 'MiMo-V2.6-Pro', family: 'Xiaomi', outTok: 131, aa: 30, aaCost: 0.26, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.435, outputCost: 0.87, blendedCost: 0.65, source: 'AA' },
+  { model: 'GLM-5.3', family: 'Zhipu AI', outTok: 135, aa: 32, aaCost: 5.01, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1.4, outputCost: 4.4, blendedCost: 2.9, source: 'AA' },
+  { model: 'MiniMax M3.1 Flash', family: 'MiniMax', outTok: 161, aa: 29, aaCost: 0.49, tb4: 38.1, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + terceros' },
+  { model: 'Hy4', family: 'Tencent', outTok: 160, aa: 35, aaCost: 1.03, tb4: 44.4, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'Terceros' }
 ];
 
 const benchmarkScenarios = [
@@ -2062,6 +2122,18 @@ const benchmarkScenarios = [
   { key: 'Infra', desc: 'Infraestructura, terminal y computer use', metric: 'OSWorld 2.1', bestModel: 'Fable 5.2', bestScore: 89.3, bestCost: 24, valueModel: 'Opus 5.5', valueScore: 87.2, valueCost: 12 },
   { key: 'Seguridad', desc: 'Auditoría y razonamiento', metric: 'AA Intelligence Index', unit: '', bestModel: 'Fable 5.2', bestScore: 65, bestCost: 24, valueModel: 'Gemini 4 Neon', valueScore: 62, valueCost: 9 }
 ];
+
+// Verbosidad: millones de tokens de salida (razonamiento incluido) que gastó cada modelo para correr
+// el AA Index (outTok en benchmarkModels), frente a la mediana. Los sliders describen a un modelo típico;
+// uno que gasta el doble paga el doble de output y consume el doble de cuota. Sin dato, factor 1.
+const AA_MEDIAN_OUT_TOK = 148; // mediana de los 21 modelos medidos
+const benchByName = Object.fromEntries(benchmarkModels.map(m => [m.model, m]));
+const benchFor = (model) => benchByName[model.name] ?? benchByName[model.name.replace(/^Claude /, '')] ?? null;
+function rawVerbosity(model) {
+  const b = benchFor(model);
+  return b?.outTok ? b.outTok / AA_MEDIAN_OUT_TOK : 1;
+}
+const verbosityFactor = (model) => state.verbosity ? rawVerbosity(model) : 1;
 
 const el = (id) => document.getElementById(id);
 
@@ -2460,8 +2532,17 @@ function mountModelButtons(containerId, collection, stateKey) {
       <div class="title">${item.name}</div>
       <div class="meta">${item.tier || item.label} · ${item.context || ""}</div>
       <div class="api-price">${modelApiPrice(item)}</div>
+      ${verbosityBadge(item)}
     </button>
   `).join("");
+}
+
+function verbosityBadge(item) {
+  const f = rawVerbosity(item);
+  if (f === 1) return '';
+  const cls = f >= 1.15 ? 'up' : f <= 0.87 ? 'down' : 'even';
+  const txt = f >= 1.15 ? `gasta ${f.toFixed(1)}× tokens` : f <= 0.87 ? `gasta ${f.toFixed(2)}× tokens` : 'tokens en la mediana';
+  return `<div class="verb-tag ${cls}${state.verbosity ? '' : ' off'}" title="Output tokens que gastó en el AA Index frente a la mediana de modelos">${txt}</div>`;
 }
 
 const claudeFeatureData = {
@@ -2542,7 +2623,7 @@ const grokModels = {
    Pro $500 se estima proporcional al precio. Google y xAI no publican cuota numérica. */
 const providers = [
   {
-    id: 'claude', name: 'Claude Code', vendor: 'Anthropic', icon: 'assets/claude-ai-icon.svg', color: 'var(--claude)',
+    id: 'claude', short: 'Claude', name: 'Claude Code', vendor: 'Anthropic', icon: 'assets/claude-ai-icon.svg', color: 'var(--claude)',
     stateKey: 'claudeModel', models: claudeModels, featureData: claudeFeatureData,
     blurb: 'El más fuerte para razonamiento largo, revisión de código y contexto pesado. Fable 5.2 lidera el AA Index y WebDev Arena; Opus 5.5 y Sonnet 5.5 son el punto dulce. Con API key pagas por token sin techo de ventana.',
     plans: [
@@ -2565,7 +2646,7 @@ const providers = [
     }
   },
   {
-    id: 'codex', name: 'Codex', vendor: 'OpenAI', icon: 'assets/codex_dark.svg', color: 'var(--codex)',
+    id: 'codex', short: 'Codex', name: 'Codex', vendor: 'OpenAI', icon: 'assets/codex_dark.svg', color: 'var(--codex)',
     stateKey: 'codexModel', models: codexModels, featureData: codexFeatureData,
     blurb: 'El más versátil para mezclar coding con búsqueda, herramientas y trabajo profesional amplio. Vive en la app de escritorio de ChatGPT junto a Chat y Work. Los Pro ya no tienen ventana de 5h.',
     plans: [
@@ -2597,7 +2678,7 @@ const providers = [
     }
   },
   {
-    id: 'gemini', name: 'Gemini / Antigravity', vendor: 'Google', icon: 'assets/gemini.svg', color: 'var(--gemini)',
+    id: 'gemini', short: 'Gemini', name: 'Gemini / Antigravity', vendor: 'Google', icon: 'assets/gemini.svg', color: 'var(--gemini)',
     stateKey: 'geminiModel', models: geminiModels, featureData: geminiFeatureData,
     blurb: 'Gemini 4 Neon empata a GPT-6.2 Astra en el AA Index (62) y lidera el AA Coding Agent Index costando $3/$15. El agente es Antigravity (IDE y CLI agy). Lo malo: Google no publica cuotas y la comunidad las reporta impredecibles.',
     plans: [
@@ -2608,15 +2689,15 @@ const providers = [
     ],
     planFooter: 'AI Pro y Ultra no publican solicitudes por ventana: solo que se renuevan cada 5h con tope semanal. Code Assist Standard (equipos, $19 anual o $22.80 mensual por usuario) sí publica 1.500 solicitudes/día, pero el modelo lo elige Google, así que no se usa para sugerir plan con el modelo elegido.',
     notes: {
-      neon: 'Gemini 4 Neon es la sorpresa del año: AA Index 62, #1 en AA Coding Agent Index y 65.2% en Terminal-Bench 4.1, a $3/$15. Pegas: con effort high piensa de más en tareas chicas, y hay reportes de tests "arreglados" para pasar. Úsalo con effort low/medium y revisa lo que dice haber hecho.',
+      neon: 'Gemini 4 Neon es la sorpresa del año: aunque Google lo ubica en la gama media, por debajo de Carbon y Argon, rinde más que ambos en el AA Index (62). Es #1 en AA Coding Agent Index y saca 65.2% en Terminal-Bench 4.1, a $3/$15. Pegas: con effort high piensa de más en tareas chicas, y hay reportes de tests "arreglados" para pasar. Úsalo con effort low/medium y revisa lo que dice haber hecho.',
       carbon: 'Gemini 4 Carbon es el frontier de Google (AA 60, WebDev 1769), pero Neon lo iguala o supera costando 25% menos y es 3× más rápido. Solo vale la pena para tareas largas de máxima calidad.',
       hydrogen: 'Gemini 4 Hydrogen es el modelo rápido: AA 54 y 57% en Terminal-Bench 4.1 a $1.50/$7.50, y es el único Gemini 4 con free tier. Excelente costo/beneficio para debug.',
-      argon: 'Gemini 4 Argon fue el primer Gemini 4 y ya quedó superado: cuesta igual que Carbon y rinde menos que Hydrogen.',
+      argon: 'Ojo con el orden de Google: en AI Studio Argon aparece por encima de Neon porque Google ordena por gama y precio (Carbon y Argon $4/$20, Neon $3/$15), no por rendimiento. Medido es al revés: Argon saca 51 en el AA Index, Neon 62 y hasta Hydrogen 54. Fue el primer Gemini 4 y quedó superado.',
       flash38: 'Gemini 3.8 Flash es barato hasta el 31 de diciembre ($0.75/$3.75) y luego dobla precio. Para agentes queda muy atrás (18.2% en Terminal-Bench 4.1): Hydrogen es mejor compra.'
     }
   },
   {
-    id: 'grok', name: 'Grok Build', vendor: 'xAI', icon: 'assets/xai.svg', color: 'var(--grok)',
+    id: 'grok', short: 'Grok', name: 'Grok Build', vendor: 'xAI', icon: 'assets/xai.svg', color: 'var(--grok)',
     stateKey: 'grokModel', models: grokModels, featureData: grokFeatureData,
     blurb: 'xAI empaqueta Grok, Cursor y X Premium+ en The X Subscription. Grok Build es su CLI de coding. El modelo va muy atrás de los líderes (AA Index 35, rango 62 de 97): el valor está en el paquete, no en Grok.',
     plans: [
@@ -2700,10 +2781,18 @@ function renderComparison(rows) {
     const v = r.verdict;
     const aa = aaFor(r.model);
     const cov = v.coverage;
+    // Sin cuota publicada (Google AI Pro/Ultra, X Subscription): se muestra el plan de entrada con su
+    // precio y la cobertura como desconocida, en vez de dejar la fila vacía.
+    const unknownQuota = !v.suggested && !v.largest && v.entry;
     const planCell = v.suggested
       ? `<strong>${v.suggested.label}</strong>`
-      : v.largest ? `<span class="muted">${v.largest.label} no alcanza</span>` : '<span class="muted">sin cifras</span>';
-    const covCell = cov == null
+      : v.largest
+        ? `<span class="muted">${v.largest.label} no alcanza</span>`
+        : unknownQuota ? `${v.entry.label}<span class="cmp-note">${r.provider.vendor} no publica la cuota</span>` : '<span class="muted">—</span>';
+    const priceCell = v.suggested ? fmtPrice(v.suggested.price) : unknownQuota ? `<span class="muted">desde</span> ${fmtPrice(v.entry.price)}` : '—';
+    const covCell = unknownQuota
+      ? `<span class="cov-bar unknown" title="${r.provider.vendor} no publica cuántas solicitudes incluye el plan: la cobertura no se puede calcular"><b>?</b></span>`
+      : cov == null
       ? '<span class="cov-bar empty"></span>'
       : `<span class="cov-bar ${cov >= 100 ? 'full' : cov >= 60 ? 'mid' : 'low'}"><i style="width:${Math.min(cov, 100)}%"></i><b>${Math.round(cov)}%</b></span>`;
     return `<tr>
@@ -2711,7 +2800,7 @@ function renderComparison(rows) {
       <td>${r.model.name}</td>
       <td class="num">${aa ?? '—'}</td>
       <td>${planCell}</td>
-      <td class="num">${v.suggested ? fmtPrice(v.suggested.price) : '—'}</td>
+      <td class="num">${priceCell}</td>
       <td>${covCell}</td>
       <td class="num">${fmtMoney(r.apiMonthCost, 0)}</td>
     </tr>`;
@@ -2941,179 +3030,141 @@ function initBenchmark() {
   }
   } catch(e) { console.warn('Tabulator init failed', e); }
 
-  const colors = { 'OpenAI': '#70b7ff', 'Anthropic': '#ffb36b', 'Google': '#5ad1e6', 'xAI': '#e5e7eb', 'DeepSeek': '#4fe08b', 'Qwen': '#ffd166', 'MiniMax': '#c084fc', 'Zhipu AI': '#f472b6', 'Moonshot AI': '#a3e635', 'StepFun': '#fb7185', 'Tencent': '#38bdf8' };
-  // El eje Y es el Artificial Analysis Intelligence Index: una sola escala independiente para todos.
-  // Promediar suites distintas (como hacía la v1) mezclaba benchmarks que cada modelo reporta a medias.
-  const comparableScores = (m) => m.aa != null ? [m.aa] : [];
-  const chartModels = benchmarkModels.filter(m => m.aa != null && m.blendedCost != null);
-  const featuredChartModels = new Set(['Fable 5.2', 'Opus 5.5', 'Gemini 4 Neon', 'GPT-6.2 Astra', 'GPT-6.2 Sol']);
-  const featuredLabelPositions = {
-    'Fable 5.2': 'top',
-    'Gemini 4 Neon': 'left',
-    'GPT-6.2 Astra': 'right',
-    'Gemini 4 Carbon': 'bottom',
-    'Opus 5.5': 'right'
-  };
-  const families = [...new Set(chartModels.map(m => m.family))];
-  const allSelected = new Set(chartModels.map(m => m.model));
-  const chipGrid = el("chartChips");
-  const famChipGrid = el("chartChipsFamilies");
+  const colors = { 'OpenAI': '#70b7ff', 'Anthropic': '#ffb36b', 'Google': '#4fd18b', 'xAI': '#a78bfa', 'DeepSeek': '#5b7cfa', 'Qwen': '#ff8a3d', 'MiniMax': '#c084fc', 'Zhipu AI': '#f472b6', 'Moonshot AI': '#38bdf8', 'StepFun': '#2dd4bf', 'Tencent': '#7dd3fc', 'Xiaomi': '#fb923c' };
+  const ranked = benchmarkModels.filter(m => m.aa != null).sort((a, b) => b.aa - a.aa);
+  const families = [...new Set(ranked.map(m => m.family))];
+  const activeFamilies = new Set(families);
+  let xMode = 'task';
+  const xOf = (m) => xMode === 'task' ? m.aaCost : m.blendedCost;
+  const visible = () => ranked.filter(m => activeFamilies.has(m.family));
+  const fmtCost = (v) => v >= 10 ? `$${v.toFixed(0)}` : v >= 1 ? `$${v.toFixed(1).replace(/\.0$/, '')}` : `$${v.toFixed(2)}`;
+  const median = (arr) => { const a = [...arr].sort((x, y) => x - y); const m = Math.floor(a.length / 2); return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+  const axisText = { color: '#8ea0c3', fontSize: 11 };
+  const gridLine = { lineStyle: { color: 'rgba(166,194,255,0.08)' } };
+  const tooltipBase = { backgroundColor: 'rgba(8,17,31,0.94)', borderColor: 'rgba(166,194,255,0.15)', textStyle: { color: '#edf3ff', fontSize: 12 } };
+  const tooltipFor = (m) => `<strong>${m.model}</strong> · ${m.family}<br/>AA Index: ${m.aa}`
+    + (m.aaCost != null ? `<br/>Costo por tarea AA: $${m.aaCost.toFixed(2)}` : '')
+    + (m.inputCost != null ? `<br/>Precio: $${formatApiRate(m.inputCost)} / $${formatApiRate(m.outputCost)} por M` : '')
+    + `<br/><span style="color:#8ea0c3">Origen: ${m.source}</span>`;
 
-  function mountChips() {
-    const allOn = allSelected.size === chartModels.length;
-    chipGrid.innerHTML = [
-      `<button class="model-btn ${allOn ? 'active' : ''}" data-chip="all" style="padding:6px 10px"><div class="title" style="font-size:0.82rem">Todos</div></button>`,
-      ...chartModels.map(m => `<button class="model-btn ${allSelected.has(m.model) ? 'active' : ''}" data-chip="${m.model}" style="padding:6px 10px"><div class="title" style="font-size:0.82rem">${m.model}</div></button>`)
-    ].join('');
-  }
-
-  function mountFamilyChips() {
-    famChipGrid.innerHTML = families.map(f => {
-      const inFam = chartModels.filter(m => m.family === f);
-      const nOn = inFam.filter(m => allSelected.has(m.model)).length;
-      const cls = nOn === inFam.length ? 'active' : nOn > 0 ? 'active' : '';
-      const style = nOn > 0 && nOn < inFam.length ? 'opacity:0.5' : '';
-      return `<button class="model-btn ${cls}" data-fchip="${f}" style="padding:6px 10px;${style}"><div class="title" style="font-size:0.82rem"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${colors[f]};margin-right:5px;vertical-align:middle"></span>${f}</div></button>`;
-    }).join('');
-  }
-
-  function commitChips() { mountChips(); mountFamilyChips(); }
-  const chartHeightFor = (selectedCount) => {
-    const compact = window.innerWidth <= 680;
-    const base = compact ? 480 : 520;
-    const step = compact ? 10 : 14;
-    return Math.min(compact ? 620 : 720, base + Math.max(0, selectedCount - 8) * step);
-  };
-  const syncChartHeight = () => {
-    const chartNode = el('benchmarkChart');
-    if (chartNode) chartNode.style.height = `${chartHeightFor(allSelected.size)}px`;
-  };
-  const tick = () => {
-    syncChartHeight();
-    if (chart) {
-      chart.resize();
-      chart.setOption(makeOption(allSelected), true);
-    }
+  const famChipGrid = el('chartChipsFamilies');
+  const modeGrid = el('chartXMode');
+  const mountControls = () => {
+    famChipGrid.innerHTML = families.map(f => `<button type="button" class="fam-chip ${activeFamilies.has(f) ? '' : 'off'}" data-fchip="${f}" style="--c:${colors[f] || '#aaa'}"><i></i>${f}</button>`).join('');
+    modeGrid.innerHTML = [['task', 'Costo por tarea'], ['price', 'Precio $/M']]
+      .map(([k, label]) => `<button type="button" class="${xMode === k ? 'active' : ''}" data-xmode="${k}">${label}</button>`).join('');
+    el('scatterSub').textContent = xMode === 'task'
+      ? 'Eje X: lo que costó correr el AA Index con cada modelo (USD, escala log). Incluye cuántos tokens gasta cada uno.'
+      : 'Eje X: precio de lista promedio entre entrada y salida (USD por millón de tokens, escala log). No refleja la verbosidad.';
   };
 
-  chipGrid.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-chip]');
-    if (!b) return;
-    if (b.dataset.chip === 'all') {
-      allSelected.size === chartModels.length ? allSelected.clear() : chartModels.forEach(m => allSelected.add(m.model));
-    } else {
-      allSelected.has(b.dataset.chip) ? allSelected.delete(b.dataset.chip) : allSelected.add(b.dataset.chip);
-    }
-    commitChips(); tick();
-  });
-
+  // Una familia apagada se puede volver a encender; si se apagan todas, vuelven todas.
   famChipGrid.addEventListener('click', (e) => {
     const b = e.target.closest('[data-fchip]');
     if (!b) return;
-    const inFam = chartModels.filter(m => m.family === b.dataset.fchip);
-    const allOn = inFam.every(m => allSelected.has(m.model));
-    inFam.forEach(m => allOn ? allSelected.delete(m.model) : allSelected.add(m.model));
-    commitChips(); tick();
+    const f = b.dataset.fchip;
+    activeFamilies.has(f) ? activeFamilies.delete(f) : activeFamilies.add(f);
+    if (activeFamilies.size === 0) families.forEach(x => activeFamilies.add(x));
+    render();
+  });
+  modeGrid.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-xmode]');
+    if (!b || b.dataset.xmode === xMode) return;
+    xMode = b.dataset.xmode;
+    render();
   });
 
-  commitChips();
+  const rankingOption = () => {
+    const data = visible();
+    return {
+      backgroundColor: 'transparent',
+      grid: { left: 36, right: 8, top: 16, bottom: 96 },
+      tooltip: { ...tooltipBase, trigger: 'item', formatter: (p) => tooltipFor(data[p.dataIndex]) },
+      xAxis: { type: 'category', data: data.map(m => m.model), axisTick: { show: false }, axisLine: { lineStyle: { color: 'rgba(166,194,255,0.2)' } },
+        axisLabel: { ...axisText, interval: 0, rotate: 48, fontSize: 10.5 } },
+      yAxis: { type: 'value', min: 0, max: 70, interval: 10, axisLabel: axisText, splitLine: gridLine },
+      series: [{
+        type: 'bar', barMaxWidth: 30, barCategoryGap: '22%',
+        data: data.map(m => ({ value: m.aa, itemStyle: { color: colors[m.family] || '#aaa', borderRadius: [5, 5, 0, 0] } })),
+        label: { show: true, position: 'insideTop', distance: 6, color: '#08111f', fontWeight: 700, fontSize: 11 },
+        animationDurationUpdate: 450
+      }]
+    };
+  };
 
-  let chart, makeOption, buildChartSeries;
+  // Frontera de Pareto: recorriendo de barato a caro, cada modelo que supera al mejor anterior.
+  const paretoOf = (pts) => {
+    const out = [];
+    let best = -Infinity;
+    [...pts].sort((a, b) => xOf(a) - xOf(b) || b.aa - a.aa).forEach(m => { if (m.aa > best) { out.push(m); best = m.aa; } });
+    return out;
+  };
+
+  const scatterOption = () => {
+    const pts = visible().filter(m => xOf(m) != null);
+    if (!pts.length) return { series: [] };
+    const xs = pts.map(xOf);
+    const xMin = Math.pow(10, Math.floor(Math.log10(Math.min(...xs))));
+    const xMax = Math.pow(10, Math.ceil(Math.log10(Math.max(...xs))));
+    const yMin = Math.max(0, Math.floor((Math.min(...pts.map(m => m.aa)) - 6) / 10) * 10);
+    const medX = median(xs);
+    const medY = median(pts.map(m => m.aa));
+    const front = new Set(paretoOf(pts).map(m => m.model));
+    const compact = window.innerWidth <= 680;
+    // Si hay otro punto justo a la derecha y a la misma altura, la etiqueta va a la izquierda
+    // para no taparlo (p. ej. GPT-6.2 Astra y Gemini 4 Neon, ambos con 62).
+    const labelSide = (m) => pts.some(o => o !== m && Math.abs(o.aa - m.aa) <= 1.5
+      && Math.log10(xOf(o)) > Math.log10(xOf(m)) && Math.log10(xOf(o)) - Math.log10(xOf(m)) < 0.35) ? 'left' : 'right';
+    return {
+      backgroundColor: 'transparent',
+      grid: { left: 44, right: compact ? 16 : 28, top: 18, bottom: 46 },
+      tooltip: { ...tooltipBase, trigger: 'item', formatter: (p) => p.data?.m ? tooltipFor(p.data.m) : '' },
+      xAxis: { type: 'log', min: xMin, max: xMax, name: xMode === 'task' ? 'Costo por tarea (USD, log)' : 'Precio blended $/M (log)',
+        nameLocation: 'middle', nameGap: 28, nameTextStyle: axisText, axisLabel: { ...axisText, formatter: fmtCost }, splitLine: gridLine },
+      yAxis: { type: 'value', min: yMin, max: 70, interval: 10, name: 'AA Index', nameLocation: 'middle', nameGap: 30, nameTextStyle: axisText, axisLabel: axisText, splitLine: gridLine },
+      series: [
+        {
+          id: 'frontier', type: 'line', silent: true, symbol: 'none', z: 2,
+          data: paretoOf(pts).map(m => [xOf(m), m.aa]),
+          lineStyle: { type: 'dotted', width: 2, color: '#cfd8ea', opacity: 0.8 },
+          markArea: { silent: true, itemStyle: { color: 'rgba(79,224,139,0.08)' }, data: [[{ coord: [xMin, medY] }, { coord: [medX, 70] }]] }
+        },
+        {
+          id: 'models', type: 'scatter', z: 5,
+          data: pts.map(m => ({
+            value: [xOf(m), m.aa], m,
+            symbolSize: front.has(m.model) ? 13 : 9,
+            itemStyle: { color: colors[m.family] || '#aaa', borderColor: front.has(m.model) ? '#edf3ff' : 'transparent', borderWidth: 1.5 },
+            label: { show: true, formatter: m.model, position: labelSide(m), distance: 5, color: front.has(m.model) ? '#edf3ff' : '#9fb0cf', fontSize: compact ? 9.5 : 10.5, fontWeight: front.has(m.model) ? 600 : 400 }
+          })),
+          // Primero se reacomodan en vertical; si aun así chocan, se oculta la etiqueta menos importante
+          // (el nombre sigue saliendo al pasar el mouse).
+          labelLayout: { moveOverlap: 'shiftY', hideOverlap: true },
+          labelLine: { show: true, length2: 3, lineStyle: { color: 'rgba(159,176,207,0.35)' } },
+          emphasis: { scale: 1.4, label: { show: true, color: '#fff' } }
+        }
+      ]
+    };
+  };
+
+  let rankChart, scatterChart;
+  function render() {
+    mountControls();
+    if (rankChart) rankChart.setOption(rankingOption(), { notMerge: true });
+    if (scatterChart) scatterChart.setOption(scatterOption(), { notMerge: true });
+  }
+
   try {
-    const chartEl = el("benchmarkChart");
-    if (chartEl && typeof echarts !== 'undefined') {
-      syncChartHeight();
-      chart = echarts.init(chartEl);
-      buildChartSeries = function(selected, hoveredModel = null) {
-        const labelData = [];
-        const pointData = [];
-        chartModels.forEach(m => {
-          const scores = comparableScores(m);
-          const avg = scores.reduce((sum, v) => sum + v, 0) / scores.length;
-          const vis = selected.has(m.model);
-          const featured = featuredChartModels.has(m.model);
-          const isHovered = hoveredModel === m.model;
-          const hasHover = hoveredModel != null;
-          const pointOpacity = isHovered ? 1 : hasHover ? (vis ? 0.14 : 0.025) : (vis ? 1 : 0.08);
-          const labelOpacity = isHovered ? 1 : hasHover ? (vis ? 0.12 : 0) : 1;
-          labelData.push({
-            name: m.model,
-            model: m.model,
-            value: [m.blendedCost, avg, m.model],
-            label: {
-              show: vis || isHovered,
-              formatter: m.model,
-              position: featuredLabelPositions[m.model] || 'right',
-              distance: featured ? 9 : 7,
-              color: '#edf3ff',
-              fontSize: featured ? 11 : 10,
-              fontWeight: featured ? 700 : 400,
-              opacity: labelOpacity
-            }
-          });
-          pointData.push({
-            name: m.model,
-            model: m.model,
-            value: [m.blendedCost, avg, m.model],
-            symbolSize: featured ? 19 : 14,
-            itemStyle: { color: colors[m.family] || '#aaa', opacity: pointOpacity }
-          });
-        });
-        return [
-          {
-            id: 'benchmark-labels',
-            name: 'Etiquetas',
-            type: 'scatter',
-            data: labelData,
-            symbolSize: 1,
-            silent: true,
-            tooltip: { show: false },
-            itemStyle: { color: 'transparent' },
-            z: 2,
-            labelLayout: { moveOverlap: 'shiftY', hideOverlap: false }
-          },
-          {
-            id: 'benchmark-points',
-            name: 'Modelos',
-            type: 'scatter',
-            data: pointData,
-            label: { show: false },
-            z: 20
-          }
-        ];
-      };
-      makeOption = function(selected, hoveredModel = null) {
-        return {
-          backgroundColor: 'transparent',
-          grid: { left: 64, right: 52, top: 42, bottom: 56 },
-          xAxis: { name: 'Costo blended $/M', type: 'log', nameLocation: 'center', nameGap: 35, nameTextStyle: { color: '#8ea0c3' }, axisLabel: { color: '#8ea0c3' }, splitLine: { lineStyle: { color: 'rgba(166,194,255,0.08)' } } },
-          yAxis: { name: 'AA Intelligence Index', min: 25, max: 70, nameLocation: 'center', nameGap: 45, nameTextStyle: { color: '#8ea0c3' }, axisLabel: { color: '#8ea0c3' }, splitLine: { lineStyle: { color: 'rgba(166,194,255,0.08)' } } },
-          tooltip: { trigger: 'item', backgroundColor: 'rgba(8,17,31,0.94)', borderColor: 'rgba(166,194,255,0.15)', textStyle: { color: '#edf3ff', fontSize: 12 }, formatter: (p) => {
-            const model = benchmarkModels.find(m => m.model === p.data?.model);
-            return `<strong>${model?.model || p.name}</strong><br/>Costo: $${p.value[0].toFixed(2)}/M<br/>AA Index: ${p.value[1]}<br/>Origen: ${model?.source || '—'}`;
-          } },
-          series: buildChartSeries(selected, hoveredModel)
-        };
-      }
-      chart.setOption(makeOption(allSelected));
-      let chartHoverModel = null;
-      const setChartHover = (model) => {
-        if (chartHoverModel === model) return;
-        chartHoverModel = model;
-        chart.setOption({ series: buildChartSeries(allSelected, model) }, { lazyUpdate: true });
-      };
-      chart.on('mouseover', (params) => {
-        if (params.seriesId === 'benchmark-points') setChartHover(params.data?.model || null);
-      });
-      chart.on('mouseout', (params) => {
-        if (params.seriesId === 'benchmark-points') setChartHover(null);
-      });
-      chart.getZr().on('globalout', () => setChartHover(null));
+    if (typeof echarts !== 'undefined') {
+      rankChart = echarts.init(el('benchmarkRanking'));
+      scatterChart = echarts.init(el('benchmarkChart'));
       window.addEventListener('resize', () => {
-        syncChartHeight();
-        chart.resize();
+        rankChart.resize();
+        scatterChart.resize();
+        scatterChart.setOption(scatterOption(), { notMerge: true });
       });
     }
+    render();
   } catch(e) { console.warn('Chart error:', e); }
 }
 
@@ -3191,7 +3242,7 @@ function costPerRequest(model, inputs) {
   return (
     (inputs.inputTokens / 1000000) * rates.input +
     (inputs.cachedTokens / 1000000) * rates.cached +
-    (inputs.outputTokens / 1000000) * rates.output
+    (inputs.outputTokens * verbosityFactor(model) / 1000000) * rates.output
   );
 }
 
@@ -3405,11 +3456,11 @@ function finishPlans(plans, desiredUsage) {
   return plans.map(p => ({ ...p, capacity: calculatePlanCapacity(desiredUsage, p.limits) }));
 }
 
-function buildGoPlans(goModel, desiredUsage) {
+function buildGoPlans(goModel, desiredUsage, costReq = goModel.costPerReq) {
   const limits = (monthlyLimit) => ({
     monthlyBudgetLimitUsd: monthlyLimit,
     windowBudgetUsd: monthlyLimit * GO_WINDOW_SHARE,
-    costPerRequest: goModel.costPerReq
+    costPerRequest: costReq
   });
   return finishPlans([
     { name: 'Go', price: 10, label: 'Go $10', limits: limits(goModel.monthlyLimit) },
@@ -3420,7 +3471,7 @@ function buildGoPlans(goModel, desiredUsage) {
 function buildProviderPlans(provider, model, inputs, desiredUsage) {
   const costReq = costPerRequest(model, inputs);
   const share = model.planShare ?? 1;
-  const tokPerReq = inputs.outputTokens * (model.quotaMultiplier ?? 1);
+  const tokPerReq = inputs.outputTokens * verbosityFactor(model) * (model.quotaMultiplier ?? 1);
   const plans = provider.plans.map(plan => {
     const limits = { costPerRequest: costReq };
     let unpublished = false;
@@ -3458,7 +3509,8 @@ function planVerdict(plans, apiMonthCost) {
     hint = 'Cuota no publicada';
     tone = 'warn';
   }
-  return { suggested, largest, coverage, apiCheaper, hint, tone, hasUnpublished: plans.some(p => p.unpublished) };
+  const entry = plans.find(p => !p.isApi) || null;
+  return { suggested, largest, entry, coverage, apiCheaper, hint, tone, hasUnpublished: plans.some(p => p.unpublished) };
 }
 
 function renderMultiCapacity(containerId, plans, verdict, ctx) {
@@ -3576,7 +3628,7 @@ function calculate() {
   el("inputMonth").textContent = fmtK(inputMonth + cachedMonth);
   el("outputMonth").textContent = fmtK(outputMonth);
 
-  const goCostReq = goModel.costPerReq;
+  const goCostReq = goModel.costPerReq * verbosityFactor(goModel);
   const goCost5h = requests5h * goCostReq;
   const goCostWeek = requestsWeek * goCostReq;
   const goCostMonth = requestsMonth * goCostReq;
@@ -3590,7 +3642,7 @@ function calculate() {
   const comparison = [];
 
   /* OpenCode Go */
-  const goPlans = buildGoPlans(goModel, desiredUsage);
+  const goPlans = buildGoPlans(goModel, desiredUsage, goCostReq);
   const goVerdict = planVerdict(goPlans, goCostMonth);
   const plusScale = goModel.plusMonthlyLimit / goLimitMonth;
   el("goReqCost").textContent = fmtMoney(goCostReq, 4);
@@ -3672,34 +3724,115 @@ function initStickyNav() {
 
   const items = [
     { id: 'comparisonSection', label: 'Comparativa' },
-    { id: 'goCard', label: 'OpenCode Go', icon: goProvider.icon },
-    ...providers.map(p => ({ id: `${p.id}Card`, label: p.name.split(' / ')[0], icon: p.icon })),
+    { id: 'goCard', label: 'OpenCode', icon: goProvider.icon },
+    ...providers.map(p => ({ id: `${p.id}Card`, label: p.short, icon: p.icon })),
     { id: 'benchmarkSection', label: 'Benchmarks' },
     { id: 'opinionSection', label: 'Opinión' }
   ];
-  nav.innerHTML = items.map((it, i) => `<button class="${i === 0 ? 'active' : ''}" data-scroll="${it.id}">${it.icon ? `<img src="${it.icon}" width="16" height="16" alt="">` : ''}${it.label}</button>`).join('');
+  nav.innerHTML = `
+    <button class="nav-arrow left" type="button" aria-label="Ver pestañas anteriores" tabindex="-1">‹</button>
+    <div class="nav-track">${items.map((it, i) => `<button class="${i === 0 ? 'active' : ''}" data-scroll="${it.id}">${it.icon ? `<img src="${it.icon}" width="16" height="16" alt="">` : ''}${it.label}</button>`).join('')}</div>
+    <button class="nav-arrow right" type="button" aria-label="Ver más pestañas" tabindex="-1">›</button>`;
+  const track = nav.querySelector('.nav-track');
 
-  const observer = new IntersectionObserver((entries) => {
-    let visible = null;
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) visible = entry.target.id;
-    });
-    if (visible) {
-      nav.querySelectorAll("[data-scroll]").forEach((btn) => {
-        const on = btn.dataset.scroll === visible;
-        btn.classList.toggle("active", on);
-        if (on) btn.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-      });
+  // Flechas y desvanecido solo del lado donde quedan pestañas ocultas.
+  const syncEdges = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    nav.classList.toggle('can-left', track.scrollLeft > 2);
+    nav.classList.toggle('can-right', track.scrollLeft < max - 2);
+  };
+  track.addEventListener('scroll', syncEdges, { passive: true });
+  window.addEventListener('resize', syncEdges);
+  nav.querySelector('.nav-arrow.left').addEventListener('click', () => track.scrollBy({ left: -track.clientWidth * 0.6, behavior: 'smooth' }));
+  nav.querySelector('.nav-arrow.right').addEventListener('click', () => track.scrollBy({ left: track.clientWidth * 0.6, behavior: 'smooth' }));
+
+  // Rueda del mouse: el giro vertical mueve las pestañas de lado mientras quede recorrido;
+  // en los extremos deja pasar el evento para que la página siga bajando.
+  track.addEventListener('wheel', (e) => {
+    const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    const max = track.scrollWidth - track.clientWidth;
+    if (max <= 0) return;
+    if ((delta < 0 && track.scrollLeft <= 0) || (delta > 0 && track.scrollLeft >= max - 1)) return;
+    e.preventDefault();
+    track.scrollLeft += delta;
+  }, { passive: false });
+
+  // Arrastre con mouse (el táctil ya desliza de forma nativa). Si hubo arrastre, el clic que
+  // dispara el navegador al soltar no debe saltar a una sección.
+  let drag = null;
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 5) {
+      drag.moved = true;
+      nav.classList.add('dragging');
     }
+    if (drag.moved) track.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    const moved = drag.moved;
+    drag = null;
+    nav.classList.remove('dragging');
+    if (moved) track.addEventListener('click', (e) => { e.stopPropagation(); e.preventDefault(); }, { capture: true, once: true });
+  });
+
+  // Centra la pestaña activa dentro de la pista sin mover la página (scrollIntoView también
+  // desplazaba en vertical y dejaba cortadas las de los extremos).
+  // Se mide con getBoundingClientRect: offsetLeft se calcula contra el nav (sticky), no contra la
+  // pista que se desplaza, y dejaba la pestaña activa fuera de vista.
+  const centerActive = (btn) => {
+    const b = btn.getBoundingClientRect();
+    const t = track.getBoundingClientRect();
+    const target = track.scrollLeft + (b.left - t.left) - (t.width - b.width) / 2;
+    track.scrollTo({ left: Math.max(0, target), behavior: 'smooth' });
+  };
+
+  // Se guarda el estado de todas las secciones: cada callback solo trae las que cambiaron, así que
+  // mirar solo esas dejaba activo el botón anterior al salir una sección sin que entrara otra.
+  const inView = new Map();
+  let current = items[0].id;
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => inView.set(entry.target.id, entry.isIntersecting));
+    const visible = items.find(it => inView.get(it.id))?.id;
+    if (!visible || visible === current) return;
+    current = visible;
+    track.querySelectorAll("[data-scroll]").forEach((btn) => {
+      const on = btn.dataset.scroll === visible;
+      btn.classList.toggle("active", on);
+      if (on && !drag) centerActive(btn);
+    });
   }, { rootMargin: "-100px 0px -60% 0px" });
 
   items.forEach(({ id }) => {
     const node = el(id);
     if (node) observer.observe(node);
   });
+  syncEdges();
+}
+
+function syncVerbosityToggle() {
+  const btn = el('verbosityToggle');
+  btn.classList.toggle('active', state.verbosity);
+  btn.setAttribute('aria-pressed', String(state.verbosity));
+  el('verbosityTitle').innerHTML = `Ajustar por verbosidad <i>${state.verbosity ? 'sí' : 'no'}</i>`;
+  el('verbosityMeta').textContent = state.verbosity
+    ? 'Cada modelo gasta los output tokens que midió Artificial Analysis frente a la mediana (esfuerzo máximo): Sonnet 5.5 gasta 2.3×, Opus 5.5 1.5×, GPT-6.2 Sol 0.4×. Con esfuerzo high la brecha entre Claude y el resto es menor.'
+    : 'Todos los modelos gastan los mismos tokens por request (cálculo de la v2.0).';
 }
 
 function bindEvents() {
+  el('verbosityToggle').addEventListener('click', () => {
+    state.verbosity = !state.verbosity;
+    syncVerbosityToggle();
+    mountAllModelButtons();
+    calculate();
+  });
+
   document.addEventListener("click", (event) => {
     const scrollBtn = event.target.closest("[data-scroll]");
     if (scrollBtn) {
@@ -3753,6 +3886,7 @@ function init() {
   mountCurrencyButtons();
   updateRatesDate();
   mountProviderCards();
+  syncVerbosityToggle();
   mountAllModelButtons();
   renderOpinions();
   renderScenarioCards();
