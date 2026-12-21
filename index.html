@@ -1461,7 +1461,7 @@ input[type="range"] {
 <body>
 <div class="shell">
   <section class="hero">
-    <div class="eyebrow">Versión 2.0 · actualizado 1 de diciembre de 2026</div>
+    <div class="eyebrow">Versión 2.0 · actualizado 21 de diciembre de 2026</div>
     <div class="hero-grid">
       <div>
         <h1>Costear <span>coding agents</span> sin humo.</h1>
@@ -1699,7 +1699,7 @@ input[type="range"] {
           <ul>
             <li><strong>Solo OpenCode Go, Claude y Codex publican cifras</strong> con las que se puede calcular capacidad. Google AI Pro/Ultra y The X Subscription de xAI venden múltiplos (5×, 20×, 50×) de una base que no publican.</li>
             <li><strong>Las capacidades de Claude y Codex son estimaciones</strong> a partir de tokens de output por ventana y del precio relativo de cada modelo. Sirven para comparar planes, no son una promesa contractual.</li>
-            <li><strong>Gemini 4 Neon cambió el mapa</strong>: rinde como los mejores (AA Index 62) costando $3/$15, y AI Pro lo incluye por $19.99. Lo frena la opacidad de las cuotas y un tool use menos fiable que Claude.</li>
+            <li><strong>Gemini 4 Neon cambió el mapa</strong>: queda cerca de los mejores (AA Index 59) costando $3/$15, y AI Pro lo incluye por $19.99. Lo frena la opacidad de las cuotas y un tool use menos fiable que Claude.</li>
             <li><strong>Grok vale por el paquete, no por el modelo</strong>: The X Subscription incluye Cursor Pro, pero Grok 4.7 va muy por detrás en todos los benchmarks de coding.</li>
             <li><strong>La API sin techo</strong> gana claridad financiera, pero con modelos frontier en tareas largas el costo se dispara: la comparativa muestra cuánto sería tu mes por API en cada proveedor.</li>
           </ul>
@@ -1714,7 +1714,7 @@ input[type="range"] {
         <div class="panel-title">Benchmarks</div>
         <div class="bench-legend">
           <span><strong>AA Index</strong> → Artificial Analysis Intelligence Index: índice independiente que agrega muchas pruebas. Es el eje de los gráficos.</span>
-          <span><strong>Costo por tarea</strong> → lo que costó correr el AA Index con cada modelo. Castiga a los modelos verbosos: Grok 4.7 cobra $2/$6 por millón pero cuesta $7.77 por tarea.</span>
+          <span><strong>Costo por tarea</strong> → lo que costó correr el AA Index con cada modelo. Castiga a los modelos verbosos: Grok 4.7 cobra $2/$6 por millón pero cuesta $14.89 por tarea.</span>
           <span><strong>Terminal-Bench 4</strong> → tareas reales de terminal: debugging, infra, scripts (4.0 y 4.1).</span>
           <span><strong>FrontierCode 2.0</strong> → coding agéntico difícil en repos grandes.</span>
           <span><strong>OSWorld 2.x</strong> → uso de computador (computer use) en tareas reales.</span>
@@ -1754,11 +1754,11 @@ input[type="range"] {
         <div class="panel-title">Fuentes</div>
         <ul>
           <li><strong>OpenCode Go</strong> — Requests por 5h y topes por modelo de <code>opencode.ai/console/go</code>; reglas de ventana en <code>opencode.ai/docs/go</code> <span class="tag info">1 dic 2026</span></li>
-          <li><strong>Claude</strong> — Precios en <code>platform.claude.com</code>, planes en <code>claude.com/pricing</code>, benchmarks de los anuncios de Fable 5.2 y Sonnet 5.5 <span class="tag info">1 dic 2026</span></li>
+          <li><strong>Claude</strong> — Precios en <code>platform.claude.com</code>, planes en <code>claude.com/pricing</code>, benchmarks de los anuncios de Fable 5.2 y Opus/Sonnet 5.6 <span class="tag info">21 dic 2026</span></li>
           <li><strong>OpenAI</strong> — Precios en <code>developers.openai.com</code>, planes y mensajes por 5h en <code>learn.chatgpt.com/docs/pricing</code>, anuncio de GPT-6.2 <span class="tag info">1 dic 2026</span></li>
           <li><strong>Google</strong> — Precios en <code>aistudio.google.com/docs/pricing</code>, planes en <code>one.google.com</code> y <code>antigravity.google/docs/plans</code>, cuotas de Code Assist en <code>docs.cloud.google.com</code>, anuncios de Gemini 4 en <code>blog.google</code> <span class="tag info">1 dic 2026</span></li>
           <li><strong>xAI</strong> — Precios en <code>docs.grok.com/developers/pricing</code>, planes en <code>docs.grok.com/x-subscription/pricing</code> <span class="tag info">1 dic 2026</span></li>
-          <li><strong>Benchmarks independientes</strong> — <code>artificialanalysis.ai</code> (Intelligence Index, Terminal-Bench 4.0) y <code>arena.ai</code> (WebDev Arena) <span class="tag info">1 dic 2026</span></li>
+          <li><strong>Benchmarks independientes</strong> — <code>artificialanalysis.ai</code> (Intelligence Index v5.1, Terminal-Bench 4) y <code>arena.ai</code> (WebDev Arena) <span class="tag info">21 dic 2026</span></li>
           <li><strong>TRM</strong> — Tasas obtenidas de <code>api.frankfurter.dev</code>. Última consulta: <span id="ratesDate">5 may 2026</span></li>
           <li>Logos de OpenCode, Claude y Codex de <a href="https://svgl.app" style="color:var(--codex);text-decoration:none">svgl.app</a>; los de Google y xAI son íconos genéricos.</li>
           <li class="full">Los valores pueden desactualizarse. Verifica siempre contra la fuente oficial antes de tomar decisiones financieras.</li>
@@ -1789,7 +1789,7 @@ const state = {
   preset: "feature",
   usageProfile: "normal",
   goModel: "deepseekFlash41",
-  claudeModel: "sonnet55",
+  claudeModel: "sonnet56",
   codexModel: "gpt62sol",
   geminiModel: "neon",
   grokModel: "grok47",
@@ -1812,7 +1812,7 @@ const presets = {
     cachedTokens: 45000,
     outputTokens: 360,
     goModel: "qwen37plus",
-    claudeModel: "sonnet55",
+    claudeModel: "sonnet56",
     codexModel: "gpt6luna",
     geminiModel: "hydrogen",
     grokModel: "grok47"
@@ -1828,7 +1828,7 @@ const presets = {
     cachedTokens: 80000,
     outputTokens: 650,
     goModel: "deepseekPro",
-    claudeModel: "sonnet55",
+    claudeModel: "sonnet56",
     codexModel: "gpt62sol",
     geminiModel: "neon",
     grokModel: "grok47"
@@ -1844,7 +1844,7 @@ const presets = {
     cachedTokens: 55000,
     outputTokens: 720,
     goModel: "minimax3",
-    claudeModel: "sonnet55",
+    claudeModel: "sonnet56",
     codexModel: "gpt62sol",
     geminiModel: "neon",
     grokModel: "grok47"
@@ -1860,7 +1860,7 @@ const presets = {
     cachedTokens: 100000,
     outputTokens: 780,
     goModel: "glm53",
-    claudeModel: "opus55",
+    claudeModel: "opus56",
     codexModel: "gpt62sol",
     geminiModel: "neon",
     grokModel: "grok47"
@@ -1876,7 +1876,7 @@ const presets = {
     cachedTokens: 120000,
     outputTokens: 920,
     goModel: "kimiK31pro",
-    claudeModel: "fable52",
+    claudeModel: "opus56",
     codexModel: "gpt62astra",
     geminiModel: "carbon",
     grokModel: "grok47"
@@ -1952,17 +1952,19 @@ for (const model of Object.values(goModels)) {
   model.costPerReq = model.monthlyLimit / model.reqMonth;
 }
 
-// quotaMultiplier de Opus 5.5 / Haiku 5.5 / Fable 5.x / Sonnet 5.5: Anthropic no publica el consumo de cuota
+// quotaMultiplier de Opus 5.x / Haiku 5.5 / Fable 5.x / Sonnet 5.x: Anthropic no publica el consumo de cuota
 // por modelo; se estima proporcional al precio API frente al predecesor.
 // longContext: tarifa que aplica cuando input + caché del request supera el umbral.
 const claudeModels = {
   haiku55:  { name: "Haiku 5.5",  input: 0.10, cached: 0.01, output: 0.50, context: "1M · tarifa ≤100K", tier: "Ultra barato", quotaMultiplier: 0.03,
               apiPriceNote: ">100K: $0.50/$2.50", longContext: { threshold: 100_000, input: 0.50, cached: 0.05, output: 2.50 } },
   haiku45:  { name: "Haiku 4.5",  input: 1, cached: 0.10, output: 5,  context: "200K",                    tier: "Rápido y barato", quotaMultiplier: 0.30 },
-  sonnet55: { name: "Sonnet 5.5", input: 2, cached: 0.20, output: 10, context: "1M · 128K · 30% más rápido", tier: "Balance agéntico", quotaMultiplier: 1.00 },
+  sonnet56: { name: "Sonnet 5.6", input: 2, cached: 0.10, output: 10, context: "1M · 128K · effort default medium", tier: "Sonnet actual", quotaMultiplier: 1.00 },
+  sonnet55: { name: "Sonnet 5.5", input: 2, cached: 0.10, output: 10, context: "1M · 128K · 30% más rápido", tier: "Generación anterior", quotaMultiplier: 1.00 },
   sonnet5:  { name: "Sonnet 5",   input: 2, cached: 0.20, output: 10, context: "1M · 128K output",        tier: "Generación anterior", quotaMultiplier: 1.00 },
   sonnet46: { name: "Sonnet 4.6", input: 3, cached: 0.30, output: 15, context: "1M",                      tier: "Legacy", quotaMultiplier: 1.00 },
-  opus55:   { name: "Opus 5.5",   input: 4, cached: 0.20, output: 20, context: "1M · 128K · effort default medium", tier: "Opus actual, 20% más barato", quotaMultiplier: 1.64 },
+  opus56:   { name: "Opus 5.6",   input: 4, cached: 0.20, output: 20, context: "1M · 128K · effort default medium", tier: "Opus actual, lidera el AA Index", quotaMultiplier: 1.64 },
+  opus55:   { name: "Opus 5.5",   input: 4, cached: 0.20, output: 20, context: "1M · 128K · effort default medium", tier: "Generación anterior", quotaMultiplier: 1.64 },
   opus5:    { name: "Opus 5",     input: 5, cached: 0.50, output: 25, context: "1M · 128K · effort low→max", tier: "Generación anterior", quotaMultiplier: 2.05 },
   opus48:   { name: "Opus 4.8",   input: 5, cached: 0.50, output: 25, context: "1M · 128K output",        tier: "Legacy", quotaMultiplier: 2.05 },
   fable52:  { name: "Fable 5.2",  input: 8, cached: 0.20, output: 40, context: "1M · 128K output · fast mode $16/$80", tier: "Mythos-class actual, 20% más barato", quotaMultiplier: 3.28 },
@@ -2076,57 +2078,60 @@ const geminiModels = {
 // Columnas actuales (dic 2026): los labs ya casi no reportan SWE-bench Verified (saturado) ni Terminal-Bench 2.
 // aa = Artificial Analysis Intelligence Index (independiente), tb4 = Terminal-Bench 4.0/4.1, fc = FrontierCode 2.0,
 // osw = OSWorld 2.x, webdev = WebDev Arena Elo (arena.ai). aaCost = USD que costó correr el AA Index con
-// ese modelo (artificialanalysis.ai, 1 dic 2026): mide el gasto real, incluida la verbosidad de cada modelo.
-// outTok = millones de output tokens que generó para correr el AA Index v5.0.2 en su esfuerzo máximo
-// (max/xhigh; Carbon y Argon, high), de artificialanalysis.ai/models/<modelo> al 4 dic 2026. swebPro y gpqa se conservan para la generación anterior.
-// FrontierCode de Opus 5.5 y GPT-6.2 Sol, y Terminal-Bench 4.1 de GPT-6.2 Sol, son cifras de la tabla de Google.
+// ese modelo (artificialanalysis.ai, índice v5.1, 21 dic 2026): mide el gasto real, incluida la verbosidad de cada modelo.
+// outTok = miles de output tokens por tarea del AA Index v5.1 en su esfuerzo máximo, de artificialanalysis.ai/models/<modelo>
+// al 21 dic 2026. Sin dato v5.1 (GPT-6.2 Astra, Argon, GLM-5.3, MiniMax): aa/aaCost en null y outTok convertido desde v5.0.2
+// por la razón mediana entre ambas versiones. swebPro y gpqa se conservan para la generación anterior.
+// Terminal-Bench 4.1 y FrontierCode de Claude son de anthropic.com/news/claude-opus-5-6; los de GPT-6.2 Sol, de la tabla de Google.
 const benchmarkModels = [
-  { model: 'Fable 5.2', family: 'Anthropic', outTok: 275, aa: 65, aaCost: 26.54, tb4: null, fc: null, swebPro: null, gpqa: null, osw: 89.3, webdev: 1822, inputCost: 8, outputCost: 40, blendedCost: 24, source: 'Oficial + AA' },
-  { model: 'Opus 5.5', family: 'Anthropic', outTok: 218, aa: 59, aaCost: 10.04, tb4: 66.4, fc: 47.3, swebPro: 89.9, gpqa: null, osw: 87.2, webdev: 1820, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Oficial + AA' },
-  { model: 'Sonnet 5.5', family: 'Anthropic', outTok: 335, aa: 55, aaCost: 10.02, tb4: 70.6, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1773, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Oficial + AA' },
-  { model: 'Haiku 5.5', family: 'Anthropic', outTok: 298, aa: 37, aaCost: 0.41, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
+  { model: 'Fable 5.2', family: 'Anthropic', outTok: 333, aa: 62, aaCost: 32.63, tb4: 68.0, fc: 50.2, swebPro: null, gpqa: null, osw: 89.3, webdev: 1822, inputCost: 8, outputCost: 40, blendedCost: 24, source: 'Oficial + AA' },
+  { model: 'Opus 5.6', family: 'Anthropic', outTok: 199, aa: 65, aaCost: 11.37, tb4: 73.0, fc: 57.6, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Oficial + AA' },
+  { model: 'Sonnet 5.6', family: 'Anthropic', outTok: 221, aa: 59, aaCost: 7.82, tb4: 67.9, fc: 52.1, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Oficial + AA' },
+  { model: 'Opus 5.5', family: 'Anthropic', outTok: 202, aa: 55, aaCost: 12.22, tb4: 69.2, fc: 47.3, swebPro: 89.9, gpqa: null, osw: 87.2, webdev: 1820, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Oficial + AA' },
+  { model: 'Sonnet 5.5', family: 'Anthropic', outTok: 347, aa: 52, aaCost: 12.25, tb4: 68.8, fc: 42.2, swebPro: null, gpqa: null, osw: null, webdev: 1773, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Oficial + AA' },
+  { model: 'Haiku 5.5', family: 'Anthropic', outTok: 281, aa: 34, aaCost: 2.28, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
   { model: 'Fable 5.1', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 81.2, gpqa: null, osw: null, webdev: null, inputCost: 10, outputCost: 50, blendedCost: 30, source: 'Oficial parcial' },
   { model: 'Opus 5', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 79.2, gpqa: null, osw: null, webdev: null, inputCost: 5, outputCost: 25, blendedCost: 15, source: 'Oficial parcial' },
   { model: 'Sonnet 5', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 63.2, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Oficial parcial' },
   { model: 'Opus 4.8', family: 'Anthropic', aa: null, tb4: null, fc: null, swebPro: 69.2, gpqa: 93.6, osw: null, webdev: null, inputCost: 5, outputCost: 25, blendedCost: 15, source: 'Oficial parcial' },
-  { model: 'GPT-6.2 Astra', family: 'OpenAI', outTok: 65.8, aa: 62, aaCost: 4.0, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1761, inputCost: 8, outputCost: 40, blendedCost: 24, source: 'AA + Arena' },
-  { model: 'GPT-6.2 Sol', family: 'OpenAI', outTok: 60.9, aa: 57, aaCost: 1.01, tb4: 61.5, fc: 43.8, swebPro: null, gpqa: null, osw: null, webdev: 1755, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'AA + tabla Google' },
-  { model: 'GPT-6.1 Terra', family: 'OpenAI', outTok: 99.4, aa: 51, aaCost: 0.96, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1, outputCost: 5, blendedCost: 3, source: 'Solo precio' },
+  { model: 'GPT-6.2 Astra', family: 'OpenAI', outTok: 52.9, aa: null, aaCost: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1761, inputCost: 8, outputCost: 40, blendedCost: 24, source: 'AA + Arena' },
+  { model: 'GPT-6.2 Sol', family: 'OpenAI', outTok: 45.4, aa: 54, aaCost: 1.14, tb4: 61.5, fc: 43.8, swebPro: null, gpqa: null, osw: null, webdev: 1755, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'AA + tabla Google' },
+  { model: 'GPT-6.1 Terra', family: 'OpenAI', outTok: 66.4, aa: 47, aaCost: 1.08, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1, outputCost: 5, blendedCost: 3, source: 'Solo precio' },
   { model: 'GPT-6 Astra', family: 'OpenAI', aa: null, tb4: 57.9, fc: null, swebPro: null, gpqa: 96.0, osw: 72.6, webdev: 1764, inputCost: 10, outputCost: 50, blendedCost: 30, source: 'Oficial' },
   { model: 'GPT-6.1 Sol', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 10, blendedCost: 6, source: 'Solo precio' },
-  { model: 'GPT-6 Luna', family: 'OpenAI', outTok: 110, aa: 28, aaCost: 0.15, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
+  { model: 'GPT-6 Luna', family: 'OpenAI', outTok: 89.5, aa: 24, aaCost: 0.27, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.1, outputCost: 0.5, blendedCost: 0.3, source: 'Solo precio' },
   { model: 'GPT-5.6 Sol', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: 64.6, gpqa: 94.6, osw: null, webdev: null, inputCost: 5, outputCost: 30, blendedCost: 17.5, source: 'Oficial parcial' },
   { model: 'GPT-5.6 Luna', family: 'OpenAI', aa: null, tb4: null, fc: null, swebPro: 62.7, gpqa: 92.3, osw: null, webdev: null, inputCost: 0.2, outputCost: 1.2, blendedCost: 0.7, source: 'Oficial parcial' },
-  { model: 'Gemini 4 Neon', family: 'Google', outTok: 283, aa: 62, aaCost: 6.44, tb4: 65.2, fc: 46.2, swebPro: null, gpqa: null, osw: null, webdev: 1765, inputCost: 3, outputCost: 15, blendedCost: 9, source: 'Oficial + AA' },
-  { model: 'Gemini 4 Carbon', family: 'Google', outTok: 205, aa: 60, aaCost: 7.76, tb4: 65.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1769, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'AA + Arena' },
-  { model: 'Gemini 4 Hydrogen', family: 'Google', outTok: 304, aa: 54, aaCost: 3.16, tb4: 57, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1701, inputCost: 1.5, outputCost: 7.5, blendedCost: 4.5, source: 'Oficial + AA' },
-  { model: 'Gemini 4 Argon', family: 'Google', outTok: 113, aa: 51, aaCost: 7.06, tb4: 57.4, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Model card + AA' },
+  { model: 'Gemini 4 Neon', family: 'Google', outTok: 158, aa: 59, aaCost: 7.52, tb4: 65.2, fc: 46.2, swebPro: null, gpqa: null, osw: null, webdev: 1765, inputCost: 3, outputCost: 15, blendedCost: 9, source: 'Oficial + AA' },
+  { model: 'Gemini 4 Carbon', family: 'Google', outTok: 134, aa: 55, aaCost: 8.8, tb4: 65.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1769, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'AA + Arena' },
+  { model: 'Gemini 4 Hydrogen', family: 'Google', outTok: 169, aa: 50, aaCost: 3.61, tb4: 57, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1701, inputCost: 1.5, outputCost: 7.5, blendedCost: 4.5, source: 'Oficial + AA' },
+  { model: 'Gemini 4 Argon', family: 'Google', outTok: 90.9, aa: null, aaCost: null, tb4: 57.4, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 4, outputCost: 20, blendedCost: 12, source: 'Model card + AA' },
   { model: 'Gemini 3.8 Flash', family: 'Google', aa: null, tb4: 18.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.75, outputCost: 3.75, blendedCost: 2.25, source: 'Oficial parcial' },
-  { model: 'Grok 4.7', family: 'xAI', outTok: 148, aa: 35, aaCost: 7.77, tb4: 38.0, fc: 28.9, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 6, blendedCost: 4, source: 'Oficial + AA' },
+  { model: 'Grok 4.7', family: 'xAI', outTok: 119, aa: 34, aaCost: 14.89, tb4: 38.0, fc: 28.9, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 2, outputCost: 6, blendedCost: 4, source: 'Oficial + AA' },
   { model: 'Grok 4.3', family: 'xAI', aa: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1.25, outputCost: 2.5, blendedCost: 1.875, source: 'Solo precio' },
-  { model: 'Kimi K3.1 Pro', family: 'Moonshot AI', outTok: 113, aa: 47, aaCost: 3.68, tb4: 67.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA' },
-  { model: 'Step 5', family: 'StepFun', outTok: 79.8, aa: 40, aaCost: 2.53, tb4: null, fc: null, swebPro: null, gpqa: 93.5, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + proveedor' },
-  { model: 'Qwen4 Max', family: 'Qwen', outTok: 127, aa: 43, aaCost: 3.27, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1752, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + Arena' },
-  { model: 'DeepSeek V4.1 Flash', family: 'DeepSeek', outTok: 174, aa: 32, aaCost: 0.6, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.15, outputCost: 0.6, blendedCost: 0.375, source: 'AA' },
+  { model: 'Kimi K3.1 Pro', family: 'Moonshot AI', outTok: 81.2, aa: 43, aaCost: 4.59, tb4: 67.2, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA' },
+  { model: 'Step 5', family: 'StepFun', outTok: 62.1, aa: 36, aaCost: 1.93, tb4: null, fc: null, swebPro: null, gpqa: 93.5, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + proveedor' },
+  { model: 'Qwen4 Max', family: 'Qwen', outTok: 120, aa: 39, aaCost: 3.72, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: 1752, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + Arena' },
+  { model: 'DeepSeek V4.1 Flash', family: 'DeepSeek', outTok: 235, aa: 38, aaCost: 0.97, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.15, outputCost: 0.6, blendedCost: 0.375, source: 'AA' },
   { model: 'DeepSeek V4 Pro', family: 'DeepSeek', aa: null, tb4: null, fc: null, swebPro: 55.4, gpqa: 90.1, osw: null, webdev: null, inputCost: 0.66, outputCost: 1.98, blendedCost: 1.32, source: 'Terceros' },
-  { model: 'MiMo-V2.6-Pro', family: 'Xiaomi', outTok: 131, aa: 30, aaCost: 0.26, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.435, outputCost: 0.87, blendedCost: 0.65, source: 'AA' },
-  { model: 'GLM-5.3', family: 'Zhipu AI', outTok: 135, aa: 32, aaCost: 5.01, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1.4, outputCost: 4.4, blendedCost: 2.9, source: 'AA' },
-  { model: 'MiniMax M3.1 Flash', family: 'MiniMax', outTok: 161, aa: 29, aaCost: 0.49, tb4: 38.1, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + terceros' },
-  { model: 'Hy4', family: 'Tencent', outTok: 160, aa: 35, aaCost: 1.03, tb4: 44.4, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'Terceros' }
+  { model: 'MiMo-V2.6-Pro', family: 'Xiaomi', outTok: 146, aa: 27, aaCost: 0.32, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 0.435, outputCost: 0.87, blendedCost: 0.65, source: 'AA' },
+  { model: 'GLM-5.3', family: 'Zhipu AI', outTok: 108.5, aa: null, aaCost: null, tb4: null, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: 1.4, outputCost: 4.4, blendedCost: 2.9, source: 'AA' },
+  { model: 'MiniMax M3.1 Flash', family: 'MiniMax', outTok: 129.5, aa: null, aaCost: null, tb4: 38.1, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'AA + terceros' },
+  { model: 'Hy4', family: 'Tencent', outTok: 85.7, aa: 32, aaCost: 1.19, tb4: 44.4, fc: null, swebPro: null, gpqa: null, osw: null, webdev: null, inputCost: null, outputCost: null, blendedCost: null, source: 'Terceros' }
 ];
 
 const benchmarkScenarios = [
   { key: 'Diseño', desc: 'Diseño y frontend', metric: 'WebDev Arena (Elo)', unit: '', bestModel: 'Fable 5.2', bestScore: 1822, bestCost: 24, valueModel: 'Sonnet 5.5', valueScore: 1773, valueCost: 6 },
-  { key: 'Debug', desc: 'Debug y solución de bugs', metric: 'Terminal-Bench 4', bestModel: 'Sonnet 5.5', bestScore: 70.6, bestCost: 6, valueModel: 'Gemini 4 Hydrogen', valueScore: 57, valueCost: 4.5 },
-  { key: 'Feature', desc: 'Features y desarrollo general', metric: 'FrontierCode 2.0', bestModel: 'Opus 5.5', bestScore: 47.3, bestCost: 12, valueModel: 'Gemini 4 Neon', valueScore: 46.2, valueCost: 9 },
+  { key: 'Debug', desc: 'Debug y solución de bugs', metric: 'Terminal-Bench 4', bestModel: 'Opus 5.6', bestScore: 73.0, bestCost: 12, valueModel: 'Gemini 4 Hydrogen', valueScore: 57, valueCost: 4.5 },
+  { key: 'Feature', desc: 'Features y desarrollo general', metric: 'FrontierCode 2.0', bestModel: 'Opus 5.6', bestScore: 57.6, bestCost: 12, valueModel: 'Sonnet 5.6', valueScore: 52.1, valueCost: 6 },
   { key: 'Infra', desc: 'Infraestructura, terminal y computer use', metric: 'OSWorld 2.1', bestModel: 'Fable 5.2', bestScore: 89.3, bestCost: 24, valueModel: 'Opus 5.5', valueScore: 87.2, valueCost: 12 },
-  { key: 'Seguridad', desc: 'Auditoría y razonamiento', metric: 'AA Intelligence Index', unit: '', bestModel: 'Fable 5.2', bestScore: 65, bestCost: 24, valueModel: 'Gemini 4 Neon', valueScore: 62, valueCost: 9 }
+  { key: 'Seguridad', desc: 'Auditoría y razonamiento', metric: 'AA Intelligence Index', unit: '', bestModel: 'Opus 5.6', bestScore: 65, bestCost: 12, valueModel: 'Sonnet 5.6', valueScore: 59, valueCost: 6 }
 ];
 
-// Verbosidad: millones de tokens de salida (razonamiento incluido) que gastó cada modelo para correr
+// Verbosidad: tokens de salida (razonamiento incluido) que gastó cada modelo por tarea
 // el AA Index (outTok en benchmarkModels), frente a la mediana. Los sliders describen a un modelo típico;
 // uno que gasta el doble paga el doble de output y consume el doble de cuota. Sin dato, factor 1.
-const AA_MEDIAN_OUT_TOK = 148; // mediana de los 21 modelos medidos
+const AA_MEDIAN_OUT_TOK = 129.5; // mediana de los 23 modelos con dato
 const benchByName = Object.fromEntries(benchmarkModels.map(m => [m.model, m]));
 const benchFor = (model) => benchByName[model.name] ?? benchByName[model.name.replace(/^Claude /, '')] ?? null;
 function rawVerbosity(model) {
@@ -2430,6 +2435,12 @@ const timelineEvents = [
     title: 'Versión 2.0 de la calculadora',
     detail: 'Entran Google (Gemini / Antigravity) y xAI (Grok Build) como proveedores. Nueva comparativa entre los cinco para tu carga, opinión por plan y benchmarks actuales (AA Index, Terminal-Bench 4, FrontierCode 2.0, OSWorld, WebDev Arena). El plan sugerido ahora sale de la capacidad calculada y no de umbrales de costo, y la tabla de OpenCode Go se reconstruyó desde su consola.',
     source: 'seguimiento editorial'
+  },
+  {
+    date: '21 dic 2026',
+    title: 'Claude Opus 5.6 y Sonnet 5.6',
+    detail: 'Mismos precios que la generación 5.5 ($4/$20 y $2/$10). Opus 5.6 marca 65 en el AA Intelligence Index v5.1 y Sonnet 5.6 59; en Terminal-Bench 4.1 sacan 73.0% y 67.9%. Hasta el 3 de enero los planes de pago de Claude tienen hasta 2× de uso (la calculadora usa la cuota normal).',
+    source: 'anthropic.com/news/claude-opus-5-6'
   }
 ];
 
@@ -2550,10 +2561,10 @@ const claudeFeatureData = {
   header: ['Feature', 'Free', 'Pro', 'Max', 'Ultra'],
   rows: [
     ['Chat web / app, Projects, Memory', '✓', '✓', '✓', '✓'],
-    ['Sonnet 5.5 / Haiku 5.5',  '✓', '✓', '✓', '✓'],
+    ['Sonnet 5.6 / Haiku 5.5',  '✓', '✓', '✓', '✓'],
     ['Claude Code',             '✗', '✓', '✓', '✓'],
     ['Research, Cowork, Excel', '✗', '✓', '✓', '✓'],
-    ['Opus 5.5',                '✗', '✓', '✓', '✓'],
+    ['Opus 5.6',                '✗', '✓', '✓', '✓'],
     ['Fable 5.2',               '✗', '<span class="tag warn">50% semanal · promo</span>', '<span class="tag good">50% semanal</span>', '<span class="tag good">50% semanal</span>'],
     ['Fast mode en Claude Code','✗', '✗', '✓', '✓'],
     ['Uso vs Pro',              '—', '1×', '5× (5h y semana)', '10× semanal'],
@@ -2625,7 +2636,7 @@ const providers = [
   {
     id: 'claude', short: 'Claude', name: 'Claude Code', vendor: 'Anthropic', icon: 'assets/claude-ai-icon.svg', color: 'var(--claude)',
     stateKey: 'claudeModel', models: claudeModels, featureData: claudeFeatureData,
-    blurb: 'El más fuerte para razonamiento largo, revisión de código y contexto pesado. Fable 5.2 lidera el AA Index y WebDev Arena; Opus 5.5 y Sonnet 5.5 son el punto dulce. Con API key pagas por token sin techo de ventana.',
+    blurb: 'El más fuerte para razonamiento largo, revisión de código y contexto pesado. Opus 5.6 lidera el AA Index y Fable 5.2 WebDev Arena; Opus 5.6 y Sonnet 5.6 son el punto dulce. Con API key pagas por token sin techo de ventana.',
     plans: [
       { name: 'Pro', price: 20, windowTok: 88_000 },
       { name: 'Max', price: 100, windowTok: 176_000 },
@@ -2633,14 +2644,16 @@ const providers = [
     ],
     planFooter: 'Capacidad estimada con tokens de output por ventana de 5h (Pro 88K · Max 176K). Ultra no tiene ventana de 5h: su tope semanal es 10× Pro (2× Max) y se modela así. Fable 5.2 solo puede usar el 50% del límite semanal.',
     notes: {
-      fable52: 'Fable 5.2 es el modelo más capaz del mercado según el AA Index (65) y WebDev Arena (1822). Cuesta 20% menos que Fable 5.1 ($8/$40), pero en los planes solo puede gastar el 50% del límite semanal: resérvalo para lo difícil.',
+      fable52: 'Fable 5.2 ($8/$40) quedó detrás de Opus 5.6 en el AA Index y cuesta el doble; sigue primero en WebDev Arena. En los planes solo puede gastar el 50% del límite semanal.',
       fable51: 'Fable 5.1 quedó atrás: Fable 5.2 es mejor y 20% más barato. No hay razón para quedarse salvo prompts muy calibrados.',
-      opus55: 'Opus 5.5 es el caballo de batalla de alto nivel: 89.9% en SWE-bench Pro, 87.2% en OSWorld 2.1 y 1820 en WebDev Arena (casi empatado con Fable) a la mitad de precio. Su effort por defecto es medium.',
-      opus5: 'Opus 5 es generación anterior: Opus 5.5 rinde más y cuesta 20% menos por token.',
+      opus56: 'Opus 5.6 es el modelo a elegir para lo difícil: 65 en el AA Index, 73.0% en Terminal-Bench 4.1 y 57.6% en FrontierCode 2.0, al mismo precio que Opus 5.5 ($4/$20). Su effort por defecto es medium.',
+      opus55: 'Opus 5.5 es generación anterior: Opus 5.6 cuesta lo mismo y rinde más. Conviene migrar.',
+      opus5: 'Opus 5 es generación anterior: Opus 5.6 rinde más y cuesta 20% menos por token.',
       opus48: 'Opus 4.8 es legacy: mismo precio que Opus 5 y por debajo en todo.',
-      sonnet55: 'Sonnet 5.5 es la mejor relación costo/calidad de Anthropic: 70.6% en Terminal-Bench 4.0 (más que Opus 5.5) a $2/$10. Para el trabajo diario es la elección sensata.',
-      sonnet5: 'Sonnet 5 cuesta lo mismo que Sonnet 5.5 y rinde menos. Conviene migrar.',
-      sonnet46: 'Sonnet 4.6 es legacy y más caro ($3/$15) que Sonnet 5.5.',
+      sonnet56: 'Sonnet 5.6 es la mejor relación costo/calidad de Anthropic: 67.9% en Terminal-Bench 4.1 y 52.1% en FrontierCode 2.0 a $2/$10. Para el trabajo diario es la elección sensata.',
+      sonnet55: 'Sonnet 5.5 cuesta lo mismo que Sonnet 5.6. Conviene migrar.',
+      sonnet5: 'Sonnet 5 cuesta lo mismo que Sonnet 5.6 y rinde menos. Conviene migrar.',
+      sonnet46: 'Sonnet 4.6 es legacy y más caro ($3/$15) que Sonnet 5.6.',
       haiku55: 'Haiku 5.5 a $0.10/$0.50 es ideal para subagentes y tareas repetitivas. Por encima de 100K de contexto el precio sube 5×: vigila el caché.',
       haiku45: 'Haiku 4.5 es legacy: Haiku 5.5 es mucho más barato.'
     }
@@ -2662,7 +2675,7 @@ const providers = [
       sub: 'Rate card de Codex: créditos = 25 × precio USD.'
     }),
     notes: {
-      gpt62astra: 'GPT-6.2 Astra es el tope de OpenAI: AA Index 62 (empatado con Gemini 4 Neon) a $8/$40, 20% menos que GPT-6 Astra. En Plus solo entran 6–50 mensajes por 5h.',
+      gpt62astra: 'GPT-6.2 Astra es el tope de OpenAI: sin puntaje en el AA Index v5.1. Cuesta $8/$40, 20% menos que GPT-6 Astra. En Plus solo entran 6–50 mensajes por 5h.',
       gpt62sol: 'GPT-6.2 Sol es el punto dulce de OpenAI: según OpenAI queda a medio punto de Astra en FrontierCode 2.0, cuesta $2/$10 y en Plus da 17–180 mensajes por 5h.',
       gpt61terra: 'GPT-6.1 Terra ($1/$5) es el intermedio barato: 35–285 mensajes por 5h en Plus. Bueno para tareas medianas.',
       gpt6astra: 'GPT-6 Astra quedó como generación anterior: GPT-6.2 Astra es mejor y 20% más barato.',
@@ -2680,7 +2693,7 @@ const providers = [
   {
     id: 'gemini', short: 'Gemini', name: 'Gemini / Antigravity', vendor: 'Google', icon: 'assets/gemini.svg', color: 'var(--gemini)',
     stateKey: 'geminiModel', models: geminiModels, featureData: geminiFeatureData,
-    blurb: 'Gemini 4 Neon empata a GPT-6.2 Astra en el AA Index (62) y lidera el AA Coding Agent Index costando $3/$15. El agente es Antigravity (IDE y CLI agy). Lo malo: Google no publica cuotas y la comunidad las reporta impredecibles.',
+    blurb: 'Gemini 4 Neon saca 59 en el AA Index, a 6 puntos de Opus 5.6, costando $3/$15. El agente es Antigravity (IDE y CLI agy). Lo malo: Google no publica cuotas y la comunidad las reporta impredecibles.',
     plans: [
       { name: 'AI Pro', price: 19.99, relative: 'no publicada · Antigravity "ampliada"' },
       { name: 'Code Assist Std', price: 22.80, relative: '1.500 solicitudes/día · modelo lo elige Google' },
@@ -2689,17 +2702,17 @@ const providers = [
     ],
     planFooter: 'AI Pro y Ultra no publican solicitudes por ventana: solo que se renuevan cada 5h con tope semanal. Code Assist Standard (equipos, $19 anual o $22.80 mensual por usuario) sí publica 1.500 solicitudes/día, pero el modelo lo elige Google, así que no se usa para sugerir plan con el modelo elegido.',
     notes: {
-      neon: 'Gemini 4 Neon es la sorpresa del año: aunque Google lo ubica en la gama media, por debajo de Carbon y Argon, rinde más que ambos en el AA Index (62). Es #1 en AA Coding Agent Index y saca 65.2% en Terminal-Bench 4.1, a $3/$15. Pegas: con effort high piensa de más en tareas chicas, y hay reportes de tests "arreglados" para pasar. Úsalo con effort low/medium y revisa lo que dice haber hecho.',
+      neon: 'Gemini 4 Neon es la sorpresa del año: aunque Google lo ubica en la gama media, por debajo de Carbon y Argon, rinde más que Carbon en el AA Index (59 vs 55). Saca 65.2% en Terminal-Bench 4.1, a $3/$15. Pegas: con effort high piensa de más en tareas chicas, y hay reportes de tests "arreglados" para pasar. Úsalo con effort low/medium y revisa lo que dice haber hecho.',
       carbon: 'Gemini 4 Carbon es el frontier de Google (AA 60, WebDev 1769), pero Neon lo iguala o supera costando 25% menos y es 3× más rápido. Solo vale la pena para tareas largas de máxima calidad.',
       hydrogen: 'Gemini 4 Hydrogen es el modelo rápido: AA 54 y 57% en Terminal-Bench 4.1 a $1.50/$7.50, y es el único Gemini 4 con free tier. Excelente costo/beneficio para debug.',
-      argon: 'Ojo con el orden de Google: en AI Studio Argon aparece por encima de Neon porque Google ordena por gama y precio (Carbon y Argon $4/$20, Neon $3/$15), no por rendimiento. Medido es al revés: Argon saca 51 en el AA Index, Neon 62 y hasta Hydrogen 54. Fue el primer Gemini 4 y quedó superado.',
+      argon: 'Ojo con el orden de Google: en AI Studio Argon aparece por encima de Neon porque Google ordena por gama y precio (Carbon y Argon $4/$20, Neon $3/$15), no por rendimiento. Medido es al revés: en el AA Index v5.0 Argon sacó 51, Neon 62 y hasta Hydrogen 54. Fue el primer Gemini 4 y quedó superado.',
       flash38: 'Gemini 3.8 Flash es barato hasta el 31 de diciembre ($0.75/$3.75) y luego dobla precio. Para agentes queda muy atrás (18.2% en Terminal-Bench 4.1): Hydrogen es mejor compra.'
     }
   },
   {
     id: 'grok', short: 'Grok', name: 'Grok Build', vendor: 'xAI', icon: 'assets/xai.svg', color: 'var(--grok)',
     stateKey: 'grokModel', models: grokModels, featureData: grokFeatureData,
-    blurb: 'xAI empaqueta Grok, Cursor y X Premium+ en The X Subscription. Grok Build es su CLI de coding. El modelo va muy atrás de los líderes (AA Index 35, rango 62 de 97): el valor está en el paquete, no en Grok.',
+    blurb: 'xAI empaqueta Grok, Cursor y X Premium+ en The X Subscription. Grok Build es su CLI de coding. El modelo va muy atrás de los líderes (AA Index 34): el valor está en el paquete, no en Grok.',
     plans: [
       { name: 'Plus', price: 8, relative: 'no publicada · base 1×' },
       { name: 'Premium', price: 30, relative: 'no publicada · 4× Plus + Cursor Pro' },
@@ -2708,7 +2721,7 @@ const providers = [
     ],
     planFooter: 'Un solo pool semanal compartido entre Grok, Cursor y Grok Build, en múltiplos de Plus sin cifras absolutas. El exceso se cobra a precio de API. xAI dice que cada plan trae al menos 2× el uso de Grok del plan de Cursor comparable.',
     notes: {
-      grok47: 'Grok 4.7 es el Grok actual, pero va muy atrás: AA Index 35, 38% en Terminal-Bench 4.0 (xAI) y 28.9% en FrontierCode 2.0. Es muy verboso (más del doble de tokens que la mediana), así que su precio bajo rinde menos de lo que parece. En el foro de Cursor reportan stubs y soluciones mínimas.',
+      grok47: 'Grok 4.7 es el Grok actual, pero va muy atrás: AA Index 34, 38% en Terminal-Bench 4.0 (xAI) y 28.9% en FrontierCode 2.0. Es muy verboso (más del doble de tokens que la mediana), así que su precio bajo rinde menos de lo que parece. En el foro de Cursor reportan stubs y soluciones mínimas.',
       grok47fast: 'Grok 4.7 Fast solo existe en Cursor y Grok Build, y cuesta el doble que Grok 4.7. Gana velocidad, no calidad.',
       grok43: 'Grok 4.3 es la opción barata de xAI ($1.25/$2.50) con 1M de contexto. Útil para leer mucho contexto, no para agentes exigentes.'
     }
@@ -2826,15 +2839,15 @@ const planOpinions = [
   { provider: 'OpenCode Go', price: '$10', verdict: 'good', tag: 'Mejor valor', text: 'El plan con más valor por dólar si te sirven los modelos abiertos. DeepSeek V4.1 Flash, MiMo Flash y Hy4 flash son casi ilimitados. Los modelos caros (Kimi K3, Grok, Qwen Max) se agotan en ~100–160 requests por 5h: son de uso puntual.', who: 'Volumen, side projects, segundo agente junto a Claude o Codex.' },
   { provider: 'OpenCode Go Plus', price: '$40', verdict: 'warn', tag: 'Depende', text: 'Solo vale la pena si vives en un modelo de tope medio. El multiplicador va de 2× a 4× según el modelo: con Kimi K3.1 Pro, GLM-5.3 o DeepSeek V4.1 Flash es apenas 2×.', who: 'Quien ya revienta Go $10 con un solo modelo.' },
   { provider: 'Claude Pro', price: '$20', verdict: 'warn', tag: 'Entrada', text: 'Bueno para sesiones cortas y para probar Fable 5.2 (50% del límite semanal en promo). Con loops agénticos en Opus se agota rápido.', who: 'Uso diario ligero o como complemento.' },
-  { provider: 'Claude Max', price: '$100', verdict: 'good', tag: 'Punto dulce', text: 'La comunidad lo considera el mejor plan para Claude Code diario: 5× Pro en ventana y semana, más $100 en créditos API incluidos. Sonnet 5.5 y Opus 5.5 rinden todo el día.', who: 'Desarrolladores que viven en Claude Code.' },
+  { provider: 'Claude Max', price: '$100', verdict: 'good', tag: 'Punto dulce', text: 'La comunidad lo considera el mejor plan para Claude Code diario: 5× Pro en ventana y semana, más $100 en créditos API incluidos. Sonnet 5.6 y Opus 5.6 rinden todo el día.', who: 'Desarrolladores que viven en Claude Code.' },
   { provider: 'Claude Ultra', price: '$200', verdict: 'warn', tag: 'Depende', text: 'Quita la ventana de 5h, pero el tope semanal es solo 2× Max: frente al viejo Max 20× es un recorte. Paga el doble solo si chocas con el semanal de Max.', who: 'Uso intensivo continuo, agentes en paralelo.' },
   { provider: 'ChatGPT Plus', price: '$20', verdict: 'warn', tag: 'Entrada', text: 'Codex con GPT-6.2 Sol da 17–180 mensajes por 5h. Los usuarios reportan que se agota rápido en tareas largas, pero incluye todo ChatGPT.', who: 'Uso mixto: chat, búsqueda y coding moderado.' },
   { provider: 'ChatGPT Pro', price: '$100', verdict: 'good', tag: 'Recomendado', text: 'Tras duplicar límites el 29 de octubre y sin ventana de 5h, es el escalón sano para Codex diario. Compite de tú a tú con Claude Max.', who: 'Codex como herramienta principal.' },
   { provider: 'ChatGPT Pro', price: '$200 / $500', verdict: 'bad', tag: 'Nicho', text: 'Pro $500 trae Ultrafast y el mayor cupo, pero OpenAI no publica multiplicadores. Para una persona rara vez se justifica frente a Pro $100 más API.', who: 'Equipos o agentes en paralelo todo el día.' },
-  { provider: 'Google AI Pro', price: '$19.99', verdict: 'good', tag: 'Gran precio', text: 'Por $20 tienes Gemini 4 Neon, que empata con los mejores en el AA Index, más Antigravity y Jules (100 tareas/día). La pega: cuotas opacas e impredecibles, y tool use menos fiable que Claude.', who: 'Quien quiere un modelo frontier barato y tolera límites inciertos.' },
+  { provider: 'Google AI Pro', price: '$19.99', verdict: 'good', tag: 'Gran precio', text: 'Por $20 tienes Gemini 4 Neon, que queda cerca de los mejores en el AA Index, más Antigravity y Jules (100 tareas/día). La pega: cuotas opacas e impredecibles, y tool use menos fiable que Claude.', who: 'Quien quiere un modelo frontier barato y tolera límites inciertos.' },
   { provider: 'Google AI Ultra', price: '$99.99 / $199.99', verdict: 'warn', tag: 'Depende', text: '5× o 20× AI Pro con Carbon incluido. Sin cifras publicadas es difícil saber qué compras; solo si Antigravity es tu herramienta principal.', who: 'Usuarios intensivos de Antigravity.' },
   { provider: 'X Premium (xAI)', price: '$30', verdict: 'warn', tag: 'Por el paquete', text: 'Incluye Cursor Pro y X Premium+ (antes ~$90 por separado). El valor real es Cursor: puedes usar modelos de terceros con créditos. Grok 4.7 por sí solo no compite.', who: 'Quien ya paga Cursor o X Premium+.' },
-  { provider: 'X Super / Ultra', price: '$100 / $200', verdict: 'bad', tag: 'Evitar', text: '15× y 50× de un modelo que va en el puesto 62 del AA Index. Con el mismo dinero, Claude Max o ChatGPT Pro rinden muchísimo más por token útil.', who: 'Solo fans de Grok o equipos atados a Cursor.' }
+  { provider: 'X Super / Ultra', price: '$100 / $200', verdict: 'bad', tag: 'Evitar', text: '15× y 50× de un modelo que va muy atrás en el AA Index (34). Con el mismo dinero, Claude Max o ChatGPT Pro rinden muchísimo más por token útil.', who: 'Solo fans de Grok o equipos atados a Cursor.' }
 ];
 
 function renderOpinions() {
@@ -3821,7 +3834,7 @@ function syncVerbosityToggle() {
   btn.setAttribute('aria-pressed', String(state.verbosity));
   el('verbosityTitle').innerHTML = `Ajustar por verbosidad <i>${state.verbosity ? 'sí' : 'no'}</i>`;
   el('verbosityMeta').textContent = state.verbosity
-    ? 'Cada modelo gasta los output tokens que midió Artificial Analysis frente a la mediana (esfuerzo máximo): Sonnet 5.5 gasta 2.3×, Opus 5.5 1.5×, GPT-6.2 Sol 0.4×. Con esfuerzo high la brecha entre Claude y el resto es menor.'
+    ? 'Cada modelo gasta los output tokens que midió Artificial Analysis frente a la mediana (esfuerzo máximo): Sonnet 5.6 gasta 1.7×, Opus 5.6 1.5×, GPT-6.2 Sol 0.4×. Con esfuerzo high la brecha entre Claude y el resto es menor.'
     : 'Todos los modelos gastan los mismos tokens por request (cálculo de la v2.0).';
 }
 
