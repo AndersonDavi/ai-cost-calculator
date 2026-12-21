@@ -13,7 +13,7 @@ Compare the real cost and capacity of AI coding agents: **Claude Code**, **Codex
 - Google AI Pro/Ultra and xAI's X Subscription are listed with their published multipliers; their absolute quotas are not published, so capacity is marked as unknown instead of guessed
 - Accounts for per-model quota multipliers and Fable 5.2's 50% weekly cap inside Claude plans
 - Applies long-context pricing tiers (>272K on GPT-6.x, >200K on Grok, >100K on Haiku 5.5)
-- Covers Claude Opus 5.6, Sonnet 5.6, Fable 5.2, Haiku 5.5, GPT-6.2 Astra/Sol, GPT-6.1 Terra, Gemini 4 Neon/Carbon/Hydrogen/Argon, Grok 4.7 and the OpenCode Go catalog (Kimi K3.1 Pro, Qwen4 Max, Step 5, Hy4…)
+- Covers Claude Opus 5.6, Sonnet 5.6, Fable 5.2, Haiku 5.5, GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, Gemini Helium, Gemini 4 Neon/Carbon, Grok 4.7 and the OpenCode Go catalog (Kimi K3.1 Pro, Qwen4 Max, Step 5, Hy4…)
 - Current benchmarks: AA Intelligence Index, Terminal-Bench 4, FrontierCode 2.0, OSWorld 2.x, WebDev Arena, plus SWE-bench Pro/GPQA for older models
 - An opinion card for every plan, based on prices, limits and developer feedback
 - Shows costs in USD, COP, EUR, and MXN
